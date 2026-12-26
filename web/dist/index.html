@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no,viewport-fit=cover">
+<title>ท้องฟ้าจำลองกรุงเทพ • เดินชมอาคาร 1</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/build/three.module.min.js"}}</script>
+<body>
+<main id="world" aria-label="เดินชมท้องฟ้าจำลองกรุงเทพสามมิติ"></main>
+<header>
+<div class="brand"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#132940"/><path d="M8 33h35M12 32a14 14 0 0 1 28 0M25 17c-5 4-7 9-7 15m8-15c5 4 7 9 7 15" stroke="#f3e4c6" fill="none" stroke-width="1.55"/><ellipse cx="26" cy="26" rx="22" ry="6" fill="none" stroke="#f7b650" stroke-width="1.55" transform="rotate(-26 26 26)"/><path fill="#ffd183" d="m34 6 1.5 5L40 13l-4.5 1.5L34 20l-1.5-5.5L28 13l4.5-2Z"/></svg>
+<div>ท้องฟ้าจำลองกรุงเทพ<small>BANGKOK PLANETARIUM</small></div></div>
+<div class="actions"><button id="album" title="คลังภาพ" data-icon="images"><span>ภาพเรนเดอร์</span></button><button id="help" title="วิธีเดินชม" data-icon="help"></button><button title="เต็มจอ" id="full" data-icon="full"></button></div>
+</header>
+<aside id="mode" aria-label="แสงห้องฉาย">
+<button data-icon="sun" class="on">ไฟห้อง</button><button data-icon="star">ดวงดาว</button><button data-icon="galaxy">กาแล็กซี</button>
+</aside>
+<div id="load"><b>กำลังเตรียมอาคาร 1</b><progress max="100" value="8"></progress></div>
+<button id="walk" data-icon="walk"><span>เดินเข้าชม</span></button>
+<section class="dock">
+<div id="pad" aria-label="ปุ่มเดิน"><button data-dir="w" title="เดินหน้า">↑</button><button data-dir="a" title="ซ้าย">←</button><button data-dir="s" title="ถอยหลัง">↓</button><button data-dir="d" title="ขวา">→</button></div>
+<nav id="views"></nav>
+<div class="hint"><b>W A S D</b> เดิน<br>ลากเพื่อมองรอบตัว</div>
+</section>
+<dialog id="how"><button class="close" title="ปิด" data-icon="x"></button>
+<small>BUILDING 01 &nbsp; / &nbsp; EKKAMAI</small><h2>วิธีเดินชม</h2>
+<p>ลากหน้าจอเพื่อมองไปรอบ ๆ ใช้ปุ่ม <b>W A S D</b> ลูกศร หรือกดค้างที่แป้นบนจอเพื่อเดิน กด Shift พร้อมกันเพื่อเดินเร็ว</p>
+<p>เลือก “เดินเข้าชม” เพื่อเดินตามเส้นทางผ่านประตูทั้งสอง หยุดได้ด้วยการเดินเองหรือกดปุ่มเดิม เลือกจุดชมจากแถบล่างเพื่อย้ายไปทันที</p>
+<p>เลือกแสงด้านบนในห้องฉาย หรือใช้ปุ่ม 1 2 3 กด R เพื่อกลับหน้าอาคาร</p>
+<hr><p class="sub">อาคาร 1 ยุคก่อนปรับปรุงปี 2569 จำลองจากภาพถ่ายโดยใช้จอฉายเส้นผ่านศูนย์กลาง 20.6 เมตร ผังที่นั่ง แนวด้านหลัง และเส้นทางเข้าห้องฉายเป็นการประมาณ ประตูเปิดอัตโนมัติเพื่อการเดินชม</p></dialog>
+<dialog id="photos"><button class="close" data-icon="x" title="ปิด"></button><small>EKKAMAI &nbsp; / &nbsp; MARK IV</small><h2>ภาพเรนเดอร์</h2><img id="still" alt="ภาพเรนเดอร์"><div id="captions"><button id="prev" title="ก่อนหน้า">←</button><span></span><button id="next" title="ถัดไป">→</button></div></dialog>
+<script type="module" src="main.js"></script>
+</body></html>

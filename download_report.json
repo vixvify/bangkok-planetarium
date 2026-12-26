@@ -1,0 +1,191 @@
+[
+  {
+    "filename": "references\\01_exterior\\front_spaceman.jpg",
+    "status": "downloaded",
+    "bytes": 509573
+  },
+  {
+    "filename": "facade_thairath.jpg",
+    "status": "failed",
+    "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1082)>",
+    "url": "https://static.thairath.co.th/media/dFQROr7oWzulq5Fa5BEgUkjesPl43WwG5hi0239CaT05dtXHEuxot9v86FVNRsq3EdD.jpg",
+    "source": "https://www.thairath.co.th/lifestyle/travel/2696213"
+  },
+  {
+    "filename": "references\\02_courtyard\\lunar_lander_dasta.jpeg",
+    "status": "downloaded",
+    "bytes": 1896632
+  },
+  {
+    "filename": "references\\02_courtyard\\adjacent_canopy_readme.jpg",
+    "status": "downloaded",
+    "bytes": 695068
+  },
+  {
+    "filename": "references\\03_theater\\interior_lights_on_timeout.jpg",
+    "status": "downloaded",
+    "bytes": 1339187
+  },
+  {
+    "filename": "references\\03_theater\\interior_second_angle_timeout.webp",
+    "status": "downloaded",
+    "bytes": 244544
+  },
+  {
+    "filename": "references\\03_theater\\interior_coconuts.jpg",
+    "status": "downloaded",
+    "bytes": 47077
+  },
+  {
+    "filename": "references\\04_projection\\cosmic_show_nation.jpg",
+    "status": "downloaded",
+    "bytes": 1341067
+  },
+  {
+    "filename": "nebula_unesco.jpg",
+    "status": "failed",
+    "error": "[WinError 10054] An existing connection was forcibly closed by the remote host",
+    "url": "https://articles.unesco.org/sites/default/files/2024-09/11-UNESCO_C.Chongvattanakij-20240611_121727.jpg",
+    "source": "https://www.unesco.org/th/articles/phaphchiiwitemuuexngaehngkareriiynruu-krungethphmhankhr"
+  },
+  {
+    "filename": "references\\04_projection\\planet_show_chillpainai.jpg",
+    "status": "downloaded",
+    "bytes": 48631
+  },
+  {
+    "filename": "references\\04_projection\\twilight_bangkokpost.jpg",
+    "status": "downloaded",
+    "bytes": 31158
+  },
+  {
+    "filename": "references\\05_details\\theater_door_pantip.jpg",
+    "status": "downloaded",
+    "bytes": 156275
+  },
+  {
+    "filename": "theater_door_readme.jpg",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden",
+    "url": "https://en.readme.me/f/55762/5af5b6101915f814b9851047.jpg",
+    "source": "https://en.readme.me/p/55762"
+  },
+  {
+    "filename": "zeiss_mark_iv_scimath.jpg",
+    "status": "failed",
+    "error": "HTTP Error 418: ",
+    "url": "https://www.scimath.org/images/stories/sky/05-05.jpg",
+    "source": "https://www.scimath.org/fieldtrip-central/item/13406-2024-10-19-20-56-54-8?showall=1"
+  },
+  {
+    "filename": "projection_system_diagram.png",
+    "status": "failed",
+    "error": "HTTP Error 418: ",
+    "url": "https://www.scimath.org/images/stories/sky/05-05.PNG",
+    "source": "https://www.scimath.org/fieldtrip-central/item/13406-2024-10-19-20-56-54-8?showall=1"
+  },
+  {
+    "filename": "references\\06_commons\\exterior_2021_crop.jpg",
+    "status": "downloaded",
+    "bytes": 460825
+  },
+  {
+    "filename": "references\\06_commons\\exterior_2024.jpg",
+    "status": "downloaded",
+    "bytes": 18522644
+  },
+  {
+    "filename": "references\\06_commons\\exterior_2009.jpg",
+    "status": "downloaded",
+    "bytes": 305411
+  },
+  {
+    "filename": "exterior_2021.jpg",
+    "status": "failed",
+    "error": "HTTP Error 429: Too many requests (f061ab2)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Bangkok_planetarium.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bangkok_planetarium.jpg"
+  },
+  {
+    "filename": "commons_20250430124606.jpg",
+    "status": "failed",
+    "error": "HTTP Error 429: Too many requests (f061ab2)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/%D0%91%D0%B0%D0%BD%D0%B3%D0%BA%D0%BE%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%D1%80%D0%B8%D1%83%D0%BC_(20250430124606).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%BD%D0%B3%D0%BA%D0%BE%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%D1%80%D0%B8%D1%83%D0%BC_(20250430124606).jpg"
+  },
+  {
+    "filename": "references\\06_commons\\commons_20250430124612.jpg",
+    "status": "downloaded",
+    "bytes": 3675095
+  },
+  {
+    "filename": "commons_20250430124613.jpg",
+    "status": "failed",
+    "error": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/%D0%91%D0%B0%D0%BD%D0%B3%D0%BA%D0%BE%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%D1%80%D0%B8%D1%83%D0%BC_(20250430124613).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%BD%D0%B3%D0%BA%D0%BE%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%D1%80%D0%B8%D1%83%D0%BC_(20250430124613).jpg"
+  },
+  {
+    "filename": "commons_20250430133517.jpg",
+    "status": "failed",
+    "error": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/%D0%91%D0%B0%D0%BD%D0%B3%D0%BA%D0%BE%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%D1%80%D0%B8%D1%83%D0%BC_(20250430133517).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%BD%D0%B3%D0%BA%D0%BE%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%D1%80%D0%B8%D1%83%D0%BC_(20250430133517).jpg"
+  },
+  {
+    "filename": "commons_20250430134334.jpg",
+    "status": "failed",
+    "error": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/%D0%91%D0%B0%D0%BD%D0%B3%D0%BA%D0%BE%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%D1%80%D0%B8%D1%83%D0%BC_(20250430134334).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%BD%D0%B3%D0%BA%D0%BE%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%D1%80%D0%B8%D1%83%D0%BC_(20250430134334).jpg"
+  },
+  {
+    "filename": "commons_20250430134338.jpg",
+    "status": "failed",
+    "error": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/%D0%91%D0%B0%D0%BD%D0%B3%D0%BA%D0%BE%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%D1%80%D0%B8%D1%83%D0%BC_(20250430134338).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%BD%D0%B3%D0%BA%D0%BE%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%D1%80%D0%B8%D1%83%D0%BC_(20250430134338).jpg"
+  },
+  {
+    "filename": "commons_20250430134355.jpg",
+    "status": "failed",
+    "error": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/%D0%91%D0%B0%D0%BD%D0%B3%D0%BA%D0%BE%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%D1%80%D0%B8%D1%83%D0%BC_(20250430134355).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%BD%D0%B3%D0%BA%D0%BE%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%D1%80%D0%B8%D1%83%D0%BC_(20250430134355).jpg"
+  },
+  {
+    "filename": "commons_20250430134411.jpg",
+    "status": "failed",
+    "error": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/%D0%91%D0%B0%D0%BD%D0%B3%D0%BA%D0%BE%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%D1%80%D0%B8%D1%83%D0%BC_(20250430134411).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%BD%D0%B3%D0%BA%D0%BE%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%D1%80%D0%B8%D1%83%D0%BC_(20250430134411).jpg"
+  },
+  {
+    "filename": "commons_20250430134752.jpg",
+    "status": "failed",
+    "error": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/%D0%91%D0%B0%D0%BD%D0%B3%D0%BA%D0%BE%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%D1%80%D0%B8%D1%83%D0%BC_(20250430134752).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%BD%D0%B3%D0%BA%D0%BE%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%D1%80%D0%B8%D1%83%D0%BC_(20250430134752).jpg"
+  },
+  {
+    "filename": "commons_20250430134802.jpg",
+    "status": "failed",
+    "error": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/%D0%91%D0%B0%D0%BD%D0%B3%D0%BA%D0%BE%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%D1%80%D0%B8%D1%83%D0%BC_(20250430134802).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%BD%D0%B3%D0%BA%D0%BE%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%D1%80%D0%B8%D1%83%D0%BC_(20250430134802).jpg"
+  },
+  {
+    "filename": "commons_20250430134841.jpg",
+    "status": "failed",
+    "error": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/%D0%91%D0%B0%D0%BD%D0%B3%D0%BA%D0%BE%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%D1%80%D0%B8%D1%83%D0%BC_(20250430134841).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%BD%D0%B3%D0%BA%D0%BE%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%D1%80%D0%B8%D1%83%D0%BC_(20250430134841).jpg"
+  },
+  {
+    "filename": "commons_20250430134913.jpg",
+    "status": "failed",
+    "error": "HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/%D0%91%D0%B0%D0%BD%D0%B3%D0%BA%D0%BE%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%D1%80%D0%B8%D1%83%D0%BC_(20250430134913).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B0%D0%BD%D0%B3%D0%BA%D0%BE%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B0%D1%80%D0%B8%D1%83%D0%BC_(20250430134913).jpg"
+  }
+]

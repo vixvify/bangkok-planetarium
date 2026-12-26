@@ -1,0 +1,91 @@
+{
+  "blender": "5.3.1",
+  "objects": 1249,
+  "collections": {
+    "AISLES": 32,
+    "CAMERAS": 15,
+    "DIGITAL_PROJECTORS": 40,
+    "DOME_SHELL": 13,
+    "ENTRANCE": 89,
+    "EXTERIOR": 367,
+    "GROUND": 1,
+    "LIGHTING": 36,
+    "PROJECTION_SCREEN": 1,
+    "SEATS": 324,
+    "SIGNAGE": 2,
+    "THEATER": 185,
+    "ZEISS_PROJECTOR": 144
+  },
+  "screen_bounds": [
+    20.600000381469727,
+    20.600000381469727,
+    10.300000190734863
+  ],
+  "crown": 13.680000305175781,
+  "shell_diameter": 22.399999618530273,
+  "meshes": 860,
+  "materials": 43,
+  "shell_min_radius": 11.124999014179314,
+  "evaluated_shell_height": 11.200736045837402,
+  "invalid_meshes": [],
+  "zero_area": [],
+  "light_checks": [
+    [
+      810.0,
+      0.0,
+      0.0
+    ],
+    [
+      4.0,
+      1.0,
+      0.0
+    ],
+    [
+      15.0,
+      1.0,
+      1.0
+    ]
+  ],
+  "chair_contacts": [],
+  "nearby_pairs": 720,
+  "row_counts": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "SEATS_r_z": [
+    3.3303835653132485,
+    9.292048840150274,
+    0.6100000143051147,
+    1.8023172616958618
+  ],
+  "ZEISS_PROJECTOR_r_z": [
+    0.0,
+    2.615000009536743,
+    0.6039999723434448,
+    4.284427165985107
+  ],
+  "DIGITAL_PROJECTORS_r_z": [
+    1.3646515016934375,
+    2.2020578943714284,
+    0.898228645324707,
+    2.2450063228607178
+  ],
+  "GLB": {
+    "meshes": 875,
+    "materials": 43,
+    "nodes": 1213,
+    "triangles_unique": 343168,
+    "nonunit_normals": 0,
+    "reimported_chairs": 324,
+    "reimported_screen": [
+      20.600000381469727,
+      20.600000381469727,
+      10.300000190734863
+    ],
+    "reimported_chair_meshes": 1
+  }
+}
