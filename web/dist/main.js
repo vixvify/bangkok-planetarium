@@ -3,12 +3,10 @@ import {GLTFLoader} from './vendor/examples/jsm/loaders/GLTFLoader.js'
 import {mergeGeometries} from './vendor/examples/jsm/utils/BufferGeometryUtils.js'
 const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)]
 const icons={
- images:'M4 3h16v18H4z M4 16l5-5 4 4 3-3 4 4 M14 8h.5',
+ movie:'M3 5h18v14H3zM10 9l5 3-5 3z',light:'M9 18h6M10 21h4M9 15c0-3-4-3-4-8a7 7 0 1 1 14 0c0 5-4 5-4 8Z',
  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 2.8Q12 12 12 14M12 17v.2',
  full:'M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6',
- x:'M5 5l14 14M5 19 19 5',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
- star:'M12 2Q12 12 22 12Q12 12 12 22Q12 12 2 12Q12 12 12 2M19 2v5M16.5 4.5h5',
- galaxy:'M13 12c0-3-5-1-3 2 2 4 9 1 8-4C16 2 4 4 3 13m8-1c0 3 5 1 3-2-2-4-9-1-8 4 2 8 14 6 15-3',
+ x:'M5 5l14 14M5 19 19 5',
  walk:'M13 4a1.4 1.4 0 1 1 0-.1M6 12V9l6-3 3 5 4 1M12 6l-2 8 5 3 1 5M10 14l-1 4-4 4',
  dome:'M2 20h20M4 20v-7h16v7M6 13a6 6 0 1 1 12 0M10 20v-4h4v4',
  door:'M3 21h18M5 21V4l11-2v19m0-15h3v15M12 12h.3',
@@ -17,20 +15,8 @@ const icons={
  eye:'M2 12Q12-4 22 12Q12 28 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0'
 }
 const views=[
- ['หน้าอาคาร','dome',1,36,.05,.166],['ทางเข้า','door',-13.4,19.4,0,.091],
- ['ประตูห้องฉาย','eye',0,14.7,0,-.055],['ห้องฉาย','chair',0,8.41,0,.129],['เครื่องฉาย','zeiss',-2.48,1.62,-.98,.39]]
-const album=[['front','ด้านหน้า'],['front-left','เฉียงซ้าย'],['front-right','เฉียงขวา'],['facade','ป้ายและผนัง'],['entrance','ทางเข้า'],['aerial','มุมสูง · แนวหลังคาโดยประมาณ'],['rear','ด้านหลัง · รูปทรงโดยประมาณ'],['portal','ประตูห้องฉาย'],['auditorium','ห้องฉายดาว'],['projector','เครื่องฉายดาว'],['optics','Carl Zeiss Mark IV'],['stars','ท้องฟ้ากลางคืน'],['galaxy','กาแล็กซี'],['cutaway','ผังที่นั่งโดยประมาณ'],['section','ภาพตัดอาคาร']]
-let photo=0
-function showPhoto(i){
- photo=(i+album.length)%album.length
- const [file,caption]=album[photo]
- $('#still').src=window.stills?.[file]||'renders/'+file+'.jpg'
- $('#still').alt=caption
- $('#captions span').textContent=caption+'   ·   '+(photo+1)+' / '+album.length
-}
-$('#album').onclick=()=>{showPhoto(photo);$('#photos').showModal()}
-$('#prev').onclick=()=>showPhoto(photo-1)
-$('#next').onclick=()=>showPhoto(photo+1)
+ ['หน้าอาคาร','dome',1,36,.05,.144],['ทางเข้า','door',-13.4,19.4,0,.091],
+ ['ประตูห้องฉาย','eye',0,14.7,0,-.055],['ห้องฉาย','chair',0,8.41,0,.129],['Zeiss','zeiss',-2.48,1.62,-.98,.39],['ดิจิทัล','movie',.876,2.92,.58,-.312]]
 $('#help').onclick=()=>$('#how').showModal()
 $$('.close').forEach(b=>b.onclick=()=>b.parentElement.close())
 if(!document.fullscreenEnabled)$('#full').hidden=true
@@ -42,10 +28,11 @@ $$('[data-icon]').forEach(b=>{
 })
 const scene=new T.Scene(), camera=new T.PerspectiveCamera(55,1,.035,220)
 const canvas=document.createElement('canvas')
+canvas.addEventListener("webglcontextcreationerror",()=>failed("WebGL 2 unavailable"))
 const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'})
 $('#world').append(canvas)
 renderer.shadowMap.enabled=true
-renderer.shadowMap.type=T.PCFSoftShadowMap
+renderer.shadowMap.type=T.PCFShadowMap
 renderer.shadowMap.autoUpdate=false
 renderer.toneMapping=T.ACESFilmicToneMapping
 renderer.toneMappingExposure=1.01
@@ -56,14 +43,28 @@ Object.assign(sun.shadow.camera,{left:-26,right:26,top:26,bottom:-26,near:1,far:
 sun.shadow.camera.updateProjectionMatrix()
 sun.shadow.bias=-.00022;sun.shadow.normalBias=.019
 const ambient=new T.HemisphereLight(0xe6eeff,0xe8d9c4,1.64)
-const key=new T.PointLight(0xfff6ea,88,17)
-key.position.set(-1,6.9,1)
-const rim=new T.PointLight(0xbcd4ff,66,14)
-rim.position.set(3.5,4.6,-3)
+// Three fixed directions sample the dome. Only their colour and strength vary.
+const sectors=Array.from({length:3},(_,i)=>{
+ const angle=i*2*Math.PI/3-Math.PI/2
+ const lamp=new T.DirectionalLight(0xffffff,0)
+ lamp.position.set(16*Math.cos(angle),19,16*Math.sin(angle))
+ lamp.castShadow=true
+ lamp.shadow.mapSize.set(1536,1536)
+ Object.assign(lamp.shadow.camera,{left:-11,right:11,top:11,bottom:-11,near:8,far:40})
+ lamp.shadow.bias=-.00022;lamp.shadow.normalBias=.014;lamp.shadow.radius=3
+ lamp.shadow.autoUpdate=false
+ scene.add(lamp)
+ return {lamp,angle,colour:new T.Color(0)}
+})
+sun.shadow.autoUpdate=false
+const casters=[],seatMeshes=[]
+const fill=new T.PointLight(0xfff4ed,0,9)
+fill.position.set(-1.9,4.8,3.9)
+scene.add(fill)
 const entranceLight=new T.PointLight(0xfff1d3,20,7)
 entranceLight.position.set(-13.4,3.38,13.4)
 const doorLight=entranceLight.clone();doorLight.position.set(0,3.7,13.03)
-scene.add(sun,ambient,key,rim,entranceLight,doorLight)
+scene.add(sun,ambient,entranceLight,doorLight)
 const ground=new T.Mesh(new T.PlaneGeometry(160,160),new T.MeshStandardMaterial({color:0xa2acb1,roughness:.93}))
 ground.rotation.x=-Math.PI/2;ground.position.y=-.022;ground.receiveShadow=true;scene.add(ground)
 const sky=document.createElement('canvas');sky.width=512;sky.height=256
@@ -78,14 +79,14 @@ scene.fog=new T.Fog(0xd9e3eb,39,85)
 document.body.style.background='linear-gradient(#92bfe6,#e6eff7 60%,#dae5ed)'
 const pi=Math.PI,clamp=T.MathUtils.clamp
 const doors=[],chairs=new Map(),batches=new Map(),mats=new Set()
-let screen,mode=0,field,nebula,active=-1,ready=false
+let screen,active=-1,ready=false
 const aim={x:1,z:36,pitch:.16,yaw:0},keys=new Set()
 let route=[],glassOp=0,portalOp=0,dirty=true,last=0,forceFrames=5
 function resize(){
  const w=innerWidth,h=innerHeight
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5,Math.sqrt(2350000/(w*h))))
  renderer.setSize(w,h);camera.aspect=w/h
- const focal=active===0?Math.max(51,Math.atan(.918/camera.aspect)*360/pi):active===4?68:75
+ const focal=active===0?Math.max(53,Math.atan(.918/camera.aspect)*360/pi):active===4?71:active===5?64:75
  camera.fov=Math.min(focal,103);camera.updateProjectionMatrix();dirty=true
 }
 addEventListener('resize',resize)
@@ -100,12 +101,14 @@ function fitModel(model){
   m.side=T.DoubleSide
   if(m.name.includes('projection surface')){
    screen=new T.MeshBasicMaterial({color:0xe4e8f2,side:T.DoubleSide,toneMapped:false})
-   o.material=screen
+   domeUV(o);o.material=screen;screen.onBeforeCompile=shadeScreen
   }
   if(m.name.includes('Recliner')||m.name.includes('Salmon')||m.name.includes('Seat |'))m.roughness=.65
   if(m.name.includes('bronze | letters')){m.color.setHex(0xc67522);m.metalness=.46}
   if(m.name.includes('glass')||m.name.includes('Low-E')){m.metalness=.57;m.envMapIntensity=.23}
+  if(m.emissive?.getHex())m.userData.savedGlow=m.emissiveIntensity
   mats.add(m)
+  if(m.name.startsWith("Fluting"))m.onBeforeCompile=shadeWall
   if((o.parent.userData.name||o.parent.name).startsWith('Bank')||name.startsWith('Bank ')&&name.includes('row')){
    if(!chairs.has(o.geometry))chairs.set(o.geometry,{m,transforms:[]})
    chairs.get(o.geometry).transforms.push(o.matrixWorld.clone());return
@@ -135,69 +138,311 @@ function fitModel(model){
  })
  for(const [geo,{m,transforms}] of chairs){
   const o=new T.InstancedMesh(geo,m,transforms.length)
+  seatMeshes.push(o);o.receiveShadow=true;casters.push([o,true])
   transforms.forEach((t,i)=>o.setMatrixAt(i,t));scene.add(o)
  }
  for(const {m,inside,geos} of batches.values()){
   const o=new T.Mesh(mergeGeometries(geos),m)
-  o.castShadow=o.receiveShadow=!inside;scene.add(o)
+  o.receiveShadow=true
+  if(m!==screen){casters.push([o,inside]);o.castShadow=!inside}
+  scene.add(o)
  }
  if(!screen||!chairs.size)throw Error('Missing dome or seating')
- batches.clear();renderer.shadowMap.needsUpdate=true
+ batches.clear()
+ // Bake static shadow maps independently so the outer shell never blocks the dome lights.
+ sun.shadow.needsUpdate=renderer.shadowMap.needsUpdate=true
+ renderer.render(scene,camera)
+ for(const [o,inside] of casters)o.castShadow=inside
+ for(const {lamp} of sectors)lamp.shadow.needsUpdate=true
+ renderer.shadowMap.needsUpdate=true
 }
 
-function skyImage(galaxy){
- const cn=document.createElement('canvas');cn.width=2048;cn.height=1024
- const c=cn.getContext('2d')
- c.fillStyle='#020719';c.fillRect(0,0,2048,1024)
- let seed=285
- const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
- if(galaxy){
-  c.globalCompositeOperation='lighter'
-  for(let i=0;i<1450;i++){
-   let x=rand()*2048,y=293+114*Math.sin(x*pi/1024+.48)+(rand()+rand()+rand()-1.5)*113,r=rand()*104+7
-   const color=['#32175213','#02327515','#ea567415','#14b9ff11'][i%4]
-   for(const u of [x,x-2048,x+2048]){
-    if(u< -r||u>2048+r)continue
-    const p=c.createRadialGradient(u,y,0,u,y,r);p.addColorStop(0,color);p.addColorStop(1,'#00000000')
-    c.fillStyle=p;c.fillRect(u-r,y-r,2*r,2*r)
-   }
-  }
- }
- for(let i=0;i<9300;i++){
-  const u=rand()*2048,v=rand()*512
-  c.fillStyle='rgba(208,229,255,'+(.33+rand()*.67)+')'
-  c.beginPath();c.arc(u,v,rand()**6*1.33+.46,0,pi*2);c.fill()
- }
- const map=new T.CanvasTexture(cn);map.mapping=T.EquirectangularReflectionMapping
- map.colorSpace=T.SRGBColorSpace
- return map
+// A centred, equidistant 180-degree dome master. The UV centre is the zenith.
+// The lower edge of the source points forward from the auditorium entry (-Z).
+const clip=document.createElement('video')
+clip.playsInline=true
+clip.loop=true
+clip.preload='auto'
+let sourceURL='',projecting=false,texture=null,angle=0,mirrored=false
+const player=$('#player'), choose=$('#choose'), file=$('#movie')
+// House lights and cove have independent controls. Preserve them across a screening.
+const lightControls=['house','edge'].map(id=>({
+ toggle:$('#'+id),level:$('#'+id+'Level'),pct:$('#'+id+'Pct')
+}))
+const tint=$('#tint'), panel=$('#lighting'), master=$('#master')
+const domeLight={value:0},wash={value:new T.Color(0)},film={value:0}
+let beforeMovie=null
+function levels(){
+ return lightControls.map(({toggle,level})=>toggle.ariaPressed==='true'?Number(level.value)/100:0)
 }
-function lighting(state){
- mode=state
- $$('#mode button').forEach((b,i)=>{b.classList.toggle('on',i===state);b.setAttribute('aria-pressed',i===state)})
- if(!screen)return
- screen.color.setHex(state?0xffffff:0xdde4ef)
- if(state){
-  const texture=state===1?(field??=skyImage(false)):(nebula??=skyImage(true))
-  screen.onBeforeCompile=s=>{
-   s.uniforms.showMap={value:texture}
-   s.vertexShader='varying vec3 ray;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nray=position;')
-   s.fragmentShader='uniform sampler2D showMap; varying vec3 ray;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nvec3 d=normalize(ray); diffuseColor.rgb=texture2D(showMap, vec2(.5+atan(d.x,d.z)/6.2831853,.5+asin(d.y)/3.1415926)).rgb;')
-  }
- }else screen.onBeforeCompile=()=>{}
- screen.customProgramCacheKey=()=>String(state)
- screen.needsUpdate=true
- for(const m of mats){
-  if(m.name.startsWith('Horizon'))m.emissiveIntensity=state?.27:1.4
-  if(m.name.startsWith('Floor strip'))m.emissiveIntensity=state?3:.16
+function refreshLights(){
+ for(const {toggle,level,pct} of lightControls){
+  pct.textContent=toggle.ariaPressed==='true'?level.value+'%':'ปิด'
  }
+ master.textContent=levels().some(Boolean)?'ปิดไฟทั้งหมด':'เปิดไฟทั้งหมด'
+ for(const b of $$('#colors button'))b.ariaPressed=String(b.dataset.color===tint.value)
  dirty=true
 }
+function setSwitch(i,on){
+ const {toggle,level}=lightControls[i]
+ if(on&&+level.value===0)level.value=level.defaultValue
+ toggle.ariaPressed=String(on)
+ refreshLights()
+}
+for(const [i,{toggle,level}] of lightControls.entries()){
+ toggle.onclick=()=>setSwitch(i,toggle.ariaPressed!=='true')
+ level.oninput=()=>setSwitch(i,+level.value>0)
+}
+master.onclick=()=>{
+ const on=!levels().some(Boolean)
+ setSwitch(0,on);setSwitch(1,on)
+}
+tint.oninput=()=>setSwitch(1,true)
+for(const b of $$('#colors button')){
+ b.style.background=b.dataset.color;b.ariaLabel=b.title
+ b.onclick=()=>{tint.value=b.dataset.color;setSwitch(1,true)}
+}
+function showPanel(open){
+ panel.hidden=!open
+ $('#lights').ariaExpanded=String(open)
+ if(open&&!player.hidden)player.hidden=true
+ if(!open&&projecting)player.hidden=false
+}
+$('#lights').onclick=()=>showPanel(panel.hidden)
+$('#dismiss').onclick=()=>showPanel(false)
+document.addEventListener('pointerdown',e=>{
+ if(!panel.hidden&&!e.target.closest('#lighting,#lights'))showPanel(false)
+})
+refreshLights()
+
+// Bangkok NanoDimmer reference series. Height is metres above the screen rim.
+// Keep the narrow LED highlight separate from the broad wash reaching the crown.
+function shadeScreen(shader){
+ Object.assign(shader.uniforms,{domeLight,wash,film})
+ shader.vertexShader='varying float elevation;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+  '#include <begin_vertex>\nelevation=max(position.y,0.0);')
+ shader.fragmentShader='varying float elevation; uniform vec3 wash; uniform float domeLight,film;\n'+shader.fragmentShader.replace('#include <opaque_fragment>', `
+  vec3 base = vec3(.49,.535,.64) * domeLight * (.72+.28*exp(-elevation*.38));
+  float broad = 1.12 + .42*exp(-elevation*.46);
+  float rim = 2.8*exp(-elevation*2.15) + 47.0*exp(-elevation*6.9);
+  // Compress brightness once for the whole colour so the rim keeps its hue.
+  float peak = max(wash.r,max(wash.g,wash.b));
+  vec3 hue = wash/max(peak,1e-6);
+  float chroma = 1.0-min(hue.r,min(hue.g,hue.b));
+  float strength = smoothstep(.38,.92,chroma)*smoothstep(0.,.26,peak);
+  float brightness = 1.0-exp(-peak*(broad+rim));
+  vec3 core = mix(hue,vec3(1.),.42*exp(-elevation*9.0));
+  vec3 cove = mix(1.0-exp(-wash*(broad+rim)),core*brightness,strength);
+  // Tint the diffuse screen reflection without recolouring the film.
+  base *= mix(vec3(1.),hue,.86*strength);
+  vec3 screenLight = film*outgoingLight + base;
+  outgoingLight = screenLight + max(vec3(0.),1.0-screenLight)*cove;
+  #include <opaque_fragment>`)
+}
+function shadeWall(shader){
+ shader.uniforms.wash=wash
+ shader.vertexShader='varying float dropFromCove;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+  '#include <begin_vertex>\ndropFromCove=max(2.72-position.y,0.0);')
+ shader.fragmentShader='varying float dropFromCove; uniform vec3 wash;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+  outgoingLight += wash * (diffuseColor.rgb+.045) * (3.5*exp(-dropFromCove*7.)+.7*exp(-dropFromCove*1.5));
+  #include <opaque_fragment>`)
+}
+
+// Sample a small copy of the current frame. Weight each ray by the spherical area
+// it represents, then map it through the same texture transform used by the screen.
+const probe=document.createElement('canvas')
+probe.width=probe.height=48
+const probeCtx=probe.getContext('2d',{willReadFrequently:true})
+let lastSample=-1,lastProbeAt=-Infinity
+const srgb=Array.from({length:256},(_,v)=>new T.Color().setRGB(v/255,0,0,T.SRGBColorSpace).r)
+const rays=[]
+for(let y=0;y<32;y++)for(let x=0;x<32;x++){
+ const dx=(x+.5)/16-1,dz=(y+.5)/16-1,r=Math.hypot(dx,dz)
+ if(r>1)continue
+ const theta=r*pi/2
+ const weights=sectors.map(({angle})=>{
+  const dot=(dx*Math.cos(angle)+dz*Math.sin(angle))*Math.sin(theta)/r
+  return Math.sin(theta)/theta*Math.pow(Math.max(0,.55+.7*dot),2)
+ })
+ rays.push({uv:new T.Vector2(.5+dx/2,.5+dz/2),weights})
+}
+function sampleDome(now){
+ if(!texture||clip.readyState<2||lastSample===clip.currentTime||(now-lastProbeAt<75&&!clip.paused))return
+ lastProbeAt=now
+ lastSample=clip.currentTime
+ probeCtx.drawImage(clip,0,0,48,48)
+ const pixels=probeCtx.getImageData(0,0,48,48).data
+ const sums=sectors.map(()=>[0,0,0,0])
+ const mapped=new T.Vector2()
+ texture.updateMatrix()
+ for(const {uv,weights} of rays){
+  mapped.copy(uv).applyMatrix3(texture.matrix)
+  const i=4*(Math.floor(48*(1-mapped.y))*48+Math.floor(48*mapped.x))
+  for(let j=0;j<3;j++){
+   const sum=sums[j],w=weights[j]
+   for(let c=0;c<3;c++)sum[c]+=w*srgb[pixels[i+c]]
+   sum[3]+=w
+  }
+ }
+ sums.forEach(([r,g,b,w],i)=>sectors[i].colour.setRGB(r/w,g/w,b/w))
+}
+function illuminate(hall,inside,now){
+ const [house,edge]=levels()
+ if(projecting)sampleDome(now)
+ domeLight.value=house;film.value=projecting?1:0
+ wash.value.set(tint.value).multiplyScalar(edge)
+ sun.intensity=inside?0:2.14
+ entranceLight.intensity=doorLight.intensity=hall?0:20
+ fill.intensity=hall?house*32:0
+ const bounce=new T.Color(0)
+ sectors.forEach(({lamp,colour},i)=>{
+  lamp.intensity=hall?1:0
+  lamp.color.set([0xf0f4ff,0xffe9d9,0xbcd4ff][i]).multiplyScalar(house*[1.53,.85,1.08][i])
+  lamp.color.add(wash.value.clone().multiplyScalar(.15))
+  if(projecting){
+   lamp.color.add(colour.clone().multiplyScalar(.73))
+   bounce.add(colour.clone().multiplyScalar(.12))
+  }
+ })
+ ambient.intensity=hall?1:inside?1.09:1.64
+ ambient.color.set(0xe6eeff);ambient.groundColor.set(0x8d9caa)
+ if(hall){
+  ambient.color.multiplyScalar(house*.8).add(wash.value.clone().multiplyScalar(.22)).add(bounce)
+  ambient.groundColor.copy(ambient.color).multiplyScalar(.31)
+ }
+ scene.environmentIntensity=hall?house*.54+edge*.055:.42
+ for(const m of mats){
+  if(m.name.startsWith('Horizon')){
+   m.emissive.copy(wash.value);m.emissiveIntensity=2.8
+  }else if(m.name.startsWith('Floor strip'))m.emissiveIntensity=house*.82
+  else if(m.userData.savedGlow!==undefined)m.emissiveIntensity=m.userData.savedGlow*(hall?house:1)
+ }
+}
+
+function domeUV(mesh){
+ const g=mesh.geometry,positions=g.attributes.position
+ const uv=new T.BufferAttribute(new Float32Array(positions.count*2),2)
+ for(let i=0;i<positions.count;i++){
+  const x=positions.getX(i),z=positions.getZ(i),r=Math.hypot(x,z)
+  const scale=r>1e-7?Math.atan2(r,positions.getY(i))/(Math.PI*r):0
+  uv.setXY(i,.5+x*scale,.5+z*scale)
+ }
+ g.setAttribute('uv',uv)
+}
+function adjust(){
+ lastSample=-1;lastProbeAt=-Infinity
+ if(!texture)return
+ const w=clip.videoWidth,h=clip.videoHeight
+ const size=Math.min(w,h)
+ texture.center.set(.5,.5)
+ texture.rotation=angle*Math.PI/180
+ texture.repeat.set((mirrored?-1:1)*size/w,size/h)
+ $('#rotation').textContent=angle+'°'
+ $('#mirror').setAttribute('aria-pressed',mirrored)
+ dirty=true
+}
+function toggleProjection(on){
+ if(on&&!projecting){
+  beforeMovie={tint:tint.value,levels:lightControls.map(({toggle,level})=>[toggle.ariaPressed,level.value])}
+  setSwitch(0,false);setSwitch(1,false)
+  showPanel(false)
+ }else if(!on&&beforeMovie){
+  tint.value=beforeMovie.tint
+  beforeMovie.levels.forEach(([pressed,value],i)=>{
+   lightControls[i].toggle.ariaPressed=pressed
+   lightControls[i].level.value=value
+  })
+  beforeMovie=null;refreshLights()
+ }
+ projecting=on
+ screen.map=on?texture:null
+ screen.color.setHex(0xffffff)
+ screen.needsUpdate=true
+ dirty=true
+}
+function clearMovie(){
+ clip.pause()
+ clip.removeAttribute('src');clip.load()
+ if(sourceURL)URL.revokeObjectURL(sourceURL)
+ sourceURL=''
+ texture?.dispose();texture=null
+ if(screen)toggleProjection(false)
+ player.hidden=true
+ $('#notice').hidden=true
+ file.value=''
+}
+function notice(msg){
+ $('#notice').textContent=msg
+ $('#notice').hidden=!msg
+}
+function watch(){
+ if(seated)aim.yaw=Math.atan2(aim.x,aim.z)
+ else jump(3)
+ aim.pitch=.62;dirty=true
+}
+function play(){
+ clip.play().then(()=>notice('')).catch(e=>{
+  if(e.name!=='AbortError')notice('แตะเล่นเพื่อเริ่มฉาย หากไฟล์เล่นไม่ได้ ลอง MP4 หรือ WebM ที่เบราว์เซอร์รองรับ')
+ })
+}
+function openMovie(f){
+ if(!f||!ready)return
+ clearMovie()
+ sourceURL=URL.createObjectURL(f)
+ clip.src=sourceURL
+ notice('กำลังเปิดวิดีโอ…')
+ angle=0;mirrored=false
+ $('#title').textContent=f.name
+ $('#title').title=f.name
+ if(!seated)watch()
+ play()
+}
+clip.onloadeddata=()=>{
+ if(!sourceURL)return
+ if(Math.max(clip.videoWidth,clip.videoHeight)>renderer.capabilities.maxTextureSize){
+  clearMovie();notice('ความละเอียดเกินขนาดที่อุปกรณ์รองรับ');return
+ }
+ texture=new T.VideoTexture(clip)
+ texture.colorSpace=T.SRGBColorSpace
+ texture.minFilter=texture.magFilter=T.LinearFilter
+ player.hidden=false
+ adjust();toggleProjection(true);sync()
+ notice(clip.paused?'กดเล่นเพื่อเริ่มฉาย':'')
+}
+clip.onerror=()=>{
+ if(!sourceURL)return
+ clearMovie();notice('เปิดวิดีโอไม่ได้ กรุณาใช้ไฟล์ที่เบราว์เซอร์รองรับ เช่น MP4 (H.264) หรือ WebM')
+}
+function stamp(n){return Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')}
+function sync(){
+ const dur=Number.isFinite(clip.duration)?clip.duration:0
+ $('#seek').value=dur?clip.currentTime/dur*1000:0
+ $('#time').textContent=stamp(clip.currentTime)+' / '+stamp(dur)
+ $('#play').textContent=clip.paused?'เล่น':'หยุดชั่วคราว'
+ $('#audio').textContent=clip.muted?'เปิดเสียง':'ปิดเสียง'
+ dirty=true
+}
+for(const ev of ['play','pause','volumechange','timeupdate','seeked','durationchange'])clip.addEventListener(ev,sync)
+$('#seek').oninput=e=>{if(Number.isFinite(clip.duration))clip.currentTime=e.target.value*clip.duration/1000}
+$('#play').onclick=()=>clip.paused?play():clip.pause()
+$('#audio').onclick=()=>{clip.muted=!clip.muted}
+$('#rotate').onclick=()=>{angle=(angle+90)%360;adjust()}
+$('#mirror').onclick=()=>{mirrored=!mirrored;adjust()}
+$('#end').onclick=clearMovie
+$('#watch').onclick=watch
+$('#min').onclick=()=>{
+ player.classList.toggle('compact')
+ $('#min').textContent=player.classList.contains('compact')?'ขยาย':'ย่อ'
+}
+choose.onclick=()=>file.click()
+file.onchange=()=>openMovie(file.files[0])
+window.ondragover=e=>e.preventDefault()
+window.ondrop=e=>{e.preventDefault();openMovie(e.dataTransfer.files[0])}
+
 function jump(i){
+ leaveSeat()
  const [,,x,z,yaw,pitch]=views[i]
- Object.assign(aim,{x,z,yaw,pitch});stop();keys.clear();active=i;resize()
- if(i<3)lighting(0)
- if(i===4&&mode)lighting(0)
+ Object.assign(aim,{x,z:i===0&&innerWidth/innerHeight<.68?46:z,yaw,pitch});stop();keys.clear();active=i;resize()
  dirty=true
 }
 function stop(){
@@ -205,30 +450,26 @@ function stop(){
  $('#walk span').textContent='เดินเข้าชม'
  dirty=true
 }
-const path=[[-13.4,18.3],[-13.4,13.9],[-13.4,10.45],[-11.4,10.45],[-10.5,10.7],[-9,11.94],[-7,13.52],[-3,13.52],[0,13.52],[0,11.9],[0,8.55],[0,4.25],[0,2.94]]
+const path=[[-13.4,18.3],[-13.4,13.9],[-13.4,10.45],[-11.4,10.45],[-10.5,10.7],[-9,10.95],[-8.2,12.61],[-7,13.52],[-3,13.52],[0,13.52],[0,11.9],[0,8.55],[0,4.25],[0,2.94]]
 $('#walk').onclick=()=>{
  if(route.length)return stop()
  const {x,z}=aim
  let k=0
  if(z>17.5)k=0
- else if(x< -9.6&&z>12)k=z>14.5?1:2
- else if(x>=-8.9&&z>11&&z<15.8)k=7
+ else if(x< -9.6&&z>12)k=z>14.5?1:Math.abs(x+13.4)<.69?2:1
+ else if(x>=-8.9&&z>11&&z<15.8)k=Math.abs(x)<.77?9:7
  else if(x< -9.6&&z<12&&z>7)k=3
  else {jump(0);k=0}
  route=path.slice(k);document.body.classList.add('guiding');$('#walk span').textContent='หยุดเดิน'
 }
 $$('#views button').forEach((b,i)=>b.onclick=()=>jump(i))
-$$('#mode button').forEach((b,i)=>b.onclick=()=>{lighting(i);aim.pitch=i?.56:.14})
 const direction={KeyW:'w',ArrowUp:'w',KeyA:'a',ArrowLeft:'a',KeyD:'d',ArrowRight:'d',KeyS:'s',ArrowDown:'s',ShiftLeft:'shift',ShiftRight:'shift'}
 addEventListener('keydown',e=>{
- if($('dialog[open]')){
-  if($('#photos').open&&e.key.startsWith('Arrow'))showPhoto(photo+(e.key==='ArrowLeft'?-1:1))
-  return
- }
+ if($('dialog[open]'))return
+ if(e.target.matches?.('input')&&e.key.startsWith('Arrow'))return
  if(!ready||e.metaKey||e.ctrlKey||e.altKey)return
  if(e.code==='KeyR')jump(0)
- if(e.key==='Escape')stop()
- if(['1','2','3'].includes(e.key)){if(active<3)jump(3);lighting(+e.key-1);aim.pitch=mode?.56:.15}
+ if(e.key==='Escape'){stop();showPanel(false);standUp()}
  if(direction[e.code]){stop();keys.add(direction[e.code]);e.preventDefault()}
 })
 addEventListener('keyup',e=>keys.delete(direction[e.code]))
@@ -237,24 +478,78 @@ $$('#pad button').forEach(b=>{
  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);stop();keys.add(b.dataset.dir)}
  b.onlostpointercapture=b.onpointercancel=b.onpointerup=()=>keys.delete(b.dataset.dir)
 })
-let drag=null
-canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];stop()}
+let seated=false
+function leaveSeat(){
+ seated=false;$('#stand').hidden=true;dirty=true
+}
+function standUp(){
+ if(!seated)return
+ const r=Math.hypot(aim.x,aim.z),scale=passage(Math.round((r-3.64)/1.04))/r
+ aim.x*=scale;aim.z*=scale
+ leaveSeat()
+}
+$('#stand').onclick=standUp
+function selectSeat(x,y){
+ if(!document.body.classList.contains('hall'))return
+ const ray=new T.Raycaster()
+ ray.setFromCamera({x:2*x/innerWidth-1,y:1-2*y/innerHeight},camera)
+ const [hit]=ray.intersectObjects(scene.children,false)
+ if(!hit||!seatMeshes.includes(hit.object))return
+ const m=new T.Matrix4()
+ hit.object.getMatrixAt(hit.instanceId,m)
+ const p=new T.Vector3().setFromMatrixPosition(m)
+ Object.assign(aim,{x:p.x,z:p.z,yaw:Math.atan2(p.x,p.z),pitch:.42})
+ seated=true;$('#stand').hidden=false;dirty=true
+}
+let drag=null,tap=null
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);tap=drag=[e.clientX,e.clientY];stop()}
 canvas.onpointermove=e=>{
  if(!drag)return
+ if(tap&&Math.hypot(tap[0]-e.clientX,tap[1]-e.clientY)>5)tap=null
  const speed=(e.pointerType==='touch'? .005:.0035)
  aim.yaw-=(e.clientX-drag[0])*speed
  aim.pitch=clamp(aim.pitch-(e.clientY-drag[1])*speed,-1.37,1.55)
  drag=[e.clientX,e.clientY];dirty=true
 }
-canvas.onlostpointercapture=canvas.onpointerup=()=>drag=null
+canvas.onpointerup=e=>{
+ if(tap)selectSeat(e.clientX,e.clientY)
+ drag=tap=null
+}
+canvas.onlostpointercapture=canvas.onpointercancel=()=>drag=tap=null
+// Centre lines in front of the six rows, accounting for the reclined backrests.
+function passage(row){return 3.18+row*1.04}
+function inRow(r){
+ const row=Math.round((r-3.18)/1.04)
+ return row>=0&&row<6&&Math.abs(r-passage(row))<.105
+}
+function aisleOffset(x,z){
+ const a=Math.atan2(x,z)
+ return Math.abs(Math.sin(Math.round(a/(pi/3))*(pi/3)-a)*Math.hypot(x,z))
+}
+function walkStep(a,dx,dz){
+ const x=a.x+dx,z=a.z+dz,r=Math.hypot(x,z),old=Math.hypot(a.x,a.z)
+ if(old>2.82&&old<9.91&&r>2.82&&r<9.91){
+  const across=aisleOffset(x,z)
+  if(across>.336&&r>3.21&&r<9.48){
+   const row=Math.round((old-3.18)/1.04)
+   const gap=passage(row)
+   if(row>=0&&row<6&&(inRow(old)||Math.abs(old-gap)<.305&&aisleOffset(a.x,a.z)<=.336)){
+    // Follow a curved gap instead of colliding with the seat behind it.
+    a.x=x*gap/r;a.z=z*gap/r;return
+   }
+  }
+  if(allowed(x,z)){a.x=x;a.z=z;return}
+ }
+ if(allowed(x,a.z))a.x=x
+ if(allowed(a.x,z))a.z=z
+}
 function allowed(x,z){
  if(Math.abs(x)>24||z< -22||z>51)return false
  const r=Math.hypot(x,z)
  if(r<10.95){
   if(r<2.83)return false
   if(r>9.94)return z>0&&Math.abs(x)<.76
-  if(r<3.16||r>9.48)return true
-  return Math.abs(Math.sin(Math.round(Math.atan2(x,z)/(pi/3))*(pi/3)-Math.atan2(x,z))*r)<.336
+  return r<=3.21||r>9.48||inRow(r)||aisleOffset(x,z)<=.336
  }
  if(z>16.32||x>15.51||x< -17.57||z< -15.1){
   if(x>9.48&&x<15.4&&z>15.9&&z<17.38)return false
@@ -267,7 +562,7 @@ function allowed(x,z){
  }
  if(x< -9.16&&z>11.5)return Math.abs(x+13.4)<.69
  if(x< -16.8||x>14.7||z< -14.3)return false
- if(x< -7.48&&z>13.1+(x+9.5)*1.04)return false
+ if(x>=-9.6&&x< -7.48&&z>13.1+(x+9.5)*1.04)return false
  if(z>15.4||z< -14)return false
  if(z>10.44&&z<11.37&&Math.abs(x)<1.64)return Math.abs(x)<.76
  return true
@@ -276,7 +571,7 @@ function frame(now){
  requestAnimationFrame(frame)
  if(!ready||$('dialog[open]')){last=now;return}
  const dt=clamp((now-last)/1000,0,.085);last=now
- if(!dirty&&!keys.size&&!route.length&&forceFrames--<0)return
+ if(!(projecting&&!clip.paused)&&!dirty&&!keys.size&&!route.length&&forceFrames--<0)return
  const a=aim, speed=dt*(keys.has('shift')?5.4:2.72)
  if(route.length){
   const [x,z]=route[0],dx=x-a.x,dz=z-a.z,d=Math.hypot(dx,dz)
@@ -288,23 +583,20 @@ function frame(now){
   if(d<=step+.002)route.shift()
   if(!route.length)stop()
  }else if(keys.size){
+  if(seated&&[...keys].some(k=>k!=='shift'))standUp()
   const f=+keys.has('w')-keys.has('s'),s=+keys.has('d')-keys.has('a'),k=speed/Math.max(1,Math.hypot(f,s))
   const dx=k*(s*Math.cos(a.yaw)-f*Math.sin(a.yaw)),dz=k*(-s*Math.sin(a.yaw)-f*Math.cos(a.yaw))
-  if(allowed(a.x+dx,a.z))a.x+=dx
-  if(allowed(a.x,a.z+dz))a.z+=dz
+  walkStep(a,dx,dz)
  }
  const {x,z}=a,r=Math.hypot(x,z)
  const inside=x> -17.25&&x<15.1&&z> -14.7&&z<(x< -9.6?11.84:15.85)
  const hall=r<10.57
- let index=hall?(r<3.35?4:3):inside?2:x< -8&&z<24?1:0
- const aspect=innerWidth/innerHeight
+ let index=hall?(r<3.35?(active===5?5:4):3):inside?2:x< -8&&z<24?1:0
+ 
  if(active!==index){active=index;resize()}
  $$('#views button').forEach((b,i)=>b.classList.toggle('on',i===index))
  document.body.classList.toggle('in',inside);document.body.classList.toggle('hall',hall)
- const dark=hall&&mode
- sun.intensity=inside?0:2.14;ambient.intensity=dark?.115:inside?1.09:1.64
- key.intensity=dark?1.4:88;rim.intensity=dark?7:66
- scene.environmentIntensity=dark?.035:.42
+ illuminate(hall,inside,now)
  const g=Math.abs(x+13.4)<1.89&&Math.abs(z-11.85)<2.39?1:0
  const p=Math.abs(x)<1.78&&Math.abs(z-10.7)<2.36?1:0
  glassOp+=(g-glassOp)*Math.min(1,dt*7)
@@ -312,7 +604,7 @@ function frame(now){
  for(const d of doors)d.mesh.position.x=d.base+d.sign*(d.kind==='glass'?glassOp*.935:portalOp*1.098)
  dirty=Math.abs(g-glassOp)+Math.abs(p-portalOp)>.001
  const steps=x< -9.65&&x> -17.2?clamp((13.8-z)*.46875,0,.6):0
- camera.position.set(x,1.62+(inside?.60:steps),z)
+ camera.position.set(x,(seated?1.14:1.62)+(inside?.60:steps),z)
  camera.rotation.set(a.pitch,a.yaw,0,'YXZ')
  renderer.render(scene,camera)
 }
@@ -322,7 +614,7 @@ function failed(e){
 }
 function start(gltf){
  try{
-  fitModel(gltf.scene);jump(0);lighting(0)
+  fitModel(gltf.scene);jump(0);toggleProjection(false);choose.disabled=false
   ready=true;document.body.classList.add('ready');$('#load').hidden=true;requestAnimationFrame(frame)
  }catch(e){failed(e)}
 }

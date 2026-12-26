@@ -6,15 +6,23 @@
 
 ## Viewing
 
-Blender 5.3.1 with Cycles. The file opens on the front camera. Select a camera in CAMERAS and press Ctrl + Numpad 0. Use rendered shading or F12. Set a labelled frame in the timeline to change lighting.
+Blender 5.3.1 with Cycles. The file opens on the front camera. Select a camera in CAMERAS and press Ctrl + Numpad 0. Use rendered shading or F12. The saved scene opens with the house lights on and the screen blank. The revision removes all three preset choices and their show previews.
 
-| Frame | Suggested camera | State |
-|---|---|---|
-| 1 | auditorium, projector | House lights and white screen |
-| 2 | stars | Dark hall and red aisle lights |
-| 3 | galaxy | Procedural nebula |
+### Interactive walkthrough
 
-The GLB has static house-mode materials and cameras. Viewer lighting will vary. Use the blend file for light cues, nodes, curves and modifiers. Cutaway and section are render-time views. Switching to these cameras alone leaves the roof intact. Recreate the temporary cuts with the render command below.
+Open [walkthrough.html](../output/walkthrough.html) directly in a WebGL 2 browser. This single file embeds the GLB, Three.js r180, and the viewer. The renders are stored separately in output/renders and have been removed from both versions of the website. The separate [site source](../web/dist/) uses relative URLs and needs HTTP for module loading.
+
+- Select **เดินเข้าชม** for the guided route or walk with WASD, arrows or the on-screen pad. Drag to look around. Shift speeds up movement and R returns to the front. The six shortcuts include **Zeiss** and **ดิจิทัล**.
+- Walk sideways from a radial aisle into the gap in front of any row. The controller follows the curve of the row. Click or tap a visible chair to sit at a 1.14 m eye height. Select **ลุกจากที่นั่ง** or walk to stand in the gap. Starting a movie while seated preserves the seat.
+- **ไฟโดม** controls the house lights and perimeter separately. The defaults are 44% and 36%. Choose a preset or a custom colour for the cove. **ปิดไฟทั้งหมด** blacks out the room with an empty screen. During a film, the screen itself still casts light.
+- Select **ฉายวิดีโอ** or drop a browser-decodable file onto the page. Use a single, centred 180° equidistant fisheye domemaster with a circle spanning the shorter dimension. The centre maps to the zenith and the bottom of the circle points forward from the hall entrance. A dual-fisheye or equirectangular source needs conversion first.
+- The player switches off the house and cove lights and maps video frames directly to the inside of the curved screen. Pause, scrub, mute, rotate by 90°, mirror horizontally or continue walking. **ปิดวิดีโอ** releases the local file and restores the blank dome and the previous lighting settings. No video is bundled or uploaded. Codec support and maximum texture size depend on the device.
+
+The viewer estimates light from three broad areas of the dome. It downsamples video to a 48 × 48 buffer, integrates linear RGB with angular weights and the current rotation and reflection, and updates three lights and diffuse fill at about 13 Hz or less. The virtual light directions are fixed. Their relative intensities vary with the movie, changing which shadows are visible. The auditorium uses separate cached shadow maps for its static seats and equipment. The upper dome wash and bright rim follow the [Bangkok NanoDimmer photo series](https://www.megastar.jp/en/bangkok-nanodimmer/). Select **ฟ้าอมเขียว** with the house lights off to see the cyan wash. The wall gradient follows the house-light photograph. This interactive approximation does not measure venue brightness or trace individual rays from the screen.
+
+The automatic sliding doors and walking route between the entrance and the theater are navigation aids. The actual circulation plan and door mechanism are unverified. The web renderer batches geometry, animates door leaves and uses its own lighting.
+
+The GLB has static house-mode materials and cameras. Viewer lighting will vary. Use the blend file for nodes, curves and modifiers. Cutaway and section are render-time views. Switching to these cameras alone leaves the roof intact. Recreate the temporary cuts with the render command below.
 
 ## Scale and assumptions
 
@@ -28,7 +36,7 @@ The GLB has static house-mode materials and cameras. Viewer lighting will vary. 
 | Entry | Four shallow rises, 0.60 m landing, shaded glass leaves, square piers and railings |
 | Seating | Six banks of six concentric rows, 4, 6, 8, 10, 12 and 14 chairs per bank by row. 324 model chairs is a fit estimate, not a verified capacity. |
 | Floor | Level with radial aisles about 0.91 m wide. Row centres at radii 3.64–8.84 m. No clear evidence of a stepped rake. |
-| Mechanism | Rail radius 2.56 m, axis 2.96 m above floor, optical axis tilted 6° |
+| Mechanism | Rail radius 2.56 m, axis 2.96 m above floor, optical axis tilted 5° |
 
 ## Evidence and iteration
 
@@ -36,7 +44,9 @@ Compared three neutral massing renders against front_spaceman.jpg, exterior_2021
 
 The raised Thai and English signs use editable outlines shaped in Windows with Leelawadee UI Bold and Arial Bold. Visually checked the Thai marks and right-aligned lettering in the facade render. The original typeface and finish are uncertain. No font binary or photograph is embedded. Keep the private reference files separate from any distribution.
 
-[Time Out's 2020 series](https://www.timeout.com/bangkok/th/news/bangkok-planetarium-new-system-071520) shows the horizontal twin heads, open barrels, supports, central lift, guard and two inclined digital units. Angular positions and optical details are estimates. The model does not simulate working gears or calibrated astronomy. The muted salmon chairs, contrasting backs, wave trim, pleated liners and tied curtains follow the house-light images. Repeated openings, compass alignment and position of the red and navy door are inferred. Only the photographed face and short apron were reconstructed. Areas between the drum and envelope are empty. There are no exhibitions, invented corridors, neighbouring structures, detached arcade, landscape or outdoor exhibits.
+[Time Out's 2020 series](https://www.timeout.com/bangkok/th/news/bangkok-planetarium-new-system-071520) shows the horizontal twin heads, open barrels, supports, central lift, guard and two inclined digital units. The [Zeiss close-up](../output/renders/optics.png) incorporates the two supplied detail photographs into the lens plates, stepped rings, offset locking bars, polar heads, cable runs, trunnions, bracing and drives. The near-horizontal pose follows the Bangkok installation. [SciMath](https://www.scimath.org/other-article/item/7427-2017-08-08-08-14-37) describes a pair of Christie units with fisheye optics. The [side projector view](../output/renders/digital.png) shows inclined bodies, pivot frames, grips, ventilation louvres, controls, wiring, long lens collars and convex tips. The exact casing, controls, optical prescriptions, fasteners, cable routing, angles and mounting dimensions are estimates. The web projection uses one texture across the hemisphere without hardware edge blending.
+
+The model does not simulate working gears or calibrated astronomy. The muted salmon chairs, contrasting backs, wave trim, pleated liners and tied curtains follow the house-light images. Repeated openings, compass alignment and position of the red and navy door are inferred. Only the photographed face and short apron were reconstructed. Areas between the drum and envelope are empty. There are no exhibitions, invented corridors, neighbouring structures, detached arcade, landscape or outdoor exhibits.
 
 ## Regeneration on Windows
 
@@ -48,6 +58,8 @@ $blender = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
 & $blender -b --factory-startup -t 10 --python-exit-code 1 -P scripts/build_planetarium.py -- build
 & $blender -b --factory-startup -t 10 --python-exit-code 1 -P scripts/build_planetarium.py -- render
 & $blender -b --factory-startup output/bangkok_planetarium.blend --python-exit-code 1 -P scripts/validate.py
+& $blender -b --factory-startup --python-exit-code 1 -P scripts/web_assets.py
+node scripts/check_web.cjs
 ```
 
 Omit the mode for a full build and render. Append camera names after render to select views. Block images go to work. The render command rebuilds from parameters. Use F12 for a hand-edited file. The included lettering.json is sufficient. Run scripts/lettering.ps1 with WPF and the named fonts only to regenerate changed inscriptions.
@@ -56,12 +68,12 @@ Edit R, RO, F, Z, H, W, plan, courses and slits for the envelope. ROWS, AISLE, P
 
 ## Checks and resulting files
 
-[Validation data](validation.json) records the reopened Blender file and the GLB round trip. The final scene has 1,648 objects in the 13 requested collections, including GROUND. There are no other campus models. The file uses metric units at 1.0, identity object scales and no external file paths. The screen normals point inward and outer surface normals point outward. The solidified inner skin stays at least 0.825 m outside the projection surface. Blender's mesh checks returned no invalid mesh datablocks or zero-area polygons. All objects and collections were enabled for rendering on reopen.
+[Validation data](validation.json) records the reopened Blender file and the GLB round trip. The final scene has 1,310 objects in the 13 requested collections, including GROUND. There are no other campus models. The file uses metric units at 1.0, identity object scales and no external file paths. The screen normals point inward and outer surface normals point outward. The solidified inner skin stays at least 0.825 m outside the projection surface. Blender's mesh checks returned no invalid mesh datablocks or zero-area polygons. All objects and collections were enabled for rendering on reopen.
 
 The first seat layout had 24 contacts at the tightest radius. Limiting capacity by the clear width at the armrests removed these contacts. Triangle intersection tests of the revised 720 nearby pairs found no chair-to-chair intersections. Chair geometry runs from radius 3.33 m to 9.29 m, outside the guard's 2.615 m maximum radius. The projector hardware stays within the screen. The radial and vertical envelope tests cover the principal assemblies. They are not an exhaustive test of fasteners, overlapping trims, construction tolerances or watertightness.
 
-The light and screen shader keys were evaluated at frames 1, 2 and 3 after opening the saved blend. The initial star test showed oversized dots, so the final procedural field uses smaller cores. The GLB includes 1,275 meshes and 40 materials. Its buffers, indices, material references, finite coordinates and normal lengths were checked. Reimport into an empty Blender scene preserved the 20.60 × 20.60 × 10.30 m screen, Thai sign mesh and all 324 chairs using one shared mesh. The background session reported denied writes to Blender's user thumbnail and extension caches. The project saved and reopened normally without changing preferences.
+The reopened scene has a single static lighting setup and a blank screen. The GLB includes 937 meshes and 43 materials. Its buffers, indices, material references, finite coordinates and normal lengths were checked. Reimport into an empty Blender scene preserved the 20.60 × 20.60 × 10.30 m screen, Thai sign mesh and all 324 chairs using one shared mesh. The background session reported denied writes to Blender's user thumbnail and extension caches. The project saved and reopened normally without changing preferences.
 
 The two cut views are complementary. The overhead view isolates the hall. The sectional view removes the near half of the external shell and part of the seating to show the ceiling separation. Open section edges are presentation cuts only. The close entrance and portal views document different doors. The blank rear is an uncertainty study.
 
-
+The offline viewer was exercised in Edge with a generated, silent 768 × 512 VP8 WebM test pattern. Checks included walking, jumping to viewpoints, playback, pause, rotation, reflection and clearing the projection. Narrow-screen layout was checked at a simulated 390 × 844 viewport. No physical phone or venue-supplied film was available. After a final route adjustment, the Node check sampled 1,400 positions along the path, verified barriers and angular UV coordinates, and compared the bundled model and viewer code with their sources.

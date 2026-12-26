@@ -35,13 +35,9 @@ for m in bpy.data.meshes:
  if m.validate(verbose=False):invalid.append(m.name)
  if any(f.area<1e-10 for f in m.polygons):tiny.append(m.name)
 result['invalid_meshes']=invalid;result['zero_area']=tiny
-result['light_checks']=[]
-for i in [1,2,3]:
- S.frame_set(i)
- t=scr.data.materials[0].node_tree
- result['light_checks'].append([bpy.data.lights['House bounce'].energy,next(n.inputs[0].default_value for n in t.nodes if n.type=='MIX_SHADER'),next(n.inputs[0].default_value for n in t.nodes if n.type=='MIX_RGB' and n.blend_type=='MIX')])
-assert [q[1:] for q in result['light_checks']]==[[0,0],[1,0],[1,1]]
-S.frame_set(1)
+assert S.frame_end==1 and not S.timeline_markers
+assert not scr.data.materials[0].node_tree.animation_data
+result['projection']='blank'
 chairs=list(C['SEATS'].objects)
 assert len(set(o.data for o in chairs))==1
 verts=[v.co.copy() for v in chairs[0].data.vertices]

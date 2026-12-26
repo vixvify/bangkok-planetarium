@@ -175,8 +175,8 @@ views={
  'auditorium':((-3.68,-6.375,2.33),(0,0,2.87),18.8),
  'optics':((-3.24,-2.61,2.22),(-.21,0,3.47),30),
  'projector':((2.05,-5.65,2.58),(0,0,2.78),31),
- 'stars':((0,-8.35,1.91),(0,0,5.48),13),
- 'galaxy':((0,-8.35,1.91),(0,0,5.48),13),
+ 'digital':((1.65,-4.05,2.52),(.07,-1.809,1.69),33),
+
  'cutaway':((16,-21,24),(0,0,1.38),34),
  'entrance':((-19,-23,2.2),(-12.6,-12.8,3.1),29),
  'portal':((0,-13.85,1.95),(0,-10.6,1.994),19.5),
@@ -368,7 +368,7 @@ floor=mat('Rubber aisle','787984',.39,0,0,25)
 seatfloor=mat('Underseat | graphite','535461',.55,0,0,25)
 curtain=mat('Pleated smoke velvet','595773',.87)
 wall=mat('Acoustic charcoal','383744',.77)
-red=mat('Floor strip | ruby','ff3927',.35,0,.4)
+red=mat('Floor strip | ruby','ff3927',.35,0,.095)
 cove=mat('Horizon | tunable','dae4ff',.42,0,4)
 colors=[mat('Fluting | '+n,h,.62,0,.14) for n,h in [('petrol','158ab3'),('lagoon','186387'),('marine','273861'),('wine','73213c'),('crimson','9a2739')]]
 def bake_piece(o):
@@ -542,8 +542,8 @@ black=mat('Blackened brass','10131c',.3,.48)
 badge=mat('Warning enamel','f79937',.31,.37)
 AXIS=F+2.96
 ARM=1.427
-BALL=.464
-TILT=radians(8)
+BALL=.468
+TILT=radians(5)
 YAW=radians(-24)
 def ball(n,p,r,a,N=32):
  return lathe(n,[(r*cos(i*pi/24),r*sin(i*pi/24)) for i in range(-12,13)],a,p,N)
@@ -594,14 +594,16 @@ def accessories(P,A,s):
    t=tau*i/num+off
    d=X*cos(a)+radial(t)*sin(a)
    u=radial(t+pi/2);v=d.cross(u)
+   twist=.66-t
+   u=u*cos(twist)+v*sin(twist);v=d.cross(u)
    p=center+d*BALL
    # Shallow domed circular shutters with a recessed stepped pupil and offset latch
-   f.turn(p,d,[(-.028,0),(-.028,.138),(-.004,.138),(.007,.127),(.016,.109),(.017,.059),(.012,.056),(.012,0)],gun,32)
-   f.turn(p,d,[(.016,.092),(.032,.081),(.039,.067),(.039,.049),(.019,.041),(.016,.092)],patina,28)
+   f.turn(p,d,[(-.028,0),(-.028,.139),(-.004,.139),(.007,.127),(.016,.109),(.017,.059),(.012,.056),(.012,0)],gun,32)
+   f.turn(p,d,[(.016,.092),(.023,.081),(.027,.067),(.027,.049),(.019,.041),(.016,.092)],patina,28)
    f.turn(p,d,[(.021,0),(.021,.046),(.028,.04),(.028,0)],black)
    f.turn(p,d,[(.028,0),(.028,.029),(.033,.019),(.034,0)],lens)
-   q=p+d*.045-v*.046
-   f.tube(q-u*.094,q+u*.094,.009,edge,10)
+   q=p+d*.036-v*.043
+   f.tube(q-u*.078,q+u*.104,.011,trim,10)
    for sign in [-1,1]:
     r=q+u*(.085*sign)
     f.tube(r-d*.043,r+d*.006,.012,trim,8)
@@ -671,9 +673,34 @@ def accessories(P,A,s):
  for y,r,w,m in [(.848,.068,.018,edge),(.866,.052,.019,black),(.885,.034,.026,cast),(.911,.013,.009,bronze)]:
   f.tube(P(0,s*y),P(0,s*(y+w)),r,m,24)
  # Trunnion shaft ends, saucer-shaped counterweights, adjustment screws and paired cable runs
- p=P(0,s*.725,.15)
+ p=P(0,s*.805,.143)
  f.turn(p,Zaxis,[(0,0),(0,.047),(.078,.058),(.14,.156),(.164,.214),(.172,.214),(.175,0)],cast,48)
- f.tube(p+Zaxis*.172,p+Zaxis*.214,.069,gun,24)
+ f.tube(p+Zaxis*.172,p+Zaxis*.249,.113,gun,44)
+ f.tube(p+Zaxis*.249,p+Zaxis*.389,.086,cast,44)
+ for j in range(32):
+  d=polar(.113,j*tau/32,0)
+  f.tube(p+d+Zaxis*.172,p+d+Zaxis*.247,.006,trim)
+ # Tilted saddle, outboard roller, sloping restraint and two parallel motor packs
+ c=P(-s*.181,s*.461,.379)
+ f.tube(c-X*.088,c+X*.075,.074,cast,28)
+ f.tube(c-X*.098,c+X*.086,.032,black,22)
+ f.run([P(s*.245,s*.398,-.24),P(-s*.105,s*.467,.304),c],.022,trim,12)
+ for tilt in [-1,1]:
+  q=P(.082*tilt,s*.24,-.446)
+  for y,h,r,m in [(-.181,.147,.085,cast),(-.034,.058,.092,trim),(.024,.112,.067,black),(.136,.051,.055,edge)]:
+   f.tube(q+Y*y,q+Y*(y+h),r,m,26)
+  f.tube(q+Y*.14,P(tilt*.095,s*.39,-.23),.024,trim)
+  f.run([q+Y*(.093+.227*i/18)-Zaxis*.052*sin(i*pi/18)+X*.087*sin(i*pi/18) for i in range(19)],.005,black)
+ for k in range(22):
+  t=pi*(1.12+.76*k/21)
+  q=P(.447*cos(t),s*.289,.457*sin(t))
+  f.tube(q,q+Y*.028,.012,edge,6)
+  if k:f.tube(prev,q,.012,trim)
+  prev=q
+ # Flanged two-piece gearbox with sloped cover
+ for h,r,depth,m in [(.226,.452,.052,gun),(.278,.428,.032,cast),(.31,.409,.022,black)]:
+  f.tube(origin+Y*h,origin+Y*(h+depth),r,m,52)
+
  for k in range(6):
   d=polar(1,k*tau/6,0)
   f.tube(p+d*.034-Zaxis*.081,p+d*.108+Zaxis*.121,.006,edge)
@@ -686,6 +713,81 @@ def accessories(P,A,s):
    mid=start.lerp(P(0,s*.678),d)
    f.tube(mid-Y*.057,mid+Y*.058,.039,gun,8)
  f.flush('Zeiss | auxiliary drives, yoke and wiring '+str(s))
+
+def digital_unit(s, yaw):
+ # Associated Christie pair. Local Z follows the inclined optical axis.
+ tilt=.414
+ p=polar(s*1.716,yaw+pi/2,F+.826)
+ M=Euler((-s*tilt,0,yaw)).to_matrix()
+ X=M@V((1,0,0));Y=M@V((0,s,0));Z=M@V((0,0,1))
+ def at(x,y,z):return p+X*x+Y*y+Z*z
+ def base(x,y,z):return p+X*x+polar(s*y,yaw+pi/2,z)
+ def body(n,x,y,z,w,d,h,m,b=.003):return box(n,at(x,y,z),(w,d,h),m,b,M.to_euler())
+ def stand(n,x,y,z,w,d,h,m,b=.004):return box(n,base(x,y,z),(w,d,h),m,b,(0,0,yaw))
+ f=Fittings()
+ body('Christie | main enclosure',0,0,0,.737,.568,.819,black,.021)
+ body('Ribbed top plate',0,0,.415,.737,.568,.032,gun,.008)
+ body('Rear access panel',0,.291,.028,.636,.022,.675,gun,.011)
+ for z in (-.332,-.068,.211):
+  body('Access panel seam',0,.305,z,.597,.008,.008,black,.002)
+ for u in (-1,1):
+  # Cantilever side plates with open handles, pivot bolts, slot and bearing washers.
+  x=.377*u
+  body('Cheek plate',x,0,.022,.024,.524,.748,gun,.009)
+  for y in (-.236,.236):
+   body('Edge extrusion',x*1.047,y,.023,.021,.031,.776,cast)
+   for z in (-.326,.02,.358):
+    f.tube(at(x,y,z),at(x*1.094,y,z),.009,steel,6)
+  body('Grip rail',.396*u,.348,.243,.039,.034,.358,black,.008)
+  for z in [.072,.415]:body('Grip bridge',.396*u,.283,z,.04,.151,.031,cast)
+  stand('Foot rail',.436*u,0,-.47,.094,.763,.075,gun)
+  stand('Fork upright',.436*u,0,-.266,.075,.23,.432,black)
+  for h in [-.021,.021]:
+   stand('Fork web',.436*u+h,0,-.265,.009,.261,.442,cast)
+  for start,end,r,m in [(.366,.465,.156,black),(.405,.474,.117,cast),(.473,.489,.082,gun),(.488,.496,.044,trim),(.496,.509,.023,black)]:
+   f.tube(base(u*start,0,0),base(u*end,0,0),r,m,32)
+  for k in range(8):
+   t=k*pi/4
+   f.tube(base(.466*u,.099*cos(t),.099*sin(t)),base(.485*u,.099*cos(t),.099*sin(t)),.008,steel,6)
+  for y in (-.321,.321):
+   f.tube(base(u*.436,y,-.46),base(u*.436,y,-.418),.016,steel,6)
+  # high open rectangular frames seen above and behind each inclined case
+  stand('Equipment frame | upright',u*.532,-.06,.229,.033,.034,1.471,gun)
+  stand('Frame foot',u*.532,-.06,-.479,.098,.156,.04,cast)
+  for j in range(12):
+   f.tube(at(x*1.048,-.178+j*.032,-.317),at(x*1.048,-.178+j*.032,-.184),.009,black)
+  for k in range(14):
+   f.tube(at(.236*u,-.212+k*.032,.435),at(.342*u,-.212+k*.032,.435),.006,black)
+  for k in range(8):
+   for side in [-1,1]:
+    f.tube(at(.038*u+u*k*.036,side*.217,.435),at(.038*u+u*k*.036,side*.264,.435),.006,black)
+  for z in [-.28,.26]:
+   f.tube(at(u*.315,.288,z),at(u*.315,.314,z),.008,edge,6)
+ stand('Equipment frame | upper rail',0,-.06,.964,1.094,.034,.037,gun)
+ stand('Frame-mounted head',-.312,-.06,1.012,.123,.088,.069,cast)
+ f.tube(base(-.312,-.06,1.021),base(-.312,-.06,1.109),.032,gun,18)
+ # External cooling grilles and local control keypad
+ body('Status panel',-.09,.313,.082,.312,.018,.213,black)
+ body('LCD',-.152,.325,.089,.128,.007,.116,glass)
+ for i in range(3):
+  for j in range(5):
+   f.tube(at(-.043+.032*i,.318,.018+j*.032),at(-.043+.032*i,.337,.018+j*.032),.007,edge if j!=4 else white,10)
+ for j in range(10):
+  body('Rear louvre',.016,.31,-.266+.017*j,.55,.014,.006,black,.001)
+ body('Amber warning plate',-.202,.317,.312,.124,.013,.059,badge)
+ for i in range(3):body('Mark',-.18,.325,.299+.012*i,.065,.003,.003,black,0)
+ # Rotating locking collar, two draw tubes, flared shade and domed optical surface
+ for z,r,h,m in [(.43,.202,.018,black),(.448,.163,.019,trim),(.467,.15,.03,gun),(.497,.099,.054,black),(.551,.093,.274,cast),(.825,.101,.045,gun),(.87,.076,.128,black),(.998,.128,.02,trim)]:
+  f.tube(p+Z*z,p+Z*(z+h),r,m,44)
+ for i in range(32):
+  t=tau*i/32
+  f.tube(at(.15*cos(t),.15*sin(t),.466),at(.15*cos(t),.15*sin(t),.491),.004,alu,6)
+ f.turn(p,Z,[(.963,.076),(1.011,.148),(1.033,.148),(1.033,.115),(1.009,.097)],black,52)
+ f.turn(p,Z,[(1.016,0),(1.016,.112),(1.035,.106),(1.052,.084),(1.07,.04),(1.073,0)],lens,56)
+ for z in (.729,.782):body('Lens register',0,.094,z,.052,.005,.016,white,.001)
+ for j in range(3):
+  f.run([base(-.382-.036*j,.15+.165*sin(t*pi),-.445+.534*t+.063*sin(t*2*pi)) for t in [k/18 for k in range(19)]],.008,black)
+ f.flush('Christie | optical train and fittings '+str(s))
 
 def zeiss():
  global group
@@ -705,7 +807,7 @@ def zeiss():
  rod('Trunnion',P(0,-.857),P(0,.857),.144,gun,48)
  for s in (-1,1):
   # Slotted half shrouds around the instrument turntable
-  ring('Lift rim guard',1.247,F+1.067,.029,.413,wall,(YAW+(s-1)*pi/2-.66,YAW+(s-1)*pi/2+.66),42)
+  ring('Lift rim guard',1.247,F+.975,.031,.719,wall,(YAW+(s-1)*pi/2-.82,YAW+(s-1)*pi/2+.82),42)
   for i in range(6):
    a=i*tau/12+(pi if s<0 else 0)
    cyl('Turret fastener',polar(.996,a,F+1.15),.029,.026,trim,6)
@@ -725,65 +827,14 @@ def zeiss():
   ball('Optical globe',center,BALL,patina,80)
   accessories(P,A,s)
   group='DIGITAL_PROJECTORS'
-  yaw=YAW+.48
-  p=polar(s*1.746,yaw+pi/2,F+.785)
-  M=Euler((-s*.41,0,yaw)).to_matrix()
-  def at(x,y,z):return p+M@V((x,y,z))
-  for side in [-1,1]:
-   box('Projector fork',p+polar(side*.386,yaw,-.183),(.063,.463,.542),gun,.023,(0,0,yaw))
-   rod('Tilt pin',at(side*.319,0,0),at(side*.445,0,0),.096,trim,24)
-  box('Digital optical chassis',p,(.705,.581,.809),black,.036,M.to_euler())
-  for i in range(9):box('Cooling fin',at(0,s*.292,-.24+i*.043),(.531,.022,.013),cast,.003,M.to_euler())
-  box('Service label',at(.242,s*.291,.274),(.106,.012,.053),badge,.005,M.to_euler())
-  for lo,hi,r,m in [(.405,.439,.193,cast),(.439,.49,.145,trim),(.49,.829,.074,black),(.829,.868,.106,trim),(.868,.896,.096,lens)]:rod('Fisheye',at(0,0,lo),at(0,0,hi),r,m,36)
+  digital_unit(s,YAW+.48)
   group='ZEISS_PROJECTOR'
 if not block and mode!='testface':zeiss()
-def animated(owner,path,values):
- for fr,val in enumerate(values,1):
-  setattr(owner,path,val);owner.keyframe_insert(data_path=path,frame=fr)
-def light_states():
- S.frame_start=1;S.frame_end=3
- for i,title in enumerate(['HOUSE','STAR FIELD','NEBULA']):S.timeline_markers.new(title,frame=i+1)
- t=screen.node_tree;nodes=t.nodes;link=t.links.new
- def node(name,x,y):
-  q=nodes.new('ShaderNode'+name);q.location=(x,y);return q
- def mathop(op,a,b,x,y):
-  q=node('Math',x,y);q.operation=op;link(a,q.inputs[0])
-  if isinstance(b,(float,int)):q.inputs[1].default_value=b
-  else:link(b,q.inputs[1])
-  return q.outputs[0]
- def ramp(src,colors,x,y):
-  q=node('ValToRGB',x,y);link(src,q.inputs[0]);c=q.color_ramp
-  c.elements.remove(c.elements[1])
-  for i,(p,h) in enumerate(colors):
-   e=c.elements.new(p) if i else c.elements[0];e.position=p;e.color=rgb(h)
-  return q.outputs[0]
- co=node('TexCoord',-2010,990).outputs['Object']
- # Angularly continuous 3D field on the dome, without UV poles or imported imagery
- star=[]
- for i,(scale,size,lum) in enumerate([(3.8,.044,7),(10,.033,1.35),(1.47,.027,13)]):
-  y=1920-i*410
-  v=node('TexVoronoi',-1600,y);v.inputs['Scale'].default_value=scale;link(co,v.inputs['Vector'])
-  d=mathop('MULTIPLY',v.outputs[0],1/size,-1380,y)
-  m=mathop('MULTIPLY',d,1,-1180,y);m.node.use_clamp=True
-  star.append(mathop('MULTIPLY',mathop('SUBTRACT',m,1,-995,y),-lum,-810,y))
- stars=mathop('ADD',mathop('ADD',star[0],star[1],-604,1600),star[2],-397,1420)
- dot=node('VectorMath',-1670,603);dot.operation='DOT_PRODUCT'
- link(co,dot.inputs[0]);dot.inputs[1].default_value=(.36,.45,-.82)
- noise=node('TexNoise',-1610,99);noise.inputs['Scale'].default_value=.47;noise.inputs['Detail'].default_value=8;noise.inputs['Roughness'].default_value=.67;link(co,noise.inputs[0])
- band=mathop('ABSOLUTE',mathop('ADD',dot.outputs['Value'],1.5,-1380,608),0,-1180,608)
- fac=mathop('SUBTRACT',noise.outputs[0],mathop('MULTIPLY',band,.053,-995,608),-810,448)
- neb=ramp(fac,[(0,'020519'),(.16,'071137'),(.26,'272560'),(.364,'603683'),(.43,'b75688'),(.49,'427fbd'),(.556,'54d3df'),(.67,'ffeacc')],-590,559)
- mix=node('MixRGB',-241,710);mix.inputs[1].default_value=rgb('04091c');link(neb,mix.inputs[2]);animated(mix.inputs[0],'default_value',[0.,0.,1.])
- add=node('MixRGB',2,868);add.blend_type='ADD';add.inputs[0].default_value=1.;link(mix.outputs[0],add.inputs[1]);link(stars,add.inputs[2])
- emit=node('Emission',211,783);link(add.outputs[0],emit.inputs[0]);emit.inputs[1].default_value=1.54
- shader=node('MixShader',456,487);link(nodes.get('Principled BSDF').outputs[0],shader.inputs[1]);link(emit.outputs[0],shader.inputs[2])
- animated(shader.inputs[0],'default_value',[0.,1.,1.])
- dest=nodes.get('Material Output');dest.location=(719,313);link(shader.outputs[0],dest.inputs[0])
- for m,vals in [(cove,[4.,.19,.52]),(red,[.095,5.,5.])]:animated(m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'],'default_value',vals)
+def house_lighting():
+ S.frame_start=1;S.frame_end=1
  def lamp(n,p,q,power,size,col):
   d=bpy.data.lights.new(n,'AREA');d.shape='DISK';d.size=size;d.color=col
-  animated(d,'energy',power)
+  d.energy=power[0]
   o=obj(n,d,p,'LIGHTING');o.rotation_euler=(V(q)-V(p)).to_track_quat('-Z','Y').to_euler()
   return d
  lamp('House bounce',(0,0,9),(0,0,0),[810,4,15],8,(.92,.947,1))
@@ -802,14 +853,14 @@ def light_states():
    lamp('Valance',polar(9.91,t,F+2.07),polar(10.24,t,F+1.32),[13,1.1,1.8],1.2,(.58,.87,1) if j%3==0 else (1,.45,.32))
  S.frame_set(1)
 def preview(k):
- S.frame_set({'stars':2,'galaxy':3}.get(k,1))
+ S.frame_set(1)
  for name in ('EXTERIOR','ENTRANCE','DOME_SHELL','PROJECTION_SCREEN','GROUND','SIGNAGE'):
   C[name].hide_render=(k=='cutaway')
  if k=='cutaway':bpy.data.objects['Sun'].hide_render=True
- shoot(k,760 if mode=='test' else 1400,4 if mode=='test' else (12 if k in ('stars','galaxy','projector','auditorium','portal') else 8))
+ shoot(k,760 if mode=='test' else 1400,4 if mode=='test' else (12 if k in ('optics','digital','projector','auditorium','portal') else 8))
  bpy.data.objects['Sun'].hide_render=False
 if mode not in ['block','testface']:
- light_states()
+ house_lighting()
  if mode=='test':
   for k in args[1:]:preview(k)
 
@@ -841,7 +892,7 @@ def save_model():
  S.frame_set(1);S.render.resolution_x=1400;S.render.resolution_y=840;S.cycles.samples=24
  S.render.filepath='//renders/preview.png'
  S['Period']='Before March 2026 closure | 2020-21 theatre'
- S['Controls']='House 1  /  Stars 2  /  Nebula 3. Choose the auditorium or stars camera and render.'
+ S['Controls']='Blank dome. Select auditorium, optics or digital to inspect the equipment.'
  S['Scale']='20.60 m screen, horizontal. Other dimensions approximate.'
  for a in bpy.context.screen.areas:
   if a.type=='VIEW_3D':
@@ -855,7 +906,7 @@ def save_model():
 def export_glb():
  for c in C.values():c.hide_render=False
  S.frame_set(1)
- # Publish static house look. The Mix Shader is a Cycles-only dome effect.
+ # Publish blank dome.
  t=screen.node_tree
  t.links.new(t.nodes['Principled BSDF'].outputs[0],t.nodes['Material Output'].inputs[0])
  bpy.ops.export_scene.gltf(filepath=str(out/'bangkok_planetarium.glb'),export_format='GLB',export_apply=True,export_animations=False,export_cameras=True,export_lights=False,export_extras=True)
@@ -867,6 +918,7 @@ if mode in ['all','build','render']:
    if k!='section':preview(k)
  if mode!='render':export_glb()
  if mode!='build' and 'section' in selected:section()
+
 
 
 

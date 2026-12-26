@@ -1,10 +1,10 @@
 {
   "blender": "5.3.1",
-  "objects": 1249,
+  "objects": 1310,
   "collections": {
     "AISLES": 32,
-    "CAMERAS": 15,
-    "DIGITAL_PROJECTORS": 40,
+    "CAMERAS": 14,
+    "DIGITAL_PROJECTORS": 102,
     "DOME_SHELL": 13,
     "ENTRANCE": 89,
     "EXTERIOR": 367,
@@ -23,29 +23,13 @@
   ],
   "crown": 13.680000305175781,
   "shell_diameter": 22.399999618530273,
-  "meshes": 860,
+  "meshes": 922,
   "materials": 43,
   "shell_min_radius": 11.124999014179314,
   "evaluated_shell_height": 11.200736045837402,
   "invalid_meshes": [],
   "zero_area": [],
-  "light_checks": [
-    [
-      810.0,
-      0.0,
-      0.0
-    ],
-    [
-      4.0,
-      1.0,
-      0.0
-    ],
-    [
-      15.0,
-      1.0,
-      1.0
-    ]
-  ],
+  "projection": "blank",
   "chair_contacts": [],
   "nearby_pairs": 720,
   "row_counts": [
@@ -66,19 +50,19 @@
     0.0,
     2.615000009536743,
     0.6039999723434448,
-    4.284427165985107
+    4.272103786468506
   ],
   "DIGITAL_PROJECTORS_r_z": [
-    1.3646515016934375,
-    2.2020578943714284,
-    0.898228645324707,
-    2.2450063228607178
+    1.342813331512719,
+    2.2669286717060575,
+    0.9184999465942383,
+    2.5349998474121094
   ],
   "GLB": {
-    "meshes": 875,
+    "meshes": 937,
     "materials": 43,
-    "nodes": 1213,
-    "triangles_unique": 343168,
+    "nodes": 1274,
+    "triangles_unique": 379320,
     "nonunit_normals": 0,
     "reimported_chairs": 324,
     "reimported_screen": [

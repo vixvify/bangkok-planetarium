@@ -9,10 +9,20 @@
 <header>
 <div class="brand"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#132940"/><path d="M8 33h35M12 32a14 14 0 0 1 28 0M25 17c-5 4-7 9-7 15m8-15c5 4 7 9 7 15" stroke="#f3e4c6" fill="none" stroke-width="1.55"/><ellipse cx="26" cy="26" rx="22" ry="6" fill="none" stroke="#f7b650" stroke-width="1.55" transform="rotate(-26 26 26)"/><path fill="#ffd183" d="m34 6 1.5 5L40 13l-4.5 1.5L34 20l-1.5-5.5L28 13l4.5-2Z"/></svg>
 <div>ท้องฟ้าจำลองกรุงเทพ<small>BANGKOK PLANETARIUM</small></div></div>
-<div class="actions"><button id="album" title="คลังภาพ" data-icon="images"><span>ภาพเรนเดอร์</span></button><button id="help" title="วิธีเดินชม" data-icon="help"></button><button title="เต็มจอ" id="full" data-icon="full"></button></div>
+<div class="actions"><button title="เลือกวิดีโอ Fisheye" id="choose" data-icon="movie" disabled>ฉายวิดีโอ</button><input hidden type="file" id="movie" accept="video/*,.mp4,.webm,.mov,.m4v"><button id="lights" title="ปรับไฟโดม" data-icon="light" aria-expanded="false" aria-controls="lighting"><span>ไฟโดม</span></button><button id="help" title="วิธีเดินชม" data-icon="help"></button><button title="เต็มจอ" id="full" data-icon="full"></button></div>
 </header>
-<aside id="mode" aria-label="แสงห้องฉาย">
-<button data-icon="sun" class="on">ไฟห้อง</button><button data-icon="star">ดวงดาว</button><button data-icon="galaxy">กาแล็กซี</button>
+<aside id="lighting" hidden aria-label="ปรับแสงในโดม">
+<div class="row"><strong>แสงในโดม</strong><button id="master">ปิดไฟทั้งหมด</button><button id="dismiss" title="ปิดแผงไฟ" data-icon="x"></button></div>
+<div class="row"><button class="switch" id="house" aria-pressed="true">ไฟห้อง</button><input type="range" id="houseLevel" aria-label="ความสว่างไฟห้อง" value="44" min="0" max="100"><output id="housePct"></output></div>
+<div class="row"><button class="switch" id="edge" aria-pressed="true">ไฟขอบ</button><input type="range" id="edgeLevel" aria-label="ความสว่างไฟขอบ" value="36" min="0" max="100"><output id="edgePct"></output></div>
+<div class="row" id="colors"><button data-color="#d3ddff" title="ขาวนวล"></button><button data-color="#ff9100" title="ส้ม"></button><button data-color="#ff002a" title="แดง"></button><button data-color="#a710ff" title="ม่วง"></button><button data-color="#105aff" title="น้ำเงิน"></button><button data-color="#00ffac" title="เขียว"></button><button data-color="#00dfff" title="ฟ้าอมเขียว"></button><input type="color" id="tint" title="เลือกสีเอง" aria-label="เลือกสีไฟขอบเอง" value="#d3ddff"></div>
+</aside>
+<button id="stand" hidden>ลุกจากที่นั่ง</button>
+<div id="notice" hidden role="status"></div>
+<aside id="player" hidden aria-label="ควบคุมวิดีโอ Fisheye">
+<div class="row"><strong id="title"></strong><button id="watch">มองจอ</button><button id="min">ย่อ</button><button id="end">ปิดวิดีโอ</button></div>
+<div class="row"><button id="play">เล่น</button><input type="range" min="0" max="1000" step="1" value="0" id="seek" aria-label="ตำแหน่งวิดีโอ"><output id="time"></output></div>
+<div class="row"><button id="audio">ปิดเสียง</button><button id="rotate">หมุน <span id="rotation">0°</span></button><button id="mirror" aria-pressed="false">กลับซ้ายขวา</button></div>
 </aside>
 <div id="load"><b>กำลังเตรียมอาคาร 1</b><progress max="100" value="8"></progress></div>
 <button id="walk" data-icon="walk"><span>เดินเข้าชม</span></button>
@@ -25,8 +35,9 @@
 <small>BUILDING 01 &nbsp; / &nbsp; EKKAMAI</small><h2>วิธีเดินชม</h2>
 <p>ลากหน้าจอเพื่อมองไปรอบ ๆ ใช้ปุ่ม <b>W A S D</b> ลูกศร หรือกดค้างที่แป้นบนจอเพื่อเดิน กด Shift พร้อมกันเพื่อเดินเร็ว</p>
 <p>เลือก “เดินเข้าชม” เพื่อเดินตามเส้นทางผ่านประตูทั้งสอง หยุดได้ด้วยการเดินเองหรือกดปุ่มเดิม เลือกจุดชมจากแถบล่างเพื่อย้ายไปทันที</p>
-<p>เลือกแสงด้านบนในห้องฉาย หรือใช้ปุ่ม 1 2 3 กด R เพื่อกลับหน้าอาคาร</p>
+<p>เดินจากทางเดินหลักเข้าช่องว่างระหว่างแถว หรือแตะเก้าอี้เพื่อนั่งชม กด “ลุกจากที่นั่ง” หรือเริ่มเดินเพื่อกลับไปยืนหน้าเก้าอี้</p>
+<p>กด “ไฟโดม” เพื่อปรับแสงห้องและสีไฟขอบแยกกัน ปิดไฟทั้งหมดเพื่อให้ห้องมืด เมื่อเริ่มฉาย ระบบดับไฟและใช้แสงจากวิดีโอ คุณเปิดไฟเพิ่มได้ระหว่างฉาย เมื่อปิดวิดีโอ ระบบคืนค่าไฟก่อนฉาย</p>
+<p>เลือก “ฉายวิดีโอ” หรือลากไฟล์ลงหน้าจอ ใช้วิดีโอโดมมาสเตอร์แบบ Fisheye 180° วงกลมเดียวตรงกลางภาพ จุดกลางคือยอดโดม ขอบล่างของวงกลมอยู่ด้านหน้าผู้ชม หมุนหรือกลับภาพได้ตามต้นฉบับ กด “ปิดวิดีโอ” เพื่อกลับสู่จอเปล่า</p><p>วิดีโอเล่นจากเครื่องโดยตรง ไม่มีการส่งไฟล์ขึ้นเซิร์ฟเวอร์ กด R เพื่อกลับหน้าอาคาร</p>
 <hr><p class="sub">อาคาร 1 ยุคก่อนปรับปรุงปี 2569 จำลองจากภาพถ่ายโดยใช้จอฉายเส้นผ่านศูนย์กลาง 20.6 เมตร ผังที่นั่ง แนวด้านหลัง และเส้นทางเข้าห้องฉายเป็นการประมาณ ประตูเปิดอัตโนมัติเพื่อการเดินชม</p></dialog>
-<dialog id="photos"><button class="close" data-icon="x" title="ปิด"></button><small>EKKAMAI &nbsp; / &nbsp; MARK IV</small><h2>ภาพเรนเดอร์</h2><img id="still" alt="ภาพเรนเดอร์"><div id="captions"><button id="prev" title="ก่อนหน้า">←</button><span></span><button id="next" title="ถัดไป">→</button></div></dialog>
 <script type="module" src="main.js"></script>
 </body></html>

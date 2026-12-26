@@ -86,5 +86,60 @@
     "observed_features": "Seat-height view of stepped head silhouette",
     "use": "Same editorial series as supplied image, not independent confirmation.",
     "rights": "Copyright retained by source. Local visual study only. No reuse licence established. Do not redistribute."
+  },
+  {
+    "filename": "references/additional/theater/MG_8617-1-1024x683.jpg",
+    "source_page": "https://www.megastar.jp/en/bangkok-nanodimmer/",
+    "direct_image": "https://www.megastar.jp/en/wp-content/uploads/2016/05/MG_8617-1-1024x683.jpg",
+    "author": "Ohira Tech / MEGASTAR, photographer uncredited",
+    "date": "Bangkok installation completed December 2016 per supplier. Photo date unknown.",
+    "subject": "Bangkok Planetarium NanoDimmer perimeter LEDs",
+    "observed_features": "Bright cyan wash across the visible upper screen, very bright near-white horizon and dark projector silhouette.",
+    "use": "One series demonstrating cove illumination at different brightness levels. Visual comparison only.",
+    "rights": "Copyright retained by the source. Private reference only. No redistribution."
+  },
+  {
+    "filename": "references/additional/theater/MG_8621-1-1024x683.jpg",
+    "source_page": "https://www.megastar.jp/en/bangkok-nanodimmer/",
+    "direct_image": "https://www.megastar.jp/en/wp-content/uploads/2016/05/MG_8621-1-1024x683.jpg",
+    "author": "Ohira Tech / MEGASTAR, photographer uncredited",
+    "date": "Bangkok installation completed December 2016 per supplier. Photo date unknown.",
+    "subject": "Bangkok Planetarium NanoDimmer perimeter LEDs",
+    "observed_features": "Lower teal wash and a narrower bright cyan rim, with almost unlit chairs.",
+    "use": "One series demonstrating cove illumination at different brightness levels. Visual comparison only.",
+    "rights": "Copyright retained by the source. Private reference only. No redistribution."
+  },
+  {
+    "filename": "references/additional/theater/MG_8624-1024x597.jpg",
+    "source_page": "https://www.megastar.jp/en/bangkok-nanodimmer/",
+    "direct_image": "https://www.megastar.jp/en/wp-content/uploads/2017/04/MG_8624-1024x597.jpg",
+    "author": "Ohira Tech / MEGASTAR, photographer uncredited",
+    "date": "Bangkok installation completed December 2016 per supplier. Photo date unknown.",
+    "subject": "Bangkok Planetarium NanoDimmer perimeter LEDs",
+    "observed_features": "Dark screen with residual teal on upper surface and a saturated narrow strip near the horizon.",
+    "use": "One series demonstrating cove illumination at different brightness levels. Visual comparison only.",
+    "rights": "Copyright retained by the source. Private reference only. No redistribution."
+  },
+  {
+    "filename": "references/additional/theater/MG_8627-1-1024x683.jpg",
+    "source_page": "https://www.megastar.jp/en/bangkok-nanodimmer/",
+    "direct_image": "https://www.megastar.jp/en/wp-content/uploads/2016/05/MG_8627-1-1024x683.jpg",
+    "author": "Ohira Tech / MEGASTAR, photographer uncredited",
+    "date": "Bangkok installation completed December 2016 per supplier. Photo date unknown.",
+    "subject": "Bangkok Planetarium NanoDimmer perimeter LEDs",
+    "observed_features": "Very dim green-blue light. Discrete horizon glow remains while the projector reads in outline.",
+    "use": "One series demonstrating cove illumination at different brightness levels. Visual comparison only.",
+    "rights": "Copyright retained by the source. Private reference only. No redistribution."
+  },
+  {
+    "filename": "references/additional/theater/Bangkok-planetariumu6-1024x597.jpg",
+    "source_page": "https://www.megastar.jp/en/bangkok-nanodimmer/",
+    "direct_image": "https://www.megastar.jp/en/wp-content/uploads/2017/04/Bangkok-planetariumu6-1024x597.jpg",
+    "author": "Ohira Tech / MEGASTAR, photographer uncredited",
+    "date": "Bangkok installation completed December 2016 per supplier. Photo date unknown.",
+    "subject": "Bangkok Planetarium NanoDimmer perimeter LEDs",
+    "observed_features": "Near-black room. Faint teal arc at the base of the screen.",
+    "use": "One series demonstrating cove illumination at different brightness levels. Visual comparison only.",
+    "rights": "Copyright retained by the source. Private reference only. No redistribution."
   }
 ]
