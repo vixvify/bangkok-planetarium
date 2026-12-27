@@ -17,7 +17,7 @@ const icons={
 const views=[
  ['หน้าอาคาร','dome',1,36,.05,.144],['ทางเข้า','door',-13.4,19.4,0,.091],
  ['ประตูห้องฉาย','eye',0,14.7,0,-.055],['ห้องฉาย','chair',0,8.41,0,.129],['Zeiss','zeiss',-2.48,1.62,-.98,.39],['ดิจิทัล','movie',.876,2.92,.58,-.312]]
-$('#help').onclick=()=>$('#how').showModal()
+$('#help').onclick=()=>{keys.clear();stop();$('#how').showModal()}
 $$('.close').forEach(b=>b.onclick=()=>b.parentElement.close())
 if(!document.fullscreenEnabled)$('#full').hidden=true
 $('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
@@ -90,6 +90,55 @@ function resize(){
  camera.fov=Math.min(focal,103);camera.updateProjectionMatrix();dirty=true
 }
 addEventListener('resize',resize)
+// Keep one instance transform list for each material. Distant seats use
+// the same material and transform as the originals, with fewer bevel segments.
+const seatGroups=[],viewPlanes=new T.Frustum(),viewProjection=new T.Matrix4()
+const bound=new T.Sphere(new T.Vector3(),.86)
+const lastPose=new T.Matrix4()
+function prepareSeats(geo,m,transforms){
+ function instances(g){
+  const o=new T.InstancedMesh(g,m,transforms.length)
+  transforms.forEach((matrix,i)=>o.setMatrixAt(i,matrix))
+  o.receiveShadow=true
+  o.computeBoundingSphere()
+  scene.add(o);seatMeshes.push(o)
+  return o
+ }
+ const near=instances(geo)
+ casters.push([near,true])
+ const data=window.distantSeat?.[m.name]
+ let far=null
+ if(data){
+  const lite=new T.BufferGeometry()
+  lite.setAttribute('position',new T.Float32BufferAttribute(data.position,3))
+  lite.setAttribute('normal',new T.Float32BufferAttribute(data.normal,3))
+  lite.setIndex(data.index)
+  far=instances(lite)
+  far.count=0
+ }
+ seatGroups.push({near,far,transforms})
+}
+function updateSeats(inside){
+ camera.updateMatrixWorld()
+ viewProjection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
+ if(lastPose.equals(viewProjection))return
+ lastPose.copy(viewProjection)
+ viewPlanes.setFromProjectionMatrix(viewProjection)
+ for(const {near,far,transforms} of seatGroups){
+  near.count=0
+  if(far)far.count=0
+  if(!inside)continue
+  for(const t of transforms){
+   bound.center.setFromMatrixPosition(t)
+   bound.center.y+=.6
+   if(!viewPlanes.intersectsSphere(bound))continue
+   const mesh=far&&camera.position.distanceToSquared(bound.center)>30.25?far:near
+   mesh.setMatrixAt(mesh.count++,t)
+  }
+  if(near.count)near.instanceMatrix.needsUpdate=true
+  if(far?.count)far.instanceMatrix.needsUpdate=true
+ }
+}
 function fitModel(model){
  model.updateMatrixWorld(true)
  model.traverse(o=>{
@@ -136,11 +185,8 @@ function fitModel(model){
   if(!g.index)g.setIndex(Array.from({length:g.attributes.position.count},(_,i)=>i))
   batches.get(id).geos.push(g)
  })
- for(const [geo,{m,transforms}] of chairs){
-  const o=new T.InstancedMesh(geo,m,transforms.length)
-  seatMeshes.push(o);o.receiveShadow=true;casters.push([o,true])
-  transforms.forEach((t,i)=>o.setMatrixAt(i,t));scene.add(o)
- }
+ for(const [geo,{m,transforms}] of chairs)prepareSeats(geo,m,transforms)
+ delete window.distantSeat
  for(const {m,inside,geos} of batches.values()){
   const o=new T.Mesh(mergeGeometries(geos),m)
   o.receiveShadow=true
@@ -155,6 +201,8 @@ function fitModel(model){
  for(const [o,inside] of casters)o.castShadow=inside
  for(const {lamp} of sectors)lamp.shadow.needsUpdate=true
  renderer.shadowMap.needsUpdate=true
+ // Cache shadows before culling so chairs outside the current view still cast shadows.
+ renderer.render(scene,camera)
 }
 
 // A centred, equidistant 180-degree dome master. The UV centre is the zenith.
@@ -171,11 +219,52 @@ const lightControls=['house','edge'].map(id=>({
 }))
 const tint=$('#tint'), panel=$('#lighting'), master=$('#master')
 const domeLight={value:0},wash={value:new T.Color(0)},film={value:0}
-let beforeMovie=null
+// Independent, interruptible fades. A quick reversal starts at the visible value.
+function transition(initial){
+ let from=initial,to=initial,start=0,duration=0
+ function value(now){
+  if(!duration)return to
+  const t=clamp((now-start)/duration,0,1)
+  return from+(to-from)*t*t*(3-2*t)
+ }
+ return {
+  value,
+  active:now=>now<start+duration,
+  set(next,now,ms){
+   if(next===to)return
+   from=value(now);to=next;start=now;duration=ms
+  }
+ }
+}
+const initialColour=new T.Color(tint.value)
+const lights=[...levels(),...initialColour.toArray()].map(transition)
+const movieFade=transition(0)
+let closing=false,queuedMovie=null,videoCallback=null
+function videoFrame(){
+ dirty=true
+ if(projecting)videoCallback=clip.requestVideoFrameCallback(videoFrame)
+}
+function animateControls(now){
+ const lightMoving=lights.some(track=>track.active(now))
+ film.value=movieFade.value(now)
+ if(projecting){
+  if(clip.volume!==film.value)clip.volume=film.value
+  if(closing&&!movieFade.active(now)){
+   const next=queuedMovie
+   releaseMovie()
+   if(next)loadMovie(next)
+   return true
+  }
+ }
+ return lightMoving||movieFade.active(now)
+}
 function levels(){
  return lightControls.map(({toggle,level})=>toggle.ariaPressed==='true'?Number(level.value)/100:0)
 }
-function refreshLights(){
+function refreshLights(duration=850){
+ const now=performance.now()
+ const targets=[...levels(),...new T.Color(tint.value).toArray()]
+ lights.forEach((track,i)=>track.set(targets[i],now,duration))
  for(const {toggle,level,pct} of lightControls){
   pct.textContent=toggle.ariaPressed==='true'?level.value+'%':'ปิด'
  }
@@ -183,15 +272,15 @@ function refreshLights(){
  for(const b of $$('#colors button'))b.ariaPressed=String(b.dataset.color===tint.value)
  dirty=true
 }
-function setSwitch(i,on){
+function setSwitch(i,on,duration){
  const {toggle,level}=lightControls[i]
  if(on&&+level.value===0)level.value=level.defaultValue
  toggle.ariaPressed=String(on)
- refreshLights()
+ refreshLights(duration)
 }
 for(const [i,{toggle,level}] of lightControls.entries()){
  toggle.onclick=()=>setSwitch(i,toggle.ariaPressed!=='true')
- level.oninput=()=>setSwitch(i,+level.value>0)
+ level.oninput=()=>setSwitch(i,+level.value>0,230)
 }
 master.onclick=()=>{
  const on=!levels().some(Boolean)
@@ -205,8 +294,7 @@ for(const b of $$('#colors button')){
 function showPanel(open){
  panel.hidden=!open
  $('#lights').ariaExpanded=String(open)
- if(open&&!player.hidden)player.hidden=true
- if(!open&&projecting)player.hidden=false
+ document.body.classList.toggle("adjusting",open)
 }
 $('#lights').onclick=()=>showPanel(panel.hidden)
 $('#dismiss').onclick=()=>showPanel(false)
@@ -235,8 +323,8 @@ function shadeScreen(shader){
   vec3 cove = mix(1.0-exp(-wash*(broad+rim)),core*brightness,strength);
   // Tint the diffuse screen reflection without recolouring the film.
   base *= mix(vec3(1.),hue,.86*strength);
-  vec3 screenLight = film*outgoingLight + base;
-  outgoingLight = screenLight + max(vec3(0.),1.0-screenLight)*cove;
+  vec3 litDome = base + (1.0-base)*cove;
+  outgoingLight = litDome + (1.0-litDome)*(film*outgoingLight);
   #include <opaque_fragment>`)
 }
 function shadeWall(shader){
@@ -287,10 +375,10 @@ function sampleDome(now){
  sums.forEach(([r,g,b,w],i)=>sectors[i].colour.setRGB(r/w,g/w,b/w))
 }
 function illuminate(hall,inside,now){
- const [house,edge]=levels()
+ const house=lights[0].value(now),edge=lights[1].value(now)
  if(projecting)sampleDome(now)
- domeLight.value=house;film.value=projecting?1:0
- wash.value.set(tint.value).multiplyScalar(edge)
+ domeLight.value=house
+ wash.value.setRGB(lights[2].value(now),lights[3].value(now),lights[4].value(now)).multiplyScalar(edge)
  sun.intensity=inside?0:2.14
  entranceLight.intensity=doorLight.intensity=hall?0:20
  fill.intensity=hall?house*32:0
@@ -300,8 +388,8 @@ function illuminate(hall,inside,now){
   lamp.color.set([0xf0f4ff,0xffe9d9,0xbcd4ff][i]).multiplyScalar(house*[1.53,.85,1.08][i])
   lamp.color.add(wash.value.clone().multiplyScalar(.15))
   if(projecting){
-   lamp.color.add(colour.clone().multiplyScalar(.73))
-   bounce.add(colour.clone().multiplyScalar(.12))
+   lamp.color.add(colour.clone().multiplyScalar(.73*film.value))
+   bounce.add(colour.clone().multiplyScalar(.12*film.value))
   }
  })
  ambient.intensity=hall?1:inside?1.09:1.64
@@ -342,34 +430,40 @@ function adjust(){
  dirty=true
 }
 function toggleProjection(on){
- if(on&&!projecting){
-  beforeMovie={tint:tint.value,levels:lightControls.map(({toggle,level})=>[toggle.ariaPressed,level.value])}
-  setSwitch(0,false);setSwitch(1,false)
-  showPanel(false)
- }else if(!on&&beforeMovie){
-  tint.value=beforeMovie.tint
-  beforeMovie.levels.forEach(([pressed,value],i)=>{
-   lightControls[i].toggle.ariaPressed=pressed
-   lightControls[i].level.value=value
-  })
-  beforeMovie=null;refreshLights()
- }
  projecting=on
  screen.map=on?texture:null
  screen.color.setHex(0xffffff)
  screen.needsUpdate=true
  dirty=true
 }
-function clearMovie(){
+function releaseMovie(){
+ if(videoCallback!==null)clip.cancelVideoFrameCallback(videoCallback)
+ videoCallback=null
  clip.pause()
- clip.removeAttribute('src');clip.load()
- if(sourceURL)URL.revokeObjectURL(sourceURL)
+ sourceURL&&URL.revokeObjectURL(sourceURL)
  sourceURL=''
+ clip.removeAttribute('src');clip.load()
  texture?.dispose();texture=null
+ movieFade.set(0,performance.now(),0)
+ film.value=clip.volume=0
  if(screen)toggleProjection(false)
- player.hidden=true
+ closing=false;queuedMovie=null
+ player.hidden=true;$('#end').disabled=false
  $('#notice').hidden=true
  file.value=''
+}
+function closeMovie(next=null){
+ queuedMovie=next
+ if(closing)return
+ if(!projecting){
+  releaseMovie()
+  if(next)loadMovie(next)
+  return
+ }
+ closing=true
+ $('#end').disabled=true
+ movieFade.set(0,performance.now(),850)
+ dirty=true
 }
 function notice(msg){
  $('#notice').textContent=msg
@@ -381,37 +475,52 @@ function watch(){
  aim.pitch=.62;dirty=true
 }
 function play(){
+ const src=sourceURL
  clip.play().then(()=>notice('')).catch(e=>{
-  if(e.name!=='AbortError')notice('แตะเล่นเพื่อเริ่มฉาย หากไฟล์เล่นไม่ได้ ลอง MP4 หรือ WebM ที่เบราว์เซอร์รองรับ')
+  if(e.name==='AbortError'||!src||sourceURL!==src)return
+  if(e.name==='NotAllowedError'&&!clip.muted){
+   clip.muted=true
+   play()
+   return
+  }
+  player.hidden=false
+  sync()
+  notice('กดเล่นเพื่อเริ่มฉาย หากไฟล์เล่นไม่ได้ ลอง MP4 หรือ WebM ที่เครื่องรองรับ')
  })
 }
 function openMovie(f){
  if(!f||!ready)return
- clearMovie()
+ closeMovie(f)
+}
+function loadMovie(f){
+ clip.volume=0
  sourceURL=URL.createObjectURL(f)
  clip.src=sourceURL
  notice('กำลังเปิดวิดีโอ…')
  angle=0;mirrored=false
  $('#title').textContent=f.name
  $('#title').title=f.name
- if(!seated)watch()
+ if(!seated&&!document.body.classList.contains('hall'))watch()
  play()
 }
 clip.onloadeddata=()=>{
- if(!sourceURL)return
+ if(!sourceURL||clip.currentSrc!==sourceURL||projecting)return
  if(Math.max(clip.videoWidth,clip.videoHeight)>renderer.capabilities.maxTextureSize){
-  clearMovie();notice('ความละเอียดเกินขนาดที่อุปกรณ์รองรับ');return
+  releaseMovie();notice('ความละเอียดเกินขนาดที่อุปกรณ์รองรับ');return
  }
  texture=new T.VideoTexture(clip)
  texture.colorSpace=T.SRGBColorSpace
  texture.minFilter=texture.magFilter=T.LinearFilter
  player.hidden=false
+ for(const part of sectors)part.colour.setRGB(0,0,0)
  adjust();toggleProjection(true);sync()
+ if(clip.requestVideoFrameCallback)videoFrame()
+ movieFade.set(1,performance.now(),1000)
  notice(clip.paused?'กดเล่นเพื่อเริ่มฉาย':'')
 }
 clip.onerror=()=>{
  if(!sourceURL)return
- clearMovie();notice('เปิดวิดีโอไม่ได้ กรุณาใช้ไฟล์ที่เบราว์เซอร์รองรับ เช่น MP4 (H.264) หรือ WebM')
+ releaseMovie();notice('เปิดวิดีโอไม่ได้ กรุณาใช้ไฟล์ที่เครื่องรองรับ เช่น MP4 (H.264) หรือ WebM')
 }
 function stamp(n){return Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')}
 function sync(){
@@ -428,14 +537,14 @@ $('#play').onclick=()=>clip.paused?play():clip.pause()
 $('#audio').onclick=()=>{clip.muted=!clip.muted}
 $('#rotate').onclick=()=>{angle=(angle+90)%360;adjust()}
 $('#mirror').onclick=()=>{mirrored=!mirrored;adjust()}
-$('#end').onclick=clearMovie
+$('#end').onclick=()=>closeMovie()
 $('#watch').onclick=watch
 $('#min').onclick=()=>{
  player.classList.toggle('compact')
  $('#min').textContent=player.classList.contains('compact')?'ขยาย':'ย่อ'
 }
 choose.onclick=()=>file.click()
-file.onchange=()=>openMovie(file.files[0])
+file.onchange=()=>{openMovie(file.files[0]);file.value=''}
 window.ondragover=e=>e.preventDefault()
 window.ondrop=e=>{e.preventDefault();openMovie(e.dataTransfer.files[0])}
 
@@ -569,9 +678,10 @@ function allowed(x,z){
 }
 function frame(now){
  requestAnimationFrame(frame)
- if(!ready||$('dialog[open]')){last=now;return}
+ if(!ready){last=now;return}
+ const fading=animateControls(now)
  const dt=clamp((now-last)/1000,0,.085);last=now
- if(!(projecting&&!clip.paused)&&!dirty&&!keys.size&&!route.length&&forceFrames--<0)return
+ if(!fading&&!(projecting&&!clip.paused&&videoCallback===null)&&!dirty&&!keys.size&&!route.length&&forceFrames--<0)return
  const a=aim, speed=dt*(keys.has('shift')?5.4:2.72)
  if(route.length){
   const [x,z]=route[0],dx=x-a.x,dz=z-a.z,d=Math.hypot(dx,dz)
@@ -602,15 +712,16 @@ function frame(now){
  glassOp+=(g-glassOp)*Math.min(1,dt*7)
  portalOp+=(p-portalOp)*Math.min(1,dt*7)
  for(const d of doors)d.mesh.position.x=d.base+d.sign*(d.kind==='glass'?glassOp*.935:portalOp*1.098)
- dirty=Math.abs(g-glassOp)+Math.abs(p-portalOp)>.001
+ dirty=fading||Math.abs(g-glassOp)+Math.abs(p-portalOp)>.001
  const steps=x< -9.65&&x> -17.2?clamp((13.8-z)*.46875,0,.6):0
  camera.position.set(x,(seated?1.14:1.62)+(inside?.60:steps),z)
  camera.rotation.set(a.pitch,a.yaw,0,'YXZ')
+ updateSeats(inside)
  renderer.render(scene,camera)
 }
 function failed(e){
  console.error(e)
- $('#load').innerHTML='เปิดโมเดลไม่ได้ ลองเปิดด้วย Chrome หรือ Edge ที่รองรับ WebGL 2'
+ $('#load').innerHTML='เปิดโมเดลไม่ได้ ตรวจสอบว่าเครื่องรองรับ WebGL 2'
 }
 function start(gltf){
  try{
@@ -619,5 +730,5 @@ function start(gltf){
  }catch(e){failed(e)}
 }
 const loader=new GLTFLoader()
-if(window.modelBytes)loader.parse(window.modelBytes,'',start,failed)
+if(window.modelBytes){loader.parse(window.modelBytes,'',start,failed);delete window.modelBytes}
 else loader.load('building.glb',start,e=>{$('progress').value=e.total?Math.min(99,e.loaded/e.total*100):50},failed)

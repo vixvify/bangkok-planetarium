@@ -48,3 +48,10 @@ html,body{height:100%;width:100%} @media(min-width:681px) and (max-width:1150px)
 @media(max-height:510px){#lighting{top:54px;max-height:80dvh;overflow:auto}#stand{bottom:68px;right:5vw;transform:none}}
 
 body.hall .hint:after{display:block;content:"แตะเก้าอี้เพื่อนั่งชม"}
+
+/* Keep movie transport and lighting usable together during a show. */
+@media(min-width:900px){body.adjusting #player{right:calc(2.8vw + 360px)}}
+@media(max-width:899px){body.adjusting #player{top:322px}}
+@media(max-width:680px){body.adjusting #player{top:299px}}
+@media(max-width:899px) and (max-height:525px){body.adjusting #player{display:none}}
+#end:disabled{opacity:.55;cursor:wait}

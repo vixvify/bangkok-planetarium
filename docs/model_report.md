@@ -8,7 +8,13 @@
 
 Blender 5.3.1 with Cycles. The file opens on the front camera. Select a camera in CAMERAS and press Ctrl + Numpad 0. Use rendered shading or F12. The saved scene opens with the house lights on and the screen blank. The revision removes all three preset choices and their show previews.
 
-### Interactive walkthrough
+### Windows desktop
+
+Run [BangkokPlanetarium.exe](../output/BangkokPlanetarium/BangkokPlanetarium.exe) from its directory or extract the entire [Windows x64 package](../output/BangkokPlanetarium-Windows-x64.zip). Keep the three DLLs beside the executable. It targets Windows 10/11 x64 with .NET Framework 4.8, WebView2 Runtime and a WebGL 2 capable graphics driver. It runs in a Windows Forms window. WebView2 loads the embedded Three.js viewer and binary model in memory through a local resource handler. There is no server or browser tab. The app stores its WebView2 profile under %LOCALAPPDATA%\BangkokPlanetarium\WebView2.
+
+After static shadow generation, chairs outside the viewing frustum are skipped and distant chairs use a simplified version with 966 triangles instead of 4,208 per chair beyond 5.5 m. The original Blender and GLB seats are unchanged. While the camera and lighting are still, the renderer follows new video frames on devices with video frame callbacks.
+
+### Standalone HTML
 
 Open [walkthrough.html](../output/walkthrough.html) directly in a WebGL 2 browser. This single file embeds the GLB, Three.js r180, and the viewer. The renders are stored separately in output/renders and have been removed from both versions of the website. The separate [site source](../web/dist/) uses relative URLs and needs HTTP for module loading.
 
@@ -16,7 +22,7 @@ Open [walkthrough.html](../output/walkthrough.html) directly in a WebGL 2 browse
 - Walk sideways from a radial aisle into the gap in front of any row. The controller follows the curve of the row. Click or tap a visible chair to sit at a 1.14 m eye height. Select **ลุกจากที่นั่ง** or walk to stand in the gap. Starting a movie while seated preserves the seat.
 - **ไฟโดม** controls the house lights and perimeter separately. The defaults are 44% and 36%. Choose a preset or a custom colour for the cove. **ปิดไฟทั้งหมด** blacks out the room with an empty screen. During a film, the screen itself still casts light.
 - Select **ฉายวิดีโอ** or drop a browser-decodable file onto the page. Use a single, centred 180° equidistant fisheye domemaster with a circle spanning the shorter dimension. The centre maps to the zenith and the bottom of the circle points forward from the hall entrance. A dual-fisheye or equirectangular source needs conversion first.
-- The player switches off the house and cove lights and maps video frames directly to the inside of the curved screen. Pause, scrub, mute, rotate by 90°, mirror horizontally or continue walking. **ปิดวิดีโอ** releases the local file and restores the blank dome and the previous lighting settings. No video is bundled or uploaded. Codec support and maximum texture size depend on the device.
+- The player maps frames onto the hemisphere. House and cove settings are independent of playback. Switching or closing a movie preserves the latest settings. The picture, sound level and light reflected from the movie ramp up over 1 second and out over 0.85 seconds. Light switches and colour changes take 0.85 seconds and slider adjustments take 0.23 seconds. A reversal starts from the current level. Pause, scrub, mute, rotate by 90°, mirror horizontally or continue walking. **ปิดวิดีโอ** releases the local file after the fade and returns to a blank screen. No video is bundled or uploaded. Codec support and maximum texture size depend on the device.
 
 The viewer estimates light from three broad areas of the dome. It downsamples video to a 48 × 48 buffer, integrates linear RGB with angular weights and the current rotation and reflection, and updates three lights and diffuse fill at about 13 Hz or less. The virtual light directions are fixed. Their relative intensities vary with the movie, changing which shadows are visible. The auditorium uses separate cached shadow maps for its static seats and equipment. The upper dome wash and bright rim follow the [Bangkok NanoDimmer photo series](https://www.megastar.jp/en/bangkok-nanodimmer/). Select **ฟ้าอมเขียว** with the house lights off to see the cyan wash. The wall gradient follows the house-light photograph. This interactive approximation does not measure venue brightness or trace individual rays from the screen.
 
@@ -58,9 +64,13 @@ $blender = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
 & $blender -b --factory-startup -t 10 --python-exit-code 1 -P scripts/build_planetarium.py -- build
 & $blender -b --factory-startup -t 10 --python-exit-code 1 -P scripts/build_planetarium.py -- render
 & $blender -b --factory-startup output/bangkok_planetarium.blend --python-exit-code 1 -P scripts/validate.py
+& $blender -b --factory-startup output/bangkok_planetarium.blend --python-exit-code 1 -P scripts/seat_lod.py
 & $blender -b --factory-startup --python-exit-code 1 -P scripts/web_assets.py
 node scripts/check_web.cjs
+& ./desktop/build.ps1
 ```
+
+The desktop build uses PowerShell 7 and the .NET Framework x64 C# compiler. It downloads the pinned WebView2 SDK NuGet package to work on the first build and checks its hash. Pass -QA to build the separate test executable in work/desktop-qa with a local generated movie, timing checks and captures. The release excludes the test harness.
 
 Omit the mode for a full build and render. Append camera names after render to select views. Block images go to work. The render command rebuilds from parameters. Use F12 for a hand-edited file. The included lettering.json is sufficient. Run scripts/lettering.ps1 with WPF and the named fonts only to regenerate changed inscriptions.
 
