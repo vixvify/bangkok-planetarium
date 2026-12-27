@@ -3,6 +3,7 @@ import {GLTFLoader} from './vendor/examples/jsm/loaders/GLTFLoader.js'
 import {mergeGeometries} from './vendor/examples/jsm/utils/BufferGeometryUtils.js'
 const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)]
 const icons={
+ stars:'M10 3l2.3 6.7L19 12l-6.7 2.3L10 21l-2.3-6.7L1 12l6.7-2.3ZM19 2v6M16 5h6M20 16v5M17.5 18.5h5',
  movie:'M3 5h18v14H3zM10 9l5 3-5 3z',light:'M9 18h6M10 21h4M9 15c0-3-4-3-4-8a7 7 0 1 1 14 0c0 5-4 5-4 8Z',
  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 2.8Q12 12 12 14M12 17v.2',
  full:'M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6',
@@ -32,7 +33,7 @@ canvas.addEventListener("webglcontextcreationerror",()=>failed("WebGL 2 unavaila
 const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'})
 $('#world').append(canvas)
 renderer.shadowMap.enabled=true
-renderer.shadowMap.type=T.PCFShadowMap
+renderer.shadowMap.type=T.PCFSoftShadowMap
 renderer.shadowMap.autoUpdate=false
 renderer.toneMapping=T.ACESFilmicToneMapping
 renderer.toneMappingExposure=1.01
@@ -82,12 +83,34 @@ const doors=[],chairs=new Map(),batches=new Map(),mats=new Set()
 let screen,active=-1,ready=false
 const aim={x:1,z:36,pitch:.16,yaw:0},keys=new Set()
 let route=[],glassOp=0,portalOp=0,dirty=true,last=0,forceFrames=5
+let nativeScale=1,motionScale=1,slowFrames=0,lastDraw=-Infinity
 function resize(){
  const w=innerWidth,h=innerHeight
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.5,Math.sqrt(2350000/(w*h))))
+ nativeScale=Math.min(devicePixelRatio,1.5,Math.sqrt(2350000/(w*h)))
+ motionScale=nativeScale
+ renderer.setPixelRatio(nativeScale)
  renderer.setSize(w,h);camera.aspect=w/h
  const focal=active===0?Math.max(53,Math.atan(.918/camera.aspect)*360/pi):active===4?71:active===5?64:75
  camera.fov=Math.min(focal,103);camera.updateProjectionMatrix();dirty=true
+}
+// Reduce only the 3D buffer on sustained slow frames. Keep the UI at display resolution.
+function pace(now,drawing,dt){
+ const delay=now-lastDraw
+ if(!drawing){
+  if(delay<320||motionScale===nativeScale)return false
+  motionScale=nativeScale
+  renderer.setPixelRatio(nativeScale)
+  slowFrames=0
+  return true
+ }
+ lastDraw=now
+ if(delay>160||dt<.025)slowFrames=0
+ else if(dt>.035)slowFrames++
+ if(slowFrames>=8&&motionScale===nativeScale){
+  motionScale=Math.min(nativeScale,Math.max(nativeScale*.66,Math.sqrt(525000/(innerWidth*innerHeight))))
+  renderer.setPixelRatio(motionScale)
+ }
+ return true
 }
 addEventListener('resize',resize)
 // Keep one instance transform list for each material. Distant seats use
@@ -292,6 +315,7 @@ for(const b of $$('#colors button')){
  b.onclick=()=>{tint.value=b.dataset.color;setSwitch(1,true)}
 }
 function showPanel(open){
+ if(open)starShow.controls(false)
  panel.hidden=!open
  $('#lights').ariaExpanded=String(open)
  document.body.classList.toggle("adjusting",open)
@@ -305,6 +329,14 @@ refreshLights()
 
 // Bangkok NanoDimmer reference series. Height is metres above the screen rim.
 // Keep the narrow LED highlight separate from the broad wash reaching the crown.
+const starShow=window.createSky({
+ T,scene,transition,requestDraw:()=>{dirty=true},
+ lookUp:()=>{
+  if(!seated&&!document.body.classList.contains('hall'))jump(3)
+  aim.pitch=.82;dirty=true
+ },
+ openControls:()=>showPanel(false)
+})
 function shadeScreen(shader){
  Object.assign(shader.uniforms,{domeLight,wash,film})
  shader.vertexShader='varying float elevation;\n'+shader.vertexShader.replace('#include <begin_vertex>',
@@ -326,6 +358,7 @@ function shadeScreen(shader){
   vec3 litDome = base + (1.0-base)*cove;
   outgoingLight = litDome + (1.0-litDome)*(film*outgoingLight);
   #include <opaque_fragment>`)
+ starShow.decorate(shader)
 }
 function shadeWall(shader){
  shader.uniforms.wash=wash
@@ -382,11 +415,13 @@ function illuminate(hall,inside,now){
  sun.intensity=inside?0:2.14
  entranceLight.intensity=doorLight.intensity=hall?0:20
  fill.intensity=hall?house*32:0
- const bounce=new T.Color(0)
+ const skyLight=starShow.uniforms.skyPower.value*starShow.uniforms.daylight.value
+ const bounce=new T.Color(.04,.1,.25).multiplyScalar(skyLight)
  sectors.forEach(({lamp,colour},i)=>{
   lamp.intensity=hall?1:0
   lamp.color.set([0xf0f4ff,0xffe9d9,0xbcd4ff][i]).multiplyScalar(house*[1.53,.85,1.08][i])
   lamp.color.add(wash.value.clone().multiplyScalar(.15))
+  lamp.color.add(new T.Color(.09,.2,.39).multiplyScalar(skyLight))
   if(projecting){
    lamp.color.add(colour.clone().multiplyScalar(.73*film.value))
    bounce.add(colour.clone().multiplyScalar(.12*film.value))
@@ -527,7 +562,9 @@ function sync(){
  const dur=Number.isFinite(clip.duration)?clip.duration:0
  $('#seek').value=dur?clip.currentTime/dur*1000:0
  $('#time').textContent=stamp(clip.currentTime)+' / '+stamp(dur)
- $('#play').textContent=clip.paused?'เล่น':'หยุดชั่วคราว'
+ $('#play').textContent=clip.paused?'▶':'Ⅱ'
+ $('#play').title=clip.paused?'เล่น':'หยุดชั่วคราว'
+ $('#play').ariaLabel=$('#play').title
  $('#audio').textContent=clip.muted?'เปิดเสียง':'ปิดเสียง'
  dirty=true
 }
@@ -541,7 +578,10 @@ $('#end').onclick=()=>closeMovie()
 $('#watch').onclick=watch
 $('#min').onclick=()=>{
  player.classList.toggle('compact')
- $('#min').textContent=player.classList.contains('compact')?'ขยาย':'ย่อ'
+ const expanded=!player.classList.contains('compact')
+ $('#min').textContent=expanded?'−':'•••'
+ $('#min').ariaExpanded=String(expanded)
+ $('#min').title=expanded?'ย่อ':'ตัวเลือกวิดีโอ'
 }
 choose.onclick=()=>file.click()
 file.onchange=()=>{openMovie(file.files[0]);file.value=''}
@@ -575,10 +615,10 @@ $$('#views button').forEach((b,i)=>b.onclick=()=>jump(i))
 const direction={KeyW:'w',ArrowUp:'w',KeyA:'a',ArrowLeft:'a',KeyD:'d',ArrowRight:'d',KeyS:'s',ArrowDown:'s',ShiftLeft:'shift',ShiftRight:'shift'}
 addEventListener('keydown',e=>{
  if($('dialog[open]'))return
- if(e.target.matches?.('input')&&e.key.startsWith('Arrow'))return
+ if(e.target.matches?.('input,select')&&(e.key.startsWith('Arrow')||e.target.type==='datetime-local')&&e.key!=='Escape')return
  if(!ready||e.metaKey||e.ctrlKey||e.altKey)return
  if(e.code==='KeyR')jump(0)
- if(e.key==='Escape'){stop();showPanel(false);standUp()}
+ if(e.key==='Escape'){stop();showPanel(false);starShow.controls(false);standUp()}
  if(direction[e.code]){stop();keys.add(direction[e.code]);e.preventDefault()}
 })
 addEventListener('keyup',e=>keys.delete(direction[e.code]))
@@ -679,9 +719,13 @@ function allowed(x,z){
 function frame(now){
  requestAnimationFrame(frame)
  if(!ready){last=now;return}
+ const skyChanged=starShow.advance(now,renderer.getPixelRatio())
  const fading=animateControls(now)
  const dt=clamp((now-last)/1000,0,.085);last=now
- if(!fading&&!(projecting&&!clip.paused&&videoCallback===null)&&!dirty&&!keys.size&&!route.length&&forceFrames--<0)return
+ const drawing=skyChanged||fading||(projecting&&!clip.paused&&videoCallback===null)||dirty||keys.size||route.length||forceFrames>0
+ if(forceFrames>0)forceFrames--
+ if(!pace(now,drawing,dt))return
+ starShow.uniforms.pixelScale.value=renderer.getPixelRatio()
  const a=aim, speed=dt*(keys.has('shift')?5.4:2.72)
  if(route.length){
   const [x,z]=route[0],dx=x-a.x,dz=z-a.z,d=Math.hypot(dx,dz)
@@ -717,6 +761,11 @@ function frame(now){
  camera.position.set(x,(seated?1.14:1.62)+(inside?.60:steps),z)
  camera.rotation.set(a.pitch,a.yaw,0,'YXZ')
  updateSeats(inside)
+ // The outer shell is occluded from every point inside the auditorium.
+ for(const [mesh,interior] of casters){
+  if(interior&&(mesh.isInstancedMesh||mesh.material.name.startsWith('Zeiss')))mesh.visible=inside
+  else if(mesh.material.name.startsWith('Dome |'))mesh.visible=!hall
+ }
  renderer.render(scene,camera)
 }
 function failed(e){
@@ -725,7 +774,7 @@ function failed(e){
 }
 function start(gltf){
  try{
-  fitModel(gltf.scene);jump(0);toggleProjection(false);choose.disabled=false
+  fitModel(gltf.scene);jump(0);toggleProjection(false);choose.disabled=false;$('#skyBtn').disabled=false
   ready=true;document.body.classList.add('ready');$('#load').hidden=true;requestAnimationFrame(frame)
  }catch(e){failed(e)}
 }

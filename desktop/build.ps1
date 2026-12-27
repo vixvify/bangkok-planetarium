@@ -1,4 +1,4 @@
-param([switch]$QA)
+﻿param([switch]$QA)
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
 Push-Location $root
@@ -43,12 +43,15 @@ try {
  Copy-Item -LiteralPath "$sdk/LICENSE.txt" -Destination "$out/WebView2-LICENSE.txt" -Force
  Copy-Item -LiteralPath "$sdk/NOTICE.txt" -Destination "$out/WebView2-NOTICE.txt" -Force
  Copy-Item -LiteralPath 'web/dist/vendor/LICENSE' -Destination "$out/Three-LICENSE.txt" -Force
- $assets=@('building.glb','index.html','style.css','main.js','seat-lod.js','vendor/build/three.core.min.js','vendor/build/three.module.min.js','vendor/examples/jsm/loaders/GLTFLoader.js','vendor/examples/jsm/utils/BufferGeometryUtils.js')
+ Copy-Item -LiteralPath 'desktop/Sky-sources.txt' -Destination $out -Force
+ $assets=@('building.glb','index.html','style.css','main.js','seat-lod.js','sky.js','vendor/stars.js','vendor/astronomy.js','vendor/build/three.core.min.js','vendor/build/three.module.min.js','vendor/examples/jsm/loaders/GLTFLoader.js','vendor/examples/jsm/utils/BufferGeometryUtils.js')
  foreach($name in $assets){
   $file="web/dist/$name"
   if($QA -and $name -eq 'main.js'){
    $file='work/desktop-test.js'
-   Get-Content -LiteralPath 'web/dist/main.js','desktop/verify.js' -Raw -Encoding utf8 | Set-Content -LiteralPath $file -Encoding utf8
+   $test=Get-Content -LiteralPath 'desktop/verify.js' -Raw -Encoding utf8
+   $test=$test.Replace('__QA_WEBM__',[Convert]::ToBase64String([IO.File]::ReadAllBytes("$root/work/check.webm")))
+   @((Get-Content 'web/dist/main.js' -Raw -Encoding utf8),$test) | Set-Content -LiteralPath $file -Encoding utf8
    $refs+='/define:QA'
   }
   $refs+="/resource:$($file.Replace('/','\')),site/$name"

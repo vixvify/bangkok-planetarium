@@ -29,6 +29,7 @@
   await wait(900)
   await shot('hall')
   log('Inside '+renderer.info.render.triangles+' triangles')
+  check(renderer.domElement.width===Math.floor(innerWidth*nativeScale),'Static resolution')
   check(renderer.info.render.triangles<1100000,'Seat culling')
   check(seatGroups.some(group=>group.near.count&&group.far?.count),'Distance meshes')
   selectSeat(innerWidth*.25,innerHeight*.734)
@@ -36,24 +37,7 @@
   standUp()
   check(allowed(aim.x,aim.z),'Exit seat')
   jump(3)
-  const source=document.createElement('canvas')
-  source.width=768;source.height=512
-  const ctx=source.getContext('2d'),stream=source.captureStream(24),chunks=[]
-  const rec=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp8'})
-  rec.ondataavailable=e=>chunks.push(e.data)
-  const done=new Promise(resolve=>rec.onstop=resolve)
-  rec.start()
-  for(let i=0;i<30;i++){
-   ctx.fillStyle='#002349';ctx.fillRect(0,0,768,512)
-   for(let k=0;k<12;k++){
-    ctx.beginPath();ctx.moveTo(384,256);ctx.arc(384,256,256,k*Math.PI/6,(k+1)*Math.PI/6)
-    ctx.fillStyle='hsl('+(k*30+i*2)+' 95% 42%)';ctx.fill()
-   }
-   ctx.strokeStyle='white';ctx.lineWidth=3
-   for(const r of [75,145,212]){ctx.beginPath();ctx.arc(384,256,r,0,7);ctx.stroke()}
-   await wait(44)
-  }
-  rec.stop();await done;stream.getTracks().forEach(track=>track.stop())
+  const chunks=[Uint8Array.from(atob('__QA_WEBM__'),c=>c.charCodeAt(0))]
   const movie=name=>new File(chunks,name,{type:'video/webm'})
   const playClip=clip.play.bind(clip)
   clip.play=()=>playClip().catch(e=>{log('Playback '+e.name+' '+e.message);throw e})
@@ -100,7 +84,44 @@
   $('#master').click()
   await wait(1050)
   check(wash.value.getHex()===0&&domeLight.value===0,'Blackout')
+  $('#dismiss').click()
+  $('#skyBtn').click()
+  $('#fromTime').value='2026-12-27T20:00'
+  $('#toTime').value='2026-12-28T06:00'
+  $('#fromTime').dispatchEvent(new Event('change'))
+  $('#skyToggle').click()
+  await wait(1250)
+  check(starShow.uniforms.sunDir.value.y<-.42,'Sun altitude')
+  check(starShow.uniforms.daylight.value===0,'Night')
+  const northPole=new T.Vector3(0,0,1).applyMatrix3(starShow.uniforms.horizontal.value)
+  check(Math.abs(Math.asin(northPole.y)*180/Math.PI-13.72)<.2,'Bangkok pole altitude')
+  const north=new T.Vector3(1,0,-1).normalize(),east=new T.Vector3(1,0,1).normalize()
+  check(northPole.dot(north)>.96,'North direction')
+  const sun=starShow.uniforms.sunDir.value
+  const az=(Math.atan2(sun.dot(east),sun.dot(north))*180/Math.PI+360)%360
+  check(Math.abs(az-250.66)<.2,'Sun azimuth')
+  check(scene.children.some(o=>o.isPoints&&o.geometry.attributes.position.count===9005),'Sky catalogue')
+  await shot('night')
+  $('#speed').value='3600';$('#speed').dispatchEvent(new Event('change'))
+  await wait(750)
+  check(Number($('#skySeek').value)>400,'Acceleration')
+  $('#skyPlay').click()
+  const paused=$('#skyTime').textContent
+  await wait(330)
+  check($('#skyTime').textContent===paused,'Pause sky')
+  $('#skyLoop').checked=true;$('#skySeek').value=9950;$('#skySeek').dispatchEvent(new Event('input'));$('#skyPlay').click()
+  await wait(650)
+  check(Number($('#skySeek').value)<2000,'Loop')
+  $('#skyLoop').checked=false;$('#skySeek').value=9950;$('#skySeek').dispatchEvent(new Event('input'));$('#skyPlay').click()
+  await wait(650)
+  check($('#skySeek').value==='10000','Stop at end')
+  $('#fromTime').value='2026-12-27T12:00';$('#fromTime').dispatchEvent(new Event('change'))
+  await wait(400)
+  check(starShow.uniforms.daylight.value===1,'Noon')
+  await shot('day')
+  $('#skyToggle').click();$('#skyHide').click()
   $('#master').click()
+  jump(3)
   await wait(1050)
   capture=[]
   const end=performance.now()+2200
@@ -110,6 +131,9 @@
   }
   const seconds=(capture.at(-1)[0]-capture[0][0])/1000
   log('Pan '+innerWidth+'x'+innerHeight+' CSS pixels, '+renderer.domElement.width+'x'+renderer.domElement.height+' render pixels, '+((capture.length-1)/seconds).toFixed(1)+' FPS')
+  await wait(750)
+  check(renderer.domElement.width===Math.floor(innerWidth*nativeScale),'Restore resolution')
   log('PASS')
  }catch(e){log('FAIL '+e.message+' '+e.stack?.slice(0,300))}
 })()
+

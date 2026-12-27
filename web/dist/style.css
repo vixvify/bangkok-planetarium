@@ -49,9 +49,34 @@ html,body{height:100%;width:100%} @media(min-width:681px) and (max-width:1150px)
 
 body.hall .hint:after{display:block;content:"แตะเก้าอี้เพื่อนั่งชม"}
 
-/* Keep movie transport and lighting usable together during a show. */
-@media(min-width:900px){body.adjusting #player{right:calc(2.8vw + 360px)}}
-@media(max-width:899px){body.adjusting #player{top:322px}}
-@media(max-width:680px){body.adjusting #player{top:299px}}
-@media(max-width:899px) and (max-height:525px){body.adjusting #player{display:none}}
-#end:disabled{opacity:.55;cursor:wait}
+
+#player{width:min(292px,94vw);padding:7px 9px;border-radius:17px}
+#player .row{gap:5px}
+#player .row button{height:28px;font-size:12px;padding:0 9px}
+#player .transport button{padding:0;width:27px;height:27px;flex:none}
+#player .transport svg,#skyHide svg{width:16px;height:16px}
+#player #time{font-size:11px}
+#player #min{letter-spacing:0;font:12px Arial}
+#end:disabled{opacity:.55}
+#player #title{font-size:12px}
+#skyBtn.on,#skyToggle[aria-pressed=true],#skyPlay.on{background:#ffca75;color:#102940}
+#skyControls{display:block;position:fixed;top:88px;right:2.8vw;bottom:auto;left:auto;transform:none;z-index:6;width:min(314px,95vw);max-height:calc(100dvh - 104px);overflow:auto;border-radius:20px;padding:14px 15px;background:#0b1c31f7;color:#f5f7fa;box-shadow:0 8px 40px #0004;font-size:13px}
+#skyControls strong{flex:1;font-size:15px}
+#skyControls button{height:30px;padding:0 10px;font-size:12px}
+#skyControls #skyHide{width:29px;padding:0}
+#skyControls .clock{border-block:1px solid #ffffff21;padding:10px 0;color:#ffcf89}
+#skyTime{font-size:16px;font-variant-numeric:tabular-nums}
+#skyControls>label{margin-top:9px;display:flex;align-items:center;justify-content:space-between}
+#skyControls input,#skyControls select{accent-color:#ffca75;color-scheme:dark}
+#skyControls input[type=datetime-local],#speed{color:white;background:#1d3450;border:1px solid #ffffff20;border-radius:8px;padding:5px;font:13px Tahoma}
+#skyControls input[type=datetime-local]{width:222px}
+#skySeek{width:100%;margin:13px 0}
+#skyHint,#rangeError{font-size:12px;margin-top:12px;color:#bfd6ec}
+#rangeError{color:#ffb184}
+#skyControls label{white-space:nowrap}
+body:is(.adjusting,.sky-open) #player{right:calc(2.8vw + 355px)}
+body.sky-open #player{right:calc(2.8vw + 325px)}
+@media(max-width:775px){.brand small{display:none}.actions span{display:none}#choose{font-size:12px;padding-inline:8px}#choose svg{display:none}}
+@media(max-width:710px){body:is(.adjusting,.sky-open) #player{right:2.5vw;top:auto;bottom:166px}#skyControls{top:63px;right:2.5vw;max-height:calc(100dvh - 240px)}}
+@media(max-width:490px){.brand{font-size:12px}.brand svg{display:none}#skyControls input[type=datetime-local]{width:205px}}
+@media(max-width:390px){.brand{font-size:11px;max-width:95px}#choose{font-size:11px;padding:0 6px}}

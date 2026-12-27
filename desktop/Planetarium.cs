@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.IO;
 using System.Reflection;
@@ -153,7 +153,13 @@ internal sealed class Planetarium : Form {
         Log(msg);
         if (msg.StartsWith("FAIL")) { Fail(msg);return; }
         if (msg=="PASS") { Close();return; }
-        if (msg=="hall" || msg=="playing" || msg=="changed" || msg=="closed") {
+        if (msg=="hall") {
+            // Exercise playback after a user gesture, as with the file chooser.
+            foreach (var kind in new[]{"mousePressed","mouseReleased"})
+                await view.CoreWebView2.CallDevToolsProtocolMethodAsync("Input.dispatchMouseEvent",
+                    "{\"type\":\""+kind+"\",\"x\":130,\"y\":36,\"button\":\"left\",\"clickCount\":1}");
+        }
+        if (msg=="hall" || msg=="playing" || msg=="changed" || msg=="closed" || msg=="night" || msg=="day") {
             using(var f=File.Create(Path.Combine(Application.StartupPath,msg+".png")))
                 await view.CoreWebView2.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png,f);
             if (!IsDisposed) view.CoreWebView2.PostWebMessageAsString("saved");
