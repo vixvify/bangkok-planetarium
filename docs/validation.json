@@ -1,11 +1,11 @@
 {
   "blender": "5.3.1",
-  "objects": 1310,
+  "objects": 1311,
   "collections": {
     "AISLES": 32,
     "CAMERAS": 14,
     "DIGITAL_PROJECTORS": 102,
-    "DOME_SHELL": 13,
+    "DOME_SHELL": 14,
     "ENTRANCE": 89,
     "EXTERIOR": 367,
     "GROUND": 1,
@@ -22,11 +22,11 @@
     10.300000190734863
   ],
   "crown": 13.680000305175781,
-  "shell_diameter": 22.399999618530273,
-  "meshes": 922,
+  "shell_diameter": 21.830245971679688,
+  "meshes": 923,
   "materials": 43,
-  "shell_min_radius": 11.124999014179314,
-  "evaluated_shell_height": 11.200736045837402,
+  "shell_min_radius": 11.124999142764626,
+  "evaluated_shell_height": 8.707489967346191,
   "invalid_meshes": [],
   "zero_area": [],
   "projection": "blank",
@@ -59,10 +59,10 @@
     2.5349998474121094
   ],
   "GLB": {
-    "meshes": 937,
+    "meshes": 938,
     "materials": 43,
-    "nodes": 1274,
-    "triangles_unique": 379320,
+    "nodes": 1275,
+    "triangles_unique": 374712,
     "nonunit_normals": 0,
     "reimported_chairs": 324,
     "reimported_screen": [

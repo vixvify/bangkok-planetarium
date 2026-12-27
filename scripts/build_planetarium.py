@@ -149,8 +149,13 @@ def masses():
    fs.append((i+j,(i+4+j)%len(vs),(i+4+k)%len(vs),i+k))
  mesh('Flat roof | circular opening',vs,fs,conc)
  group='DOME_SHELL'
- canopy=lathe('White structural hemisphere',[(RO*cos(i*pi/160),RO*sin(i*pi/160)) for i in range(81)],roof,(0,0,Z),192)
+ # The outer cladding terminates at the roof flashing. Only the screen
+ # continues down to the indoor horizon, inside the closed cylindrical drum.
+ seam=math.asin((DECK-.05-Z)/RO)
+ profile=[seam+(pi/2-seam)*i/72 for i in range(73)]
+ canopy=lathe('White structural hemisphere',[(RO*cos(a),RO*sin(a)) for a in profile],roof,(0,0,Z),192)
  skin=canopy.modifiers.new('Outer skin | estimate','SOLIDIFY');skin.thickness=.075;skin.offset=-1
+ ring('Auditorium upper enclosure',10.54,(Z+DECK)/2,.16,DECK-Z+.015,dark,N=192)
  group='PROJECTION_SCREEN'
  lathe('Screen | inward 20.60 m',[(R*cos(i*pi/160),R*sin(i*pi/160)) for i in range(81)],screen,(0,0,Z),192,invert=True)
  group='THEATER'
@@ -533,7 +538,10 @@ def portal():
  box('Threshold',(0,-10.5,F-.032),(3.05,.78,.064),dark)
  box('Door apron',(0,-11.74,F-.037),(3.65,1.74,.074),wall)
 if not block and mode!='testface':
- seats();theater();portal()
+ seats();theater()
+ for c in ('THEATER','PROJECTION_SCREEN','AISLES'):
+  for o in C[c].objects:o['auditorium']=True
+ portal()
 gun=mat('Zeiss | blued steel','252934',.32,.68)
 cast=mat('Cast iron | stipple','343945',.49,.37,0,74)
 trim=mat('Machined edges','68717e',.26,.79)
@@ -541,6 +549,7 @@ lens=mat('Coated optics','253f59',.087,.48)
 black=mat('Blackened brass','10131c',.3,.48)
 badge=mat('Warning enamel','f79937',.31,.37)
 AXIS=F+2.96
+HEEL_OFFSET=.678+.095
 ARM=1.427
 BALL=.468
 TILT=radians(5)
@@ -707,7 +716,7 @@ def accessories(P,A,s):
   f.tube(p+d*.061+Zaxis*.18,p+d*.061+Zaxis*.205,.007,steel,6)
  for k in [-1,1]:
   f.run([P(k*(.03+.05*sin(t*pi)),s*(.36+.4*t),-.22*sin(pi*t)+.23*t) for t in [i/18 for i in range(19)]],.008,black)
-  start=P(k*.786,s*.678,F+1.144-AXIS)
+  start=P(k*.786,s*HEEL_OFFSET,F+1.144-AXIS)
   f.tube(start+Y*.054,P(0,s*.732),.011,gun)
   for d in [.24,.75]:
    mid=start.lerp(P(0,s*.678),d)
@@ -813,10 +822,11 @@ def zeiss():
    cyl('Turret fastener',polar(.996,a,F+1.15),.029,.026,trim,6)
   # double A-frame stands
   for side in [-1,1]:
-   bottom=P(side*.786,s*.678,F+1.144-AXIS);top=P(0,s*.678)
+   bottom=P(side*.786,s*HEEL_OFFSET,F+1.144-AXIS);top=P(0,s*.678)
    v=top-bottom
    o=box('Taper stand',(top+bottom)/2,(.053,.092,v.length),cast,.009)
-   o.rotation_euler=(0,atan2(v.x*cos(YAW)+v.y*sin(YAW),v.z),YAW)
+   along=v.x*cos(YAW)+v.y*sin(YAW)
+   o.rotation_euler=(atan2(s*(HEEL_OFFSET-.678),math.hypot(along,v.z)),atan2(along,v.z),YAW)
    rod('Stand heel',bottom-P(0,.085,0)+P(0,0),bottom+P(0,.085)-P(0,0),.125,gun,32)
   for y,r,h,m in [(.36,.391,.12,gun),(.441,.331,.045,trim),(.58,.17,.27,cast),(.713,.168,.13,gun),(.8,.097,.049,trim)]:
    rod('Bearing',P(0,s*(y-h/2)),P(0,s*(y+h/2)),r,m,48)
@@ -829,7 +839,10 @@ def zeiss():
   group='DIGITAL_PROJECTORS'
   digital_unit(s,YAW+.48)
   group='ZEISS_PROJECTOR'
-if not block and mode!='testface':zeiss()
+if not block and mode!='testface':
+ zeiss()
+ for c in ('SEATS','ZEISS_PROJECTOR','DIGITAL_PROJECTORS'):
+  for o in C[c].objects:o['auditorium']=True
 def house_lighting():
  S.frame_start=1;S.frame_end=1
  def lamp(n,p,q,power,size,col):

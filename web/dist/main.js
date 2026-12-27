@@ -27,11 +27,12 @@ $$('[data-icon]').forEach(b=>{
  b.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[b.dataset.icon]+'"/></svg>')
  if(b.title)b.setAttribute('aria-label',b.title)
 })
-const scene=new T.Scene(), camera=new T.PerspectiveCamera(55,1,.035,220)
+const scene=new T.Scene(), outside=new T.Scene(), camera=new T.PerspectiveCamera(55,1,.035,220)
 const canvas=document.createElement('canvas')
 canvas.addEventListener("webglcontextcreationerror",()=>failed("WebGL 2 unavailable"))
 const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'})
 $('#world').append(canvas)
+renderer.autoClear=false
 renderer.shadowMap.enabled=true
 renderer.shadowMap.type=T.PCFSoftShadowMap
 renderer.shadowMap.autoUpdate=false
@@ -49,7 +50,7 @@ const sectors=Array.from({length:3},(_,i)=>{
  const angle=i*2*Math.PI/3-Math.PI/2
  const lamp=new T.DirectionalLight(0xffffff,0)
  lamp.position.set(16*Math.cos(angle),19,16*Math.sin(angle))
- lamp.castShadow=true
+ lamp.castShadow=i!==1
  lamp.shadow.mapSize.set(1536,1536)
  Object.assign(lamp.shadow.camera,{left:-11,right:11,top:11,bottom:-11,near:8,far:40})
  lamp.shadow.bias=-.00022;lamp.shadow.normalBias=.014;lamp.shadow.radius=3
@@ -58,16 +59,24 @@ const sectors=Array.from({length:3},(_,i)=>{
  return {lamp,angle,colour:new T.Color(0)}
 })
 sun.shadow.autoUpdate=false
-const casters=[],seatMeshes=[]
+const lenses=[],seatMeshes=[],lensMovie={value:null},lensTransform={value:new T.Matrix3()}
 const fill=new T.PointLight(0xfff4ed,0,9)
 fill.position.set(-1.9,4.8,3.9)
 scene.add(fill)
 const entranceLight=new T.PointLight(0xfff1d3,20,7)
 entranceLight.position.set(-13.4,3.38,13.4)
 const doorLight=entranceLight.clone();doorLight.position.set(0,3.7,13.03)
-scene.add(sun,ambient,entranceLight,doorLight)
+scene.add(ambient)
+outside.add(sun,new T.HemisphereLight(0xe6eeff,0x8d9caa,1.46),entranceLight,doorLight)
+// Back the lower drum independently of the seats and screen, leaving the doorway open.
+const liner=new T.Mesh(new T.CylinderGeometry(10.605,10.605,2.79,192,1,true,.103,2*Math.PI-.206),
+ new T.MeshStandardMaterial({color:0x41464c}))
+liner.position.y=1.99;liner.receiveShadow=true;outside.add(liner)
+// Occlude the narrow reveals around the closed inner leaves when the lobby is skipped.
+const closedPortal=new T.Mesh(new T.BoxGeometry(3.15,3.25,.06),new T.MeshBasicMaterial({color:0x000000}))
+closedPortal.position.set(0,1.81,10.88);scene.add(closedPortal)
 const ground=new T.Mesh(new T.PlaneGeometry(160,160),new T.MeshStandardMaterial({color:0xa2acb1,roughness:.93}))
-ground.rotation.x=-Math.PI/2;ground.position.y=-.022;ground.receiveShadow=true;scene.add(ground)
+ground.rotation.x=-Math.PI/2;ground.position.y=-.022;ground.receiveShadow=true;outside.add(ground)
 const sky=document.createElement('canvas');sky.width=512;sky.height=256
 const ctx=sky.getContext('2d')
 const grad=ctx.createLinearGradient(0,0,0,256)
@@ -75,8 +84,8 @@ const grad=ctx.createLinearGradient(0,0,0,256)
 ctx.fillStyle=grad;ctx.fillRect(0,0,512,256)
 for(let j=0;j<9;j++){ctx.fillStyle=j%2?'#64748b':'#9faebb';ctx.fillRect(42*j+12,120,21,25)}
 const env=new T.CanvasTexture(sky);env.mapping=T.EquirectangularReflectionMapping;env.colorSpace=T.SRGBColorSpace
-scene.environment=env;scene.environmentIntensity=.42
-scene.fog=new T.Fog(0xd9e3eb,39,85)
+outside.environment=scene.environment=env;outside.environmentIntensity=.42
+outside.fog=new T.Fog(0xd9e3eb,39,85)
 document.body.style.background='linear-gradient(#92bfe6,#e6eff7 60%,#dae5ed)'
 const pi=Math.PI,clamp=T.MathUtils.clamp
 const doors=[],chairs=new Map(),batches=new Map(),mats=new Set()
@@ -86,7 +95,7 @@ let route=[],glassOp=0,portalOp=0,dirty=true,last=0,forceFrames=5
 let nativeScale=1,motionScale=1,slowFrames=0,lastDraw=-Infinity
 function resize(){
  const w=innerWidth,h=innerHeight
- nativeScale=Math.min(devicePixelRatio,1.5,Math.sqrt(2350000/(w*h)))
+ nativeScale=Math.min(devicePixelRatio,1.5,Math.sqrt(1650000/(w*h)))
  motionScale=nativeScale
  renderer.setPixelRatio(nativeScale)
  renderer.setSize(w,h);camera.aspect=w/h
@@ -95,6 +104,12 @@ function resize(){
 }
 // Reduce only the 3D buffer on sustained slow frames. Keep the UI at display resolution.
 function pace(now,drawing,dt){
+ // A resolution change during a pan makes small stars sparkle and jump.
+ if(starShow.uniforms.skyPower.value>0){
+  if(motionScale!==nativeScale){motionScale=nativeScale;renderer.setPixelRatio(nativeScale);return true}
+  slowFrames=0
+  return drawing
+ }
  const delay=now-lastDraw
  if(!drawing){
   if(delay<320||motionScale===nativeScale)return false
@@ -128,7 +143,7 @@ function prepareSeats(geo,m,transforms){
   return o
  }
  const near=instances(geo)
- casters.push([near,true])
+ near.castShadow=true
  const data=window.distantSeat?.[m.name]
  let far=null
  if(data){
@@ -141,7 +156,7 @@ function prepareSeats(geo,m,transforms){
  }
  seatGroups.push({near,far,transforms})
 }
-function updateSeats(inside){
+function updateSeats(){
  camera.updateMatrixWorld()
  viewProjection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)
  if(lastPose.equals(viewProjection))return
@@ -150,26 +165,65 @@ function updateSeats(inside){
  for(const {near,far,transforms} of seatGroups){
   near.count=0
   if(far)far.count=0
-  if(!inside)continue
   for(const t of transforms){
    bound.center.setFromMatrixPosition(t)
    bound.center.y+=.6
    if(!viewPlanes.intersectsSphere(bound))continue
-   const mesh=far&&camera.position.distanceToSquared(bound.center)>30.25?far:near
+   const mesh=far&&camera.position.distanceToSquared(bound.center)>7.84?far:near
    mesh.setMatrixAt(mesh.count++,t)
   }
   if(near.count)near.instanceMatrix.needsUpdate=true
   if(far?.count)far.instanceMatrix.needsUpdate=true
  }
 }
+// Locate the actual glass on each digital optical train.
+function prepareLens(o,center){
+ const m=o.material.clone()
+ m.side=T.DoubleSide
+ const tex=o.geometry.attributes.position
+ const uv=new T.BufferAttribute(new Float32Array(tex.count*2),2)
+ const point=new T.Vector3()
+ for(let i=0;i<tex.count;i++){
+  point.fromBufferAttribute(tex,i).applyMatrix4(o.matrixWorld).sub(center)
+  uv.setXY(i,.5+point.x*2.5,(center.z<0?.24:.76)+point.z*2.)
+ }
+ const glass=o.geometry.clone().applyMatrix4(o.matrixWorld)
+ glass.setAttribute('uv',uv)
+ const mesh=new T.Mesh(glass,m)
+ mesh.receiveShadow=true
+ scene.add(mesh)
+ m.onBeforeCompile=shader=>{
+  Object.assign(shader.uniforms,{film,lensMovie,lensTransform})
+  shader.vertexShader='varying vec2 glassUV;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nglassUV=uv;')
+  shader.fragmentShader='varying vec2 glassUV; uniform sampler2D lensMovie; uniform mat3 lensTransform; uniform float film;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',[
+   'if(film>0.){',
+   ' vec3 c=texture2D(lensMovie,(lensTransform*vec3(glassUV,1.)).xy).rgb;',
+   ' outgoingLight+=film*c*c*2.4;',
+   '}','#include <opaque_fragment>'
+  ].join('\n'))
+ }
+ const canvas=document.createElement('canvas')
+ canvas.width=canvas.height=64
+ const ctx=canvas.getContext('2d'),g=ctx.createRadialGradient(32,32,0,32,32,32)
+ g.addColorStop(0,'white');g.addColorStop(.38,'#ffffff55');g.addColorStop(1,'#ffffff00')
+ ctx.fillStyle=g;ctx.fillRect(0,0,64,64)
+ const flare=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(canvas),blending:T.AdditiveBlending,depthWrite:false,toneMapped:false}))
+ flare.position.copy(center).add(new T.Vector3(center.x*.016,.05,center.z*.011))
+ flare.scale.setScalar(.6);flare.visible=false;flare.raycast=()=>{}
+ scene.add(flare)
+ lenses.push({m,flare,front:center.z<0})
+}
 function fitModel(model){
  model.updateMatrixWorld(true)
  model.traverse(o=>{
   if(!o.isMesh)return
-  const name=o.userData.name||o.name.replaceAll('_',' '), m=o.material
+  const name=o.userData.name||o.name.replaceAll('_',' ')
+  let m=o.material
+  const inside=!!(o.userData.auditorium||o.parent.userData.auditorium)
   const center=new T.Box3().setFromObject(o).getCenter(new T.Vector3())
-  const {x,y,z}=center
+  const {x,z}=center
   if(m.name.includes('Studio matte'))return
+  if(m.name==='Coated optics'&&(o.parent.userData.name||o.parent.name).startsWith('Christie'))return prepareLens(o,center)
   m.side=T.DoubleSide
   if(m.name.includes('projection surface')){
    screen=new T.MeshBasicMaterial({color:0xe4e8f2,side:T.DoubleSide,toneMapped:false})
@@ -179,7 +233,7 @@ function fitModel(model){
   if(m.name.includes('bronze | letters')){m.color.setHex(0xc67522);m.metalness=.46}
   if(m.name.includes('glass')||m.name.includes('Low-E')){m.metalness=.57;m.envMapIntensity=.23}
   if(m.emissive?.getHex())m.userData.savedGlow=m.emissiveIntensity
-  mats.add(m)
+  if(inside)mats.add(m)
   if(m.name.startsWith("Fluting"))m.onBeforeCompile=shadeWall
   if((o.parent.userData.name||o.parent.name).startsWith('Bank')||name.startsWith('Bank ')&&name.includes('row')){
    if(!chairs.has(o.geometry))chairs.set(o.geometry,{m,transforms:[]})
@@ -198,10 +252,19 @@ function fitModel(model){
   if(moving||o.material!==m){
    const mesh=new T.Mesh(o.geometry,o.material);mesh.applyMatrix4(o.matrixWorld)
    if(moving)doors.push({mesh,base:mesh.position.x,kind:moving[0],sign:moving[1]})
-   scene.add(mesh);return
+   if(moving?.[0]==='portal'&&name.startsWith('Leaf')){
+    const back=mesh.clone()
+    back.material=new T.MeshStandardMaterial({color:0x403330})
+    back.position.z-=.002
+    scene.add(back);doors.push({mesh:back,base:back.position.x,kind:'portal',sign:moving[1]})
+   }
+   const zone=inside?scene:outside
+   zone.add(mesh);return
   }
-  const inside=Math.hypot(x,z)<10.65&&y<5.35&&!name.includes('foundation')
-  const id=m.uuid+inside
+  // Keep the central mechanism in separate batches so a view of the screen or
+  // side rows can cull it, even where a small trim shares its material.
+  const mechanism=inside&&x*x+z*z<8.5&&!/^(Level auditorium|Aisle finish|Horizon drum|Continuous cove|NanoDimmer|Lower shadow line)/.test(name)
+  const id=m.uuid+inside+mechanism
   if(!batches.has(id))batches.set(id,{m,inside,geos:[]})
   const g=o.geometry.clone().applyMatrix4(o.matrixWorld)
   for(const a in g.attributes)if(!['normal','position'].includes(a))g.deleteAttribute(a)
@@ -213,15 +276,15 @@ function fitModel(model){
  for(const {m,inside,geos} of batches.values()){
   const o=new T.Mesh(mergeGeometries(geos),m)
   o.receiveShadow=true
-  if(m!==screen){casters.push([o,inside]);o.castShadow=!inside}
-  scene.add(o)
+  o.castShadow=true
+  const zone=inside?scene:outside
+  zone.add(o)
  }
  if(!screen||!chairs.size)throw Error('Missing dome or seating')
  batches.clear()
  // Bake static shadow maps independently so the outer shell never blocks the dome lights.
  sun.shadow.needsUpdate=renderer.shadowMap.needsUpdate=true
- renderer.render(scene,camera)
- for(const [o,inside] of casters)o.castShadow=inside
+ renderer.render(outside,camera)
  for(const {lamp} of sectors)lamp.shadow.needsUpdate=true
  renderer.shadowMap.needsUpdate=true
  // Cache shadows before culling so chairs outside the current view still cast shadows.
@@ -355,7 +418,9 @@ function shadeScreen(shader){
   vec3 cove = mix(1.0-exp(-wash*(broad+rim)),core*brightness,strength);
   // Tint the diffuse screen reflection without recolouring the film.
   base *= mix(vec3(1.),hue,.86*strength);
-  vec3 litDome = base + (1.0-base)*cove;
+  // Preserve highlight headroom when two light sources share the screen.
+  float exposure=1.-max(.92*skyPower,.76*film)*(1.-exp(-elevation*1.42));
+  vec3 litDome = base + (1.0-base)*cove*exposure;
   outgoingLight = litDome + (1.0-litDome)*(film*outgoingLight);
   #include <opaque_fragment>`)
  starShow.decorate(shader)
@@ -407,18 +472,30 @@ function sampleDome(now){
  }
  sums.forEach(([r,g,b,w],i)=>sectors[i].colour.setRGB(r/w,g/w,b/w))
 }
-function illuminate(hall,inside,now){
+function illuminate(now){
  const house=lights[0].value(now),edge=lights[1].value(now)
  if(projecting)sampleDome(now)
  domeLight.value=house
  wash.value.setRGB(lights[2].value(now),lights[3].value(now),lights[4].value(now)).multiplyScalar(edge)
- sun.intensity=inside?0:2.14
- entranceLight.intensity=doorLight.intensity=hall?0:20
- fill.intensity=hall?house*32:0
- const skyLight=starShow.uniforms.skyPower.value*starShow.uniforms.daylight.value
+ fill.intensity=house*32
+ const {skyPower,daylight,sunDir}=starShow.uniforms
+ const skyLight=skyPower.value*daylight.value
+ // Match the dome's daylight curve, including the warm horizon at twilight.
+ // Stars alone never power the digital lenses. A movie is a separate source.
+ const skyFlux=skyLight*daylight.value
+ const dusk=Math.exp(-8*Math.abs(sunDir.value.y+.04))
+ const skyFill=new T.Color(.274+.52*dusk,.5+.11*dusk,.885-.16*dusk).multiplyScalar(skyFlux)
+ for(const {m,flare,front} of lenses){
+  const c=m.emissive.copy(sectors[front?0:1].colour)
+  if(!front)c.lerp(sectors[2].colour,.5)
+  c.multiplyScalar(film.value).add(skyFill)
+  m.emissiveIntensity=1.95
+  flare.visible=film.value>0||skyFlux>0
+  flare.material.color.copy(c).multiplyScalar(.72)
+ }
  const bounce=new T.Color(.04,.1,.25).multiplyScalar(skyLight)
  sectors.forEach(({lamp,colour},i)=>{
-  lamp.intensity=hall?1:0
+  lamp.intensity=1
   lamp.color.set([0xf0f4ff,0xffe9d9,0xbcd4ff][i]).multiplyScalar(house*[1.53,.85,1.08][i])
   lamp.color.add(wash.value.clone().multiplyScalar(.15))
   lamp.color.add(new T.Color(.09,.2,.39).multiplyScalar(skyLight))
@@ -427,18 +504,15 @@ function illuminate(hall,inside,now){
    bounce.add(colour.clone().multiplyScalar(.12*film.value))
   }
  })
- ambient.intensity=hall?1:inside?1.09:1.64
- ambient.color.set(0xe6eeff);ambient.groundColor.set(0x8d9caa)
- if(hall){
-  ambient.color.multiplyScalar(house*.8).add(wash.value.clone().multiplyScalar(.22)).add(bounce)
-  ambient.groundColor.copy(ambient.color).multiplyScalar(.31)
- }
- scene.environmentIntensity=hall?house*.54+edge*.055:.42
+ ambient.intensity=1
+ ambient.color.set(0xe6eeff).multiplyScalar(house*.8).add(wash.value.clone().multiplyScalar(.22)).add(bounce)
+ ambient.groundColor.copy(ambient.color).multiplyScalar(.31)
+ scene.environmentIntensity=house*.54+edge*.055
  for(const m of mats){
   if(m.name.startsWith('Horizon')){
    m.emissive.copy(wash.value);m.emissiveIntensity=2.8
   }else if(m.name.startsWith('Floor strip'))m.emissiveIntensity=house*.82
-  else if(m.userData.savedGlow!==undefined)m.emissiveIntensity=m.userData.savedGlow*(hall?house:1)
+  else if(m.userData.savedGlow!==undefined)m.emissiveIntensity=m.userData.savedGlow*house
  }
 }
 
@@ -466,7 +540,8 @@ function adjust(){
 }
 function toggleProjection(on){
  projecting=on
- screen.map=on?texture:null
+ lensMovie.value=screen.map=on?texture:null
+ if(on)lensTransform.value=texture.matrix
  screen.color.setHex(0xffffff)
  screen.needsUpdate=true
  dirty=true
@@ -750,9 +825,9 @@ function frame(now){
  if(active!==index){active=index;resize()}
  $$('#views button').forEach((b,i)=>b.classList.toggle('on',i===index))
  document.body.classList.toggle('in',inside);document.body.classList.toggle('hall',hall)
- illuminate(hall,inside,now)
+ illuminate(now)
  const g=Math.abs(x+13.4)<1.89&&Math.abs(z-11.85)<2.39?1:0
- const p=Math.abs(x)<1.78&&Math.abs(z-10.7)<2.36?1:0
+ const p=Math.abs(x)<1.78&&Math.abs(z-10.7)<(hall?1.88:2.36)?1:0
  glassOp+=(g-glassOp)*Math.min(1,dt*7)
  portalOp+=(p-portalOp)*Math.min(1,dt*7)
  for(const d of doors)d.mesh.position.x=d.base+d.sign*(d.kind==='glass'?glassOp*.935:portalOp*1.098)
@@ -760,13 +835,15 @@ function frame(now){
  const steps=x< -9.65&&x> -17.2?clamp((13.8-z)*.46875,0,.6):0
  camera.position.set(x,(seated?1.14:1.62)+(inside?.60:steps),z)
  camera.rotation.set(a.pitch,a.yaw,0,'YXZ')
- updateSeats(inside)
- // The outer shell is occluded from every point inside the auditorium.
- for(const [mesh,interior] of casters){
-  if(interior&&(mesh.isInstancedMesh||mesh.material.name.startsWith('Zeiss')))mesh.visible=inside
-  else if(mesh.material.name.startsWith('Dome |'))mesh.visible=!hall
+ // Share depth across both light rigs. Never switch the auditorium lights at the threshold.
+ const doorway=p||portalOp>.001||Math.abs(x)<1.6&&Math.abs(z-10.7)<.6
+ closedPortal.visible=hall&&!doorway
+ renderer.clear()
+ if(!hall||doorway)renderer.render(outside,camera)
+ if(hall||doorway){
+  updateSeats()
+  renderer.render(scene,camera)
  }
- renderer.render(scene,camera)
 }
 function failed(e){
  console.error(e)

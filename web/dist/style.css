@@ -80,3 +80,31 @@ body.sky-open #player{right:calc(2.8vw + 325px)}
 @media(max-width:710px){body:is(.adjusting,.sky-open) #player{right:2.5vw;top:auto;bottom:166px}#skyControls{top:63px;right:2.5vw;max-height:calc(100dvh - 240px)}}
 @media(max-width:490px){.brand{font-size:12px}.brand svg{display:none}#skyControls input[type=datetime-local]{width:205px}}
 @media(max-width:390px){.brand{font-size:11px;max-width:95px}#choose{font-size:11px;padding:0 6px}}
+
+/* Compact controls leave the centre of the dome unobstructed. */
+header{top:max(env(safe-area-inset-top),14px)}
+section{bottom:max(env(safe-area-inset-bottom),12px)}
+.brand{font-size:16px;gap:8px}.brand svg{width:37px;height:37px}small{font-size:8px;letter-spacing:1.5px}
+.actions{gap:5px}.actions button,.actions button:first-child,nav button,#walk,.close{font-size:12px;gap:5px;padding:0 10px;height:32px;min-width:32px}
+svg{width:16px;height:16px}nav{padding:4px}#pad{grid-template-columns:repeat(3,32px);gap:3px}#pad button{height:32px;border-radius:10px;font-size:17px}
+.hint{font-size:11px}#stand{height:30px;padding:0 12px;font-size:12px;bottom:76px}
+#how{font-size:13px;line-height:1.55;width:min(92vw,424px);padding:18px;max-height:76dvh}#how .sub{font-size:11px}
+#player,#skyControls,#lighting,#notice{top:60px;border-radius:14px;font-size:12px}
+#lighting,#skyControls{width:min(264px,95vw);padding:9px 10px}
+#lighting strong,#skyControls strong{font-size:13px}
+#lighting button,#skyControls button{height:26px;font-size:12px;padding:0 7px}
+#lighting .row,#skyControls .row{gap:4px}
+#lighting .row+.row,#skyControls .row+.row,#skyControls>label,#skyHint,#rangeError{margin-top:6px}
+#skyControls .clock{padding:5px 0}#skyTime{font-size:14px}
+#skyControls input[type=datetime-local],#speed{font-size:12px;padding:3px}
+#skyControls input[type=datetime-local]{width:195px}#skyHint{font-size:11px}
+#skySeek{margin:7px 0}#skyControls #skyHide,#lighting #dismiss{width:25px}
+#lighting .switch{width:68px}#lighting #colors{padding-top:8px}#colors button,#tint{width:21px;height:21px;padding:0}#lighting output{font-size:12px;width:33px}
+#player{width:min(244px,94vw);padding:5px 7px}#player .transport button{width:24px;height:24px}#player .transport{gap:3px}#player #time{font-size:10px}#player:not(.compact){width:min(265px,94vw)}
+@media(min-width:711px){body:is(.adjusting,.sky-open) #player{right:calc(2.8vw + 272px)}}
+@media(max-width:680px){.actions button,.actions button:first-child,nav button{padding:0 6px;min-width:27px}}
+
+#skyControls .row:has(#skyLook) button{flex:1;padding:0 4px}
+#skyControls .row:has(#skyLook){gap:4px}
+#player .row:not(.transport){flex-wrap:wrap}
+#player #title{min-width:0}

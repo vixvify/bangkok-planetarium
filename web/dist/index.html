@@ -14,18 +14,18 @@
 <aside id="skyControls" hidden aria-label="เวลาฉายดาว">
 <div class="row"><strong>ท้องฟ้าเอกมัย</strong><button id="skyToggle" aria-pressed="false">เปิดฉายดาว</button><button id="skyHide" data-icon="x" title="ซ่อนแผงดาว"></button></div>
 <div class="row clock"><time id="skyTime"></time><span>UTC+7</span></div>
-<div class="row"><button id="skyNow">เวลาจริง</button><button id="skyTonight">คืนนี้</button><button id="skyLook">มองขึ้น</button></div>
+<div class="row"><button id="skyNow">เวลาจริง</button><button id="skyDay">กลางวัน</button><button id="skyTonight">คืนนี้</button><button id="skyLook" hidden>มองขึ้น</button></div>
 <label>เริ่ม<input type="datetime-local" min="1900-01-01T00:00" max="2100-12-31T23:58" id="fromTime"></label>
 <label>สิ้นสุด<input type="datetime-local" min="1900-01-01T00:01" max="2100-12-31T23:59" id="toTime"></label>
 <div id="rangeError" role="alert" hidden>กรุณาตั้งเวลาสิ้นสุดหลังเวลาเริ่ม (ค.ศ. 1900–2100)</div>
 <input id="skySeek" type="range" min="0" max="10000" value="0" aria-label="เลื่อนเวลาดาว">
-<div class="row"><button id="skyPlay">เดินเวลา</button><select id="speed" aria-label="ความเร็วเวลา"><option value="1">1×</option><option value="10">10×</option><option value="60">60×</option><option value="300">300×</option><option value="600">600×</option><option value="1800">1,800×</option><option value="3600">3,600×</option></select><label><input type="checkbox" id="skyLoop"> วนซ้ำ</label></div>
+<div class="row"><button id="skyPlay">เดินเวลา</button><select id="speed" aria-label="ความเร็วเวลา"><option value="1">1×</option><option value="10">10×</option><option value="60">60×</option><option value="200">200×</option><option value="300">300×</option><option value="600">600×</option><option value="1800">1,800×</option><option value="3600">3,600×</option></select><label><input type="checkbox" id="skyLoop"> วนซ้ำ</label></div>
 <div id="skyHint">เวลาไทย · ปิดไฟห้องและไฟขอบเพื่อเห็นดาวจาง</div>
 </aside>
 <aside id="lighting" hidden aria-label="ปรับแสงในโดม">
 <div class="row"><strong>แสงในโดม</strong><button id="master">ปิดไฟทั้งหมด</button><button id="dismiss" title="ปิดแผงไฟ" data-icon="x"></button></div>
-<div class="row"><button class="switch" id="house" aria-pressed="true">ไฟห้อง</button><input type="range" id="houseLevel" aria-label="ความสว่างไฟห้อง" value="44" min="0" max="100"><output id="housePct"></output></div>
-<div class="row"><button class="switch" id="edge" aria-pressed="true">ไฟขอบ</button><input type="range" id="edgeLevel" aria-label="ความสว่างไฟขอบ" value="36" min="0" max="100"><output id="edgePct"></output></div>
+<div class="row"><button class="switch" id="house" aria-pressed="true">ไฟห้อง</button><input type="range" id="houseLevel" aria-label="ความสว่างไฟห้อง" value="5" min="0" max="100"><output id="housePct"></output></div>
+<div class="row"><button class="switch" id="edge" aria-pressed="true">ไฟขอบ</button><input type="range" id="edgeLevel" aria-label="ความสว่างไฟขอบ" value="100" min="0" max="100"><output id="edgePct"></output></div>
 <div class="row" id="colors"><button data-color="#d3ddff" title="ขาวนวล"></button><button data-color="#ff9100" title="ส้ม"></button><button data-color="#ff002a" title="แดง"></button><button data-color="#a710ff" title="ม่วง"></button><button data-color="#105aff" title="น้ำเงิน"></button><button data-color="#00ffac" title="เขียว"></button><button data-color="#00dfff" title="ฟ้าอมเขียว"></button><input type="color" id="tint" title="เลือกสีเอง" aria-label="เลือกสีไฟขอบเอง" value="#d3ddff"></div>
 </aside>
 <button id="stand" hidden>ลุกจากที่นั่ง</button>
@@ -48,10 +48,10 @@
 <p>เลือก “เดินเข้าชม” เพื่อเดินตามเส้นทางผ่านประตูทั้งสอง หยุดได้ด้วยการเดินเองหรือกดปุ่มเดิม เลือกจุดชมจากแถบล่างเพื่อย้ายไปทันที</p>
 <p>เดินจากทางเดินหลักเข้าช่องว่างระหว่างแถว หรือแตะเก้าอี้เพื่อนั่งชม กด “ลุกจากที่นั่ง” หรือเริ่มเดินเพื่อกลับไปยืนหน้าเก้าอี้</p>
 <p>กด “ไฟโดม” เพื่อปรับแสงห้องและสีไฟขอบแยกกัน ปิดไฟทั้งหมดเพื่อให้ห้องมืด เปิดวิดีโอพร้อมไฟทั้งสองชุดได้ตลอด การเปลี่ยนหรือปิดคลิปจะคงค่าไฟที่เลือกไว้ ภาพ เสียง และไฟจะค่อย ๆ เฟดเมื่อเปิดหรือปิด</p>
-<p>กด “ฉายดาว” แล้ว “เปิดฉายดาว” เพื่อจำลองท้องฟ้าเหนือเอกมัยตามเวลาไทย เลือกเวลาจริง คืนนี้ หรือช่วงวันและเวลาเอง เลื่อนแถบเพื่อข้ามเวลา และตั้งความเร็วได้ถึง 3,600 เท่า กด “มองขึ้น” เพื่อดูท้องฟ้า ปิดไฟทั้งสองชุดเพื่อดูดาวจางในเวลากลางคืน</p>
+<p>กด “ฉายดาว” แล้ว “เปิดฉายดาว” เพื่อจำลองท้องฟ้าเหนือเอกมัยตามเวลาไทย เริ่มต้นตอนเที่ยงโดยคงมุมกล้องเดิม เลือกเวลาจริง กลางวัน คืนนี้ หรือช่วงวันและเวลาเอง เลื่อนแถบเพื่อข้ามเวลา และตั้งความเร็วได้ถึง 3,600 เท่า ลากเมาส์เพื่อมองรอบโดม หรือกด “มองขึ้น” ตอนกลางคืน ปิดไฟทั้งสองชุดเพื่อดูดาวจางในเวลากลางคืน</p>
 <p>กด ••• บนแถบคลิปเพื่อดูตัวเลือกวิดีโอ กด × เพื่อเฟดออก แสงจากไฟห้องและไฟขอบยังคงอยู่ตามที่ตั้งไว้</p>
 <p>เลือก “ฉายวิดีโอ” หรือลากไฟล์ลงหน้าจอ ใช้วิดีโอโดมมาสเตอร์แบบ Fisheye 180° วงกลมเดียวตรงกลางภาพ จุดกลางคือยอดโดม ขอบล่างของวงกลมอยู่ด้านหน้าผู้ชม หมุนหรือกลับภาพได้ตามต้นฉบับ กด “ปิดวิดีโอ” เพื่อกลับสู่จอเปล่า</p><p>วิดีโอเล่นจากเครื่องโดยตรง ไม่มีการส่งไฟล์ขึ้นเซิร์ฟเวอร์ กด R เพื่อกลับหน้าอาคาร</p>
-<hr><p class="sub">อาคาร 1 ยุคก่อนปรับปรุงปี 2569 จำลองจากภาพถ่ายโดยใช้จอฉายเส้นผ่านศูนย์กลาง 20.6 เมตร ผังที่นั่ง แนวด้านหลัง และเส้นทางเข้าห้องฉายเป็นการประมาณ ประตูเปิดอัตโนมัติเพื่อการเดินชม</p><p class="sub">ดาวฤกษ์ 9,000 รายการจาก HYG v4.1 โดย David Nash / Astronexus (คัดเลือกและแปลงหน่วยตาม CC BY-SA 4.0) · Astronomy Engine 2.1.19 โดย Don Cross (MIT) · ขนาดจุดดาวและแสงสนธยาจำลองเพื่อการชม</p></dialog>
+<hr><p class="sub">อาคาร 1 ยุคก่อนปรับปรุงปี 2569 จำลองจากภาพถ่ายโดยใช้จอฉายเส้นผ่านศูนย์กลาง 20.6 เมตร ผังที่นั่ง แนวด้านหลัง และเส้นทางเข้าห้องฉายเป็นการประมาณ ประตูเปิดอัตโนมัติเพื่อการเดินชม</p><p class="sub">คัดดาวสว่าง 779 ดวงจาก 9,000 รายการจาก HYG v4.1 โดย David Nash / Astronexus (คัดเลือกและแปลงหน่วยตาม CC BY-SA 4.0) · Astronomy Engine 2.1.19 โดย Don Cross (MIT) · ขนาดจุดดาวและแสงสนธยาจำลองเพื่อการชม</p></dialog>
 <script src="vendor/astronomy.js"></script>
 <script src="vendor/stars.js"></script>
 <script src="sky.js"></script>

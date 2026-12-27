@@ -1,4 +1,4 @@
-﻿param([switch]$QA)
+param([switch]$QA,[switch]$SideBySide)
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
 Push-Location $root
@@ -12,7 +12,7 @@ try {
  if(!(Test-Path -LiteralPath "$sdk/lib/net462/Microsoft.Web.WebView2.WinForms.dll")){
   Expand-Archive -LiteralPath $package -DestinationPath $sdk -Force
  }
- $out=if($QA){'work/desktop-qa'}else{'output/BangkokPlanetarium'}
+ $out=if($QA){'work/desktop-qa'}elseif($SideBySide){'output/Windows-x64/BangkokPlanetarium'}else{'output/BangkokPlanetarium'}
  New-Item -ItemType Directory -Force -Path $out | Out-Null
  Add-Type -AssemblyName System.Drawing
  $bitmap=New-Object System.Drawing.Bitmap 256,256

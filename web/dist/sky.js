@@ -29,7 +29,9 @@ window.createSky = function({T,scene,transition,requestDraw,lookUp,openControls}
    [1,1-.26*(a-.45),1-.46*(a-.45)]
  }
  const data=window.starTable
- const count=data.length/6
+ // HYG is sorted by apparent magnitude. Keep only conspicuous naked-eye stars.
+ let count=0
+ while(count<data.length/6&&data[count*6+2]<=4.35)count++
  const planets=['Mercury','Venus','Mars','Jupiter','Saturn']
  const vectors=new Float32Array((count+5)*3),motion=new Float32Array(vectors.length)
  const colors=new Float32Array(vectors.length),mag=new Float32Array(count+5)
@@ -67,9 +69,9 @@ window.createSky = function({T,scene,transition,requestDraw,lookUp,openControls}
     vec4 eye=modelViewMatrix*vec4(10.275*dir,1.);
     gl_Position=projectionMatrix*eye;
     float brightness=clamp((6.75-magnitude)/7.5,0.,1.4);
-    float size=1.9+6.7*pow(brightness,1.55);
-    gl_PointSize=max(1.8,size*pixelScale*clamp(10.3/max(1.,-eye.z),.78,1.8));
-    flux=tint*skyPower*(1.-daylight)*smoothstep(0.,.11,dir.y)*(.31+1.8*brightness);
+    float size=2.6+5.4*pow(brightness,1.6);
+    gl_PointSize=max(3.7,size*pixelScale*clamp(10.3/max(1.,-eye.z),.78,1.8));
+    flux=tint*skyPower*(1.-daylight)*smoothstep(0.,.11,dir.y)*(.03+1.42*brightness*brightness);
    }`,
   fragmentShader:`
    varying vec3 flux;
@@ -77,7 +79,7 @@ window.createSky = function({T,scene,transition,requestDraw,lookUp,openControls}
     vec2 p=gl_PointCoord-.5;
     float d=dot(p,p);
     if(d>.25) discard;
-    gl_FragColor=vec4(flux*(exp(-34.*d)+.11*exp(-10.*d)),1.);
+    gl_FragColor=vec4(flux*(exp(-19.*d)+.06*exp(-10.*d)),1.);
    }`
  })
  const stars=new T.Points(geometry,material)
@@ -91,7 +93,7 @@ window.createSky = function({T,scene,transition,requestDraw,lookUp,openControls}
   const cols=rot.map(axis=>world(...axis))
   uniforms.horizontal.value.fromArray(cols.flatMap(v=>v.toArray()))
   uniforms.epoch.value=(ms-Date.UTC(2000,0,1,12))/(365.25*day)
-  if(Math.abs(ms-prevSolar)<1500)return
+  if(Math.abs(ms-prevSolar)<1500&&lastUpdate!==-Infinity)return
   prevSolar=ms
   function body(name){
    const eq=A.Equator(name,time,site,true,true)
@@ -99,6 +101,7 @@ window.createSky = function({T,scene,transition,requestDraw,lookUp,openControls}
    return {dir:direction(h.azimuth,h.altitude),alt:h.altitude,dist:eq.dist}
   }
   const sun=body('Sun'),moon=body('Moon')
+  $('skyLook').hidden=sun.alt>0
   uniforms.sunDir.value.copy(sun.dir);uniforms.moonDir.value.copy(moon.dir)
   uniforms.sunRadius.value=.00465047/sun.dist
   uniforms.moonRadius.value=.000011614/moon.dist
@@ -124,15 +127,22 @@ window.createSky = function({T,scene,transition,requestDraw,lookUp,openControls}
    uniform vec3 sunDir,moonDir;
    uniform float skyPower, daylight, sunRadius, moonRadius;
   `+shader.fragmentShader.replace('#include <opaque_fragment>',`
+   vec3 ray=normalize(skyRay);
    if(skyPower>0.0){
-    vec3 ray=normalize(skyRay);
     float horizon=exp(-ray.y*4.6);
     float glow=pow(max(dot(ray,sunDir),0.),6.);
-    float sunDist=length(ray-sunDir);
+    // Keep the projected centre on the real solar direction. Correct the disc
+    // for foreshortening as viewed from seats away from the dome centre.
+    vec3 observer=(cameraPosition-vec3(0.,3.38,0.))/10.3;
+    vec3 toSun=sunDir-observer;
+    float sunDist=length(normalize(ray-observer)-normalize(toSun))*length(toSun);
     vec3 skyColor=vec3(.00042,.001,.0029)*(1.+horizon);
     skyColor+=daylight*daylight*mix(vec3(.038,.19,.55),vec3(.48,.72,.98),horizon);
     skyColor+=vec3(1.,.24,.053)*glow*horizon*exp(-8.*abs(sunDir.y+.04));
-    skyColor+=vec3(1.,.86,.55)*(1.-smoothstep(.8,1.15,sunDist/sunRadius)+.34*exp(-sunDist*44.));
+    // The small projected solar disc is enlarged for viewing from the back row.
+    float aa=max(.0001,.6*fwidth(sunDist));
+    float disc=1.-smoothstep(2.35*sunRadius-aa,2.35*sunRadius+aa,sunDist);
+    skyColor+=vec3(.44)*exp(-sunDist*31.);
     vec3 lunar=(ray-moonDir)/moonRadius;
     float r=length(lunar);
     if(r<1.2){
@@ -141,7 +151,17 @@ window.createSky = function({T,scene,transition,requestDraw,lookUp,openControls}
      skyColor+=vec3(1.,.94,.78)*(.021+.95*phase)*(1.-smoothstep(.9,1.1,r));
     }
     outgoingLight+=max(vec3(0.),1.-outgoingLight)*skyPower*min(vec3(1.),skyColor);
+    outgoingLight=mix(outgoingLight,vec3(1.),disc*skyPower*smoothstep(-.012,0.,sunDir.y));
    }
+   // Faint sheet joints, with screen-space filtering at the crown and azimuth wrap.
+   vec2 uv=vec2(atan(ray.z,ray.x)*15.2788745,asin(clamp(ray.y,0.,1.))*6.3661977);
+   vec2 width=max(fwidth(uv),vec2(.0001));
+   vec2 line=1.-smoothstep(vec2(.0),vec2(.89),abs(fract(uv+.5)-.5)/width);
+   line*=1.-smoothstep(vec2(.08),vec2(.33),width);
+   // Reflect a trace of white only where the screen is illuminated.
+   float reflectance=dot(outgoingLight,vec3(.2126,.7152,.0722));
+   float seam=max(line.x,line.y)*(1.-smoothstep(.988,1.,ray.y));
+   outgoingLight=mix(outgoingLight,vec3(1.),.013*seam*smoothstep(.0,.28,reflectance));
    #include <opaque_fragment>`)
  }
  function controls(open){
@@ -176,10 +196,10 @@ window.createSky = function({T,scene,transition,requestDraw,lookUp,openControls}
   from=a;to=b;cursor=a;lastUpdate=-Infinity;clock();requestDraw()
   return true
  }
- function preset(live){
+ function preset(live,hour=12){
   const now=Date.now(),midnight=Math.floor((now+offset)/day)*day-offset
-  const base=live?now:midnight+20*3600000
-  start.value=local(base);end.value=local(live?base+day:base+10*3600000)
+  const base=live?now:midnight+hour*3600000
+  start.value=local(base);end.value=local(live?base+day:midnight+30*3600000)
   applyRange()
   if(live){cursor=now;speed.value='1';clock()}
   if(enabled)play(true)
@@ -191,12 +211,13 @@ window.createSky = function({T,scene,transition,requestDraw,lookUp,openControls}
   $('skyToggle').textContent=on?'ปิดฉายดาว':'เปิดฉายดาว'
   $('skyToggle').disabled=!on&&!$('rangeError').hidden
   $('skyBtn').classList.toggle('on',on)
-  if(on)lookUp()
+  if(!on)$('skyLook').hidden=true
   play(on);lastUpdate=-Infinity;requestDraw()
  }
  $('skyToggle').onclick=()=>powerOn(!enabled)
  $('skyNow').onclick=()=>{preset(true);if(!enabled)powerOn(true)}
- $('skyTonight').onclick=()=>{preset(false);if(!enabled)powerOn(true)}
+ $('skyDay').onclick=()=>{preset(false);if(!enabled)powerOn(true)}
+ $('skyTonight').onclick=()=>{preset(false,20);if(!enabled)powerOn(true)}
  $('skyLook').onclick=lookUp
  start.onchange=end.onchange=applyRange
  bar.oninput=()=>{play(false);cursor=from+(to-from)*bar.value/10000;lastUpdate=-Infinity;clock();requestDraw()}
@@ -211,9 +232,9 @@ window.createSky = function({T,scene,transition,requestDraw,lookUp,openControls}
   const alpha=power.value(now)
   const changed=alpha!==uniforms.skyPower.value
   uniforms.skyPower.value=alpha
-  stars.visible=alpha>0
+  stars.visible=alpha>0&&uniforms.daylight.value<1
   uniforms.pixelScale.value=scale
-  if(!enabled&&!stars.visible)return changed||power.active(now)
+  if(!enabled&&!alpha)return changed||power.active(now)
   if(running){
    cursor+=Math.max(0,now-previous)*Number(speed.value)
    previous=now
@@ -224,7 +245,7 @@ window.createSky = function({T,scene,transition,requestDraw,lookUp,openControls}
    clock()
   }
   if(lastUpdate===-Infinity||running&&now-lastUpdate>=Math.max(16,700/Number(speed.value))){
-   updateCelestial(cursor);lastUpdate=now;return true
+   updateCelestial(cursor);stars.visible=alpha>0&&uniforms.daylight.value<1;lastUpdate=now;return true
   }
   return changed||power.active(now)
  }

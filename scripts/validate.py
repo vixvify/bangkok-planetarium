@@ -19,8 +19,10 @@ result={'blender':bpy.app.version_string,'objects':len(S.objects),'collections':
 for o,sign,r in [(scr,-1,10.3),(shell,1,11.2)]:
  assert all(abs(v.co.length-r)<.0001 for v in o.data.vertices)
  assert all(p.normal.dot(p.center)*sign>r*.99 for p in o.data.polygons)
- assert abs(o.dimensions.x-2*r)<.0001 and abs(o.dimensions.y-2*r)<.0001
- assert abs(max(v.co.z for v in o.data.vertices)-r)<.0001 and min(v.co.z for v in o.data.vertices)==0 and abs(o.rotation_euler.x)+abs(o.rotation_euler.y)<.0001
+ base=0 if o==scr else 5.89-scr.location.z
+ radius=math.sqrt(r*r-base*base)
+ assert abs(o.dimensions.x-2*radius)<.0001 and abs(o.dimensions.y-2*radius)<.0001
+ assert abs(max(v.co.z for v in o.data.vertices)-r)<.0001 and abs(min(v.co.z for v in o.data.vertices)-base)<.0001 and abs(o.rotation_euler.x)+abs(o.rotation_euler.y)<.0001
 assert abs(scr.dimensions.z-10.3)<.0001
 assert scr.location==shell.location
 dg=bpy.context.evaluated_depsgraph_get()
@@ -28,7 +30,8 @@ solid=shell.evaluated_get(dg)
 result['shell_min_radius']=min(v.co.length for v in solid.data.vertices)
 result['evaluated_shell_height']=solid.dimensions.z
 assert result['shell_min_radius']>10.3
-assert abs(solid.dimensions.z-11.2)<.002
+assert min(v.co.z for v in solid.data.vertices)+shell.location.z>5.70
+assert abs(max(v.co.z for v in solid.data.vertices)-11.2)<.002
 assert all(o.scale==Vector((1,1,1)) for o in S.objects)
 invalid=[];tiny=[]
 for m in bpy.data.meshes:
