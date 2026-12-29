@@ -12,7 +12,29 @@ assert S.unit_settings.system=='METRIC' and S.unit_settings.scale_length==1
 assert set(C.keys())==set('EXTERIOR DOME_SHELL ENTRANCE THEATER PROJECTION_SCREEN SEATS AISLES ZEISS_PROJECTOR DIGITAL_PROJECTORS SIGNAGE LIGHTING CAMERAS GROUND'.split())
 assert not any(o.hide_render or o.hide_viewport for o in S.objects)
 assert not any(c.hide_render or c.hide_viewport for c in C)
-assert not any(bpy.utils.blend_paths(absolute=True))
+assert not any(bpy.utils.blend_paths(absolute=True,packed=False))
+assert sum(1 for im in bpy.data.images if im.packed_file)==15
+balls=[o for o in C['ZEISS_PROJECTOR'].objects if o.name.startswith('Optical globe')]
+units=[o for o in C['DIGITAL_PROJECTORS'].objects if o.name.startswith('Christie | main enclosure')]
+assert len(balls)==len(units)==2
+assert all(abs(o.location.y)<1e-5 for o in balls)
+assert all(abs(o.location.x)<1e-5 for o in units)
+assert abs(units[0].location.y+units[1].location.y)<1e-5
+assert abs(abs(units[0].location.y)-1.716)<1e-5
+assert abs((balls[0].location-balls[1].location).dot(units[0].location-units[1].location))<1e-5
+assert abs(balls[0].location.z-balls[1].location.z)<1e-6
+for prefix in ('Splayed fork','Equipment frame | splayed post'):
+ supports=[o for o in C['DIGITAL_PROJECTORS'].objects if o.name.startswith(prefix)]
+ assert len(supports)==4
+ for o in supports:
+  dz=o.matrix_world.to_3x3()@Vector((0,0,o.dimensions.z/2))
+  assert abs((o.location-dz).x)>abs((o.location+dz).x)+.07
+  if prefix.startswith('Equipment'):
+   assert abs((o.location-dz).y)>abs((o.location+dz).y)+.15
+   assert abs(abs((o.location+dz).x)-.419)<1e-5
+   assert abs(abs((o.location+dz).y)-1.501)<1e-5
+   assert abs((o.location+dz).z-2.392)<1e-5
+assert len([o for o in C['ENTRANCE'].objects if o.name.startswith('Leaf') and o.get('exitIndex')])==10
 scr=C['PROJECTION_SCREEN'].objects[0]
 shell=C['DOME_SHELL'].objects['White structural hemisphere']
 result={'blender':bpy.app.version_string,'objects':len(S.objects),'collections':{c.name:len(c.objects) for c in C},'screen_bounds':list(scr.dimensions),'crown':scr.location.z+scr.dimensions.z,'shell_diameter':shell.dimensions.x,'meshes':len(bpy.data.meshes),'materials':len(bpy.data.materials)}
@@ -68,6 +90,7 @@ raw=(root/'output/bangkok_planetarium.glb').read_bytes()
 assert struct.unpack_from('<4sII',raw)==(b'glTF',2,len(raw))
 n,typ=struct.unpack_from('<I4s',raw,12);assert typ==b'JSON'
 g=json.loads(raw[20:20+n]);start=28+n
+assert len(g['images'])==15 and all('bufferView' in im for im in g['images'])
 assert raw[start-4:start]==b'BIN\0'
 assert start+g['buffers'][0]['byteLength']<=len(raw) and 'uri' not in g['buffers'][0]
 def data(i):

@@ -1,6 +1,6 @@
-# Extract shaped outlines for these inscriptions only. No font binaries are copied.
+﻿# Extract shaped outlines for these inscriptions only. No font binaries are copied.
 Add-Type -AssemblyName PresentationCore,WindowsBase
-$labels = @('ท้องฟ้าจำลองกรุงเทพ','BANGKOK  PLANETARIUM','ทางเข้า  IN','EXIT','W  E','N  S')
+$labels = @('ท้องฟ้าจำลองกรุงเทพ','BANGKOK  PLANETARIUM','ทางเข้า  IN','EXIT','W  E','N  S','ทางออก  OUT','กล้องโทรทรรศน์','ระบบสุริยะ','กาแล็กซีทางช้างเผือก','อุกกาบาต','ท้องฟ้าจำลองกรุงเทพ','ชีวิตในอวกาศ','ทางออก')
 $result=@()
 foreach ($label in $labels) {
  $name=if ($label -match '[ก-๙]') {'Leelawadee UI'} else {'Arial'}

@@ -1,0 +1,2 @@
+24ceafca3a9cf9a1858c6f9246138cd0628ef4e32cbfa4e3d37789526e2641a4  BangkokPlanetarium-Setup-x64.msi
+ef57de567aca17ce8ecde2bea47991b3fcea0205f18a5aaf130f763969f5d436  BangkokPlanetarium-Windows-x64.zip

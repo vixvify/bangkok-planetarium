@@ -180,7 +180,8 @@ views={
  'auditorium':((-3.68,-6.375,2.33),(0,0,2.87),18.8),
  'optics':((-3.24,-2.61,2.22),(-.21,0,3.47),30),
  'projector':((2.05,-5.65,2.58),(0,0,2.78),31),
- 'digital':((1.65,-4.05,2.52),(.07,-1.809,1.69),33),
+ 'digital':((1.65,-3.8,2.52),(.07,-1.809,1.69),33),
+ 'gallery':((-14.8,-8.93,2.26),(-10.41,-1.1,2.03),23),
 
  'cutaway':((16,-21,24),(0,0,1.38),34),
  'entrance':((-19,-23,2.2),(-12.6,-12.8,3.1),29),
@@ -469,6 +470,7 @@ def drapes(a,closed):
     if j*k:
      i=len(vs)-1;face=(i-42,i-41,i,i-1);fs.append(face if s==-1 else face[::-1])
   mesh('Velvet at opening',vs,fs,curtain,smooth=True)
+exitgreen=mat('Exit sign','166d51',.5,0,.69)
 def theater():
  global group
  group='THEATER'
@@ -485,10 +487,10 @@ def theater():
   for s in [-1,1]:
    t=a+s*.108
    box('Jamb',polar(10.32,t,F+1.08),(.34,.136,2.16),wall,.012,(0,0,t))
-  if j:box('Closed exit',polar(10.49,a,F+1.09),(.115,2.24,2.18),dark,.018,(0,0,a))
-  drapes(a,j in [1,4])
-  box('Exit box',polar(10.204,a,F+2.381),(.076,.5,.188),colors[3],.012,(0,0,a))
-  label(3,*polar(10.161,a,F+2.38),.35,.105,.008,light,a-pi/2)
+  drapes(a,False)
+  box('Exit box',polar(10.204,a,F+2.381),(.076,.55,.254),exitgreen,.012,(0,0,a))
+  label(3,*polar(10.161,a,F+2.431),.316,.086,.008,light,a-pi/2)
+  label(13,*polar(10.161,a,F+2.323),.351,.078,.008,light,a-pi/2)
   # Continuous triangular pleats with a wave rail
   for h in range(10):
    m=[0,1,2,3,4,4,3,2,1,0][h]
@@ -552,8 +554,8 @@ AXIS=F+2.96
 HEEL_OFFSET=.678+.095
 ARM=1.427
 BALL=.468
-TILT=radians(5)
-YAW=radians(-24)
+TILT=0.0
+YAW=0.0
 def ball(n,p,r,a,N=32):
  return lathe(n,[(r*cos(i*pi/24),r*sin(i*pi/24)) for i in range(-12,13)],a,p,N)
 # Batched lathe and link parts keep the mechanism editable by subassembly.
@@ -733,6 +735,10 @@ def digital_unit(s, yaw):
  def base(x,y,z):return p+X*x+polar(s*y,yaw+pi/2,z)
  def body(n,x,y,z,w,d,h,m,b=.003):return box(n,at(x,y,z),(w,d,h),m,b,M.to_euler())
  def stand(n,x,y,z,w,d,h,m,b=.004):return box(n,base(x,y,z),(w,d,h),m,b,(0,0,yaw))
+ def support(n,lo,hi,y,w,d,m):
+  # Mounts are symmetric about the optical housing, with the foot outboard.
+  x,z=lo;u,v=hi
+  return box(n,base((x+u)/2,y,(z+v)/2),(w,d,math.hypot(u-x,v-z)),m,.003,(0,atan2(u-x,v-z),yaw))
  f=Fittings()
  body('Christie | main enclosure',0,0,0,.737,.568,.819,black,.021)
  body('Ribbed top plate',0,0,.415,.737,.568,.032,gun,.008)
@@ -749,20 +755,29 @@ def digital_unit(s, yaw):
     f.tube(at(x,y,z),at(x*1.094,y,z),.009,steel,6)
   body('Grip rail',.396*u,.348,.243,.039,.034,.358,black,.008)
   for z in [.072,.415]:body('Grip bridge',.396*u,.283,z,.04,.151,.031,cast)
-  stand('Foot rail',.436*u,0,-.47,.094,.763,.075,gun)
-  stand('Fork upright',.436*u,0,-.266,.075,.23,.432,black)
+  foot=.523*u
+  stand('Foot rail',foot,0,-.47,.121,.763,.075,gun)
+  support('Splayed fork',(foot,-.446),(.439*u,-.045),0,.075,.23,black)
   for h in [-.021,.021]:
-   stand('Fork web',.436*u+h,0,-.265,.009,.261,.442,cast)
+   support('Fork web',(foot+h,-.446),(.439*u+h,-.045),0,.009,.261,cast)
+  for k in (-1,1):
+   f.tube(base(foot,.091*k,-.418),base(foot+.04*u,.091*k,-.418),.012,trim,10)
   for start,end,r,m in [(.366,.465,.156,black),(.405,.474,.117,cast),(.473,.489,.082,gun),(.488,.496,.044,trim),(.496,.509,.023,black)]:
    f.tube(base(u*start,0,0),base(u*end,0,0),r,m,32)
   for k in range(8):
    t=k*pi/4
    f.tube(base(.466*u,.099*cos(t),.099*sin(t)),base(.485*u,.099*cos(t),.099*sin(t)),.008,steel,6)
   for y in (-.321,.321):
-   f.tube(base(u*.436,y,-.46),base(u*.436,y,-.418),.016,steel,6)
-  # high open rectangular frames seen above and behind each inclined case
-  stand('Equipment frame | upright',u*.532,-.06,.229,.033,.034,1.471,gun)
-  stand('Frame foot',u*.532,-.06,-.479,.098,.156,.04,cast)
+   f.tube(base(foot,y,-.46),base(foot,y,-.418),.016,steel,6)
+  # The top corners move towards the housing centreline and inboard
+  # towards the central lift. Anchor the rail to the same two end points.
+  low=base(.607*u,-.06,-.461)
+  high=base(.419*u,-.215,.966)
+  v=high-low
+  post=box('Equipment frame | splayed post',(low+high)/2,(.033,.034,v.length),gun,.003)
+  local=Matrix.Rotation(-yaw,3,'Z')@v
+  post.rotation_euler=(atan2(-local.y,math.hypot(local.x,local.z)),atan2(local.x,local.z),yaw)
+  stand('Frame foot',u*.599,-.06,-.479,.118,.156,.056,cast)
   for j in range(12):
    f.tube(at(x*1.048,-.178+j*.032,-.317),at(x*1.048,-.178+j*.032,-.184),.009,black)
   for k in range(14):
@@ -772,9 +787,9 @@ def digital_unit(s, yaw):
     f.tube(at(.038*u+u*k*.036,side*.217,.435),at(.038*u+u*k*.036,side*.264,.435),.006,black)
   for z in [-.28,.26]:
    f.tube(at(u*.315,.288,z),at(u*.315,.314,z),.008,edge,6)
- stand('Equipment frame | upper rail',0,-.06,.964,1.094,.034,.037,gun)
- stand('Frame-mounted head',-.312,-.06,1.012,.123,.088,.069,cast)
- f.tube(base(-.312,-.06,1.021),base(-.312,-.06,1.109),.032,gun,18)
+ stand('Equipment frame | upper rail',0,-.215,.966,.872,.034,.037,gun)
+ stand('Frame-mounted head',-.312,-.215,1.012,.123,.088,.069,cast)
+ f.tube(base(-.312,-.215,1.021),base(-.312,-.215,1.109),.032,gun,18)
  # External cooling grilles and local control keypad
  body('Status panel',-.09,.313,.082,.312,.018,.213,black)
  body('LCD',-.152,.325,.089,.128,.007,.116,glass)
@@ -837,12 +852,214 @@ def zeiss():
   ball('Optical globe',center,BALL,patina,80)
   accessories(P,A,s)
   group='DIGITAL_PROJECTORS'
-  digital_unit(s,YAW+.48)
+  digital_unit(s,YAW)
   group='ZEISS_PROJECTOR'
 if not block and mode!='testface':
  zeiss()
  for c in ('SEATS','ZEISS_PROJECTOR','DIGITAL_PROJECTORS'):
   for o in C[c].objects:o['auditorium']=True
+def gallery():
+ global group
+ group='ENTRANCE'
+ tile=mat('Gallery terrazzo','c0b9a9',.23,.1)
+ ink=mat('Gallery midnight','111729',.42,.04,.12)
+ cool=mat('Gallery porcelain','b8cbde',.32,.08,.22)
+ blue=mat('Gallery cobalt','1356ae',.29,.15,.4)
+ cyan=mat('Gallery ice','64cbff',.28,.04,2.6)
+ gold=mat('Gallery amber','ffae24',.33,.06,.95)
+ brown=mat('Gallery walnut','543532',.61,0,.2)
+ redpaint=mat('Gallery red','d6482a',.35)
+ # Polished tiles stop under the auditorium floor. Keep the suspended ceiling
+ # out of the optical path with a circular inner edge.
+ prism('Gallery tiles',[(x,y,F-.018) for x,y in plan],(0,0,.014),tile)
+ for (x,y),(u,v) in zip(plan,plan[1:]+plan[:1]):
+  vs=[]
+  for k in range(25):
+   xx=x+(u-x)*k/24;yy=y+(v-y)*k/24
+   vs.extend([(xx,yy,4.08),polar(10.57,atan2(yy,xx),4.08)])
+  mesh('Suspended charcoal ceiling',vs,[(i,i+1,i+3,i+2) for i in range(0,48,2)],ink)
+ # Double leaves, contrasting inlays and pull handles shared with the IN portal.
+ leaves=[o for o in C['THEATER'].objects if o.name.split('.')[0] in ('Leaf','Red laminate','Blue inset','Inlay','Door handle','Bracket')]
+ for j in range(6):
+  a=BASE+j*STEP
+  ring('Gallery drum',10.613,F+1.39,.046,2.78,ink,(a+.102,a+STEP-.102),38)
+  ring('Gallery lintel',10.613,F+2.395,.046,.77,ink,(a-.105,a+.105),12)
+  if j:
+   for original in leaves:
+    duplicate=original.copy();C[group].objects.link(duplicate)
+    duplicate.matrix_world=Matrix.Rotation(j*STEP,4,'Z')@original.matrix_world
+    duplicate['exitIndex']=j
+    duplicate['exitSign']=1 if original.location.x>0 else -1
+    if original.location.x==0:
+     duplicate['exitSign']=1 if sum(v.co.x for v in original.data.vertices)>0 else -1
+   for side in [-1,1]:
+    box('Exit post',polar(10.66,a,F+1.055)+polar(side*1.144,a+pi/2,0),(.25,.145,2.11),cool,.011,(0,0,a))
+   box('Exit header',polar(10.71,a,F+2.105),(.234,2.4,.185),cool,.012,(0,0,a))
+   label(6,*polar(10.831,a,F+2.106),.72,.102,.01,ink,a+pi/2)
+   box('Exit sill',polar(10.57,a,F-.014),(.76,2.23,.028),dark,0,(0,0,a))
+  # Each wall bay has its own local frame with +d towards the visitor.
+  t=a+STEP/2
+  face=t+pi/2
+  def P(x,d,z):return polar(10.69+d,t,F+z)+polar(x,face,0)
+  def B(n,x,d,z,w,dep,h,m,b=0):
+   return box(n,P(x,d,z),(w,dep,h),m,b,(0,0,face))
+  def line(n,p,q,r,m,N=12):return rod(n,P(*p),P(*q),r,m,N)
+  def globe(n,x,d,z,r,m):
+   return lathe(n,[(r*cos(pi*k/16),r*sin(pi*k/16)) for k in range(-8,9)],m,P(x,d,z),32)
+  def graphic(theme,x,z,w,h,d=.135):
+   B('Panel frame',x,d-.045,z,w+.085,.075,h+.085,alu,.016)
+   o=mesh('Illustration | '+theme,[(-w/2,0,-h/2),(w/2,0,-h/2),(w/2,0,h/2),(-w/2,0,h/2)],[(0,1,2,3)],ink,P(x,d,z))
+   o.rotation_euler.z=face;o['illustration']=theme
+  def disc(n,x,d,z,r,w,material,N=56):
+   o=lathe(n,[(r-w,-.016),(r,-.016),(r,.016),(r-w,.016)],material,P(x,d,z),N,closed=True)
+   o.rotation_euler=(pi/2,0,face)
+   return o
+  B('Exhibition wall',0,0,1.57,7.45,.15,3.14,ink if j<3 else cool)
+  B('Shadow plinth',0,.12,.083,7.44,.27,.166,dark)
+  B('Low guide light',0,.256,.147,7.29,.012,.022,cyan if j>=3 else light)
+  B('Overhead rail',0,.09,3.08,7.48,.26,.126,dark)
+  B('Exhibit caption',0,.1,2.772,4.2,.074,.435,ink)
+  label(7+j,*P(0,.145,2.766),[2.23,1.55,2.86,1.44,2.72,2.11][j],.224,.007,gold,face)
+  for side in (-1,1):
+   B('Cladding edge',side*3.55,.12,1.58,.23,.28,3.12,blue if j>2 else dark)
+   B('Backlit joint',side*3.44,.27,1.57,.023,.02,2.92,cyan if j>2 else light)
+  for x in (-2.47,0,2.47):
+   line('Pendant stem',(x,1.41,3.45),(x,1.41,2.996),.013,steel)
+   cyl('Pendant shade',P(x,1.41,2.974),.253,.084,wall,32)
+   cyl('Opal diffuser',P(x,1.41,2.921),.18,.027,light,32)
+  for side in (-1,1):
+   graphic([('mirror','optics'),('saturn','jupiter'),('andromeda','universe'),('showers','impact'),('history','stars'),('station','earth')][j][int(side>0)],side*2.376,1.45,1.795,2.07)
+  if j==0:
+   graphic('nebula',0,1.41,2.66,2.145)
+   cyl('Telescope dais',P(0,.98,.126),.78,.252,ink,48)
+   for k in range(3):
+    line('Wood tripod',(.62*cos(k*tau/3),.98+.62*sin(k*tau/3),.26),(0,.98,1.291),.04,brown)
+   globe('Pivot',0,.98,1.327,.128,alu)
+   def tube(x):return (x,.98,1.49-.624*x)
+   for l,r,w,m in [(-.79,.58,.084,cool),(-.87,-.716,.104,ink),(.55,.689,.088,dark),(.689,.83,.045,steel),(-.2,-.14,.093,alu),(.14,.21,.093,alu)]:
+    line('Refractor barrel',tube(l),tube(r),w,m,32)
+  if j==1:
+   graphic('orbit',0,1.417,2.66,2.18)
+   for k,(r,m) in enumerate([(.081,alu),(.117,gold),(.123,blue),(.093,redpaint),(.235,brown),(.189,gold),(.127,cyan),(.11,blue)]):
+    x=(k-3.5)*.326;z=1.6-.46*sin(k*.88)
+    globe('Planet',x,.408,z,r,m)
+    line('Planet support',(x,.135,z),(x,.407,z),.009,steel)
+    if k==5:ring('Saturn rings',.24,F+z,.077,.013,cool,N=40).location.xy=P(x,.408,0).xy
+  if j==2:
+   graphic('galaxy',0,1.42,2.49,2.35)
+   disc('Galaxy bezel',0,.16,1.435,1.146,.032,steel)
+  if j==3:
+   B('Meteorite case',0,.28,.32,2.63,.65,.64,cool,.02)
+   B('Meteorite case light',0,.32,2.375,2.62,.58,.08,light)
+   B('Meteorite backing',0,.084,1.49,2.61,.056,1.75,ink)
+   for k in range(3):
+    x=(k-1)*.795;h=[.29,.58,.18][k]
+    cyl('Sample pedestal',P(x,.391,.64+h/2),.239,h,cool,40)
+    o=globe('Meteorite fragment',x,.392,.64+h+.164,.178,brown if k==1 else alu)
+    for v in o.data.vertices:
+     v.co*=rng.uniform(.84,1.18);v.co.x*=1.14;v.co.z*=.84
+    B('Specimen label',x,.611,.506,.47,.019,.105,ink)
+  if j==4:
+   B('Seat map wall',0,.094,1.427,2.72,.085,2.264,ink)
+   for r,w,m,N in [(1.174,.158,cyan,8),(.935,.093,gold,64),(.774,.064,dark,64),(.217,.039,gold,48)]:disc('Seating plan',0,.187,1.414,r,w,m,N)
+   for k in range(6):
+    for row in range(5):
+     r=.29+row*.107;start=k*STEP+.067
+     o=lathe('Seat map row',[(r,0),(r+.057,0)],gold,P(0,.223,1.414),12,span=(start,start+STEP-.134))
+     o.rotation_euler=(pi/2,0,face)
+  if j==5:
+   B('Suit display',0,.115,1.43,2.55,.091,2.34,ink)
+   cyl('Suit platform',P(0,.64,.09),.593,.18,dark,52)
+   B('Life support pack',0,.392,1.284,.695,.323,.89,cool,.07)
+   B('Suit torso',0,.661,1.306,.657,.521,.717,white,.123)
+   for side in (-1,1):
+    x=side*.169
+    B('Boot',x,.721,.288,.274,.421,.213,blue,.049)
+    line('Suit leg',(x,.647,.381),(x,.647,1.108),.14,cool,24)
+    for k in range(7):cyl('Leg rib',P(x,.647,.462+k*.082),.15,.039,white,24)
+    globe('Shoulder',side*.348,.66,1.51,.166,white)
+    line('Sleeve',(side*.363,.665,1.51),(side*.456,.824,1.055),.126,cool,24)
+    for k in range(5):globe('Arm joint',side*(.368+.02*k),.674+.03*k,1.453-.077*k,.135,white)
+    globe('Glove',side*.466,.838,1.004,.119,alu)
+    for k in range(3):line('Suit valve',(x,.894,1.161+.115*k),(x,.969,1.161+.115*k),.039,redpaint if k==0 else blue)
+   cyl('Helmet collar',P(0,.65,1.658),.28,.086,steel,40)
+   globe('Helmet',0,.661,1.894,.295,white)
+   globe('Visor',0,.751,1.897,.249,glass)
+   disc('Visor trim',0,.885,1.897,.225,.023,steel)
+  # Outer rail and ceiling fixtures beyond the continuous walking lane.
+  for side in (-1,1):
+   line('Service duct',(side*4.54,.72,3.191),(side*4.54,-.48,3.191),.113,dark)
+ # Opposite wall, with inset blue lightboxes, splayed lecterns and
+ # observation windows. No exhibits extend into the circulation loop.
+ def wallrow(origin,angle,n,topics):
+  across=polar(1,angle,0);normal=polar(1,angle-pi/2,0)
+  def at(u,d,z):return V((*origin,F+z))+across*u+normal*d
+  def board(name,u,d,z,w,depth,h,m,b=.0):
+   return box(name,at(u,d,z),(w,depth,h),m,b,(0,0,angle))
+  length=n*2.14
+  board('Display spine',0,0,1.67,length,.125,3.34,ink)
+  board('Toe plate',0,.093,.106,length,.156,.21,alu)
+  board('Gallery strip',0,.18,.211,length,.017,.019,cyan)
+  board('Lighting track',0,.376,3.238,length,.055,.06,dark)
+  for i in range(n):
+   x=(i-(n-1)/2)*2.14
+   title=topics[i%len(topics)]
+   if title=='port':
+    board('Pearl surround',x,.117,1.701,2.126,.102,2.965,cool)
+    for k in range(6):
+     board('Panel seam',x,.17,.445+.491*k,2.115,.005,.009,alu)
+    for r,w,m in [(.964,.092,ink),(.874,.122,cyan),(.754,.118,blue),(.642,.076,steel)]:
+     ob=lathe('Illuminated octagon',[(r-w,-.056),(r,-.056),(r,.056),(r-w,.056)],m,at(x,.222+(.964-r)*.13,1.65),8,closed=True)
+     ob.rotation_euler=(Matrix.Rotation(angle,3,'Z')@Matrix.Rotation(pi/2,3,'X')@Matrix.Rotation(pi/8,3,'Z')).to_euler()
+    rod('Port glass',at(x,.17,1.65),at(x,.202,1.65),.59,glass,48)
+    continue
+   board('Lightbox bezel',x,.1,1.625,2.09,.143,2.413,wall,.014)
+   w,h=1.966,2.294
+   art=mesh('Opposite | '+title,[(-w/2,0,-h/2),(w/2,0,-h/2),(w/2,0,h/2),(-w/2,0,h/2)],[(0,1,2,3)],ink,at(x,.179,1.624))
+   art.rotation_euler.z=angle;art['illustration']=title
+   board('Crown',x,.164,2.924,2.088,.205,.226,dark)
+   board('Frame wash',x,.26,2.814,1.871,.046,.029,light)
+   board('Reading sill',x,.183,.39,2.096,.232,.251,dark)
+   rod('Spot head',at(x,.376,3.205),at(x,.325,3.07),.067,alu,16)
+   cyl('Gallery spot',at(x,.325,3.068),.06,.022,light,16)
+  for sign in (-1,1):board('End stile',sign*length*.5,.057,1.66,.097,.225,3.318,blue)
+ wallrow((-16.733,1.4),pi/2,11,['port','history','stars','andromeda','port','galaxy','port','jupiter','saturn','orbit','port'])
+ wallrow((14.603,.37),-pi/2,12,['port','showers','universe','stars','port','earth','station','port','nebula','andromeda','galaxy','port'])
+ wallrow((-.81,14.217),0,13,['port','station','earth','port','mirror','optics','nebula','port','history','stars','port','impact','showers'])
+ wallrow((.4,-15.296),pi,7,['saturn','jupiter','port','history','port','universe','andromeda'])
+ for j in range(6):
+  angle=BASE+j*STEP
+  for d in [-1,1]:
+   p=polar(10.66,angle,F+1.19)+polar(d*1.239,angle+pi/2,0)
+   box('Exit jamb trim',p,(.16,.055,2.37),alu,.005,(0,0,angle))
+  p=polar(10.854,angle,F+.383)+polar(1.69 if j==0 else 1.491,angle+pi/2,0)
+  cyl('Fire extinguisher',p,.109,.574,redpaint,22)
+  cyl('Canister label',p+V((0,0,.02)),.11,.202,cool,22)
+  cyl('Valve',p+V((0,0,.331)),.04,.092,steel,16)
+  box('Lever',p+V((0,0,.381)),(.064,.164,.029),dark,.005,(0,0,angle))
+ # Use the same original illustrations in Blender, GLB and the desktop viewer.
+ artmats={}
+ for o in list(C['ENTRANCE'].objects):
+  key=o.get('illustration')
+  if not key:continue
+  if key not in artmats:
+   material=mat('Lightbox | '+key,'ffffff',.6,0,.72)
+   tree=material.node_tree;bs=tree.nodes['Principled BSDF']
+   node=tree.nodes.new('ShaderNodeTexImage')
+   image=bpy.data.images.load(str(root/'scripts'/'illustrations'/(key+'.jpg')))
+   image.pack();node.image=image
+   for prop in ('Base Color','Emission Color'):tree.links.new(node.outputs['Color'],bs.inputs[prop])
+   artmats[key]=material
+  o.data.materials[0]=artmats[key]
+  uv=o.data.uv_layers.new()
+  for i,co in enumerate([(0,0),(1,0),(1,1),(0,1)]):uv.data[i].uv=co
+ # Golden hoop over the entrance hall.
+ ring('Lobby ceiling ring',1.17,3.889,.237,.132,gold,N=80).location.xy=V((-13.42,-9.73))
+if not block and mode!='testface':
+ bpy.context.view_layer.update()
+ gallery()
+
+
 def house_lighting():
  S.frame_start=1;S.frame_end=1
  def lamp(n,p,q,power,size,col):
@@ -850,6 +1067,9 @@ def house_lighting():
   d.energy=power[0]
   o=obj(n,d,p,'LIGHTING');o.rotation_euler=(V(q)-V(p)).to_track_quat('-Z','Y').to_euler()
   return d
+ for j in range(6):
+  t=BASE+(j+.5)*STEP
+  lamp('Gallery fill',polar(12.9,t,3.39),polar(10.68,t,1.78),[88]*3,2.4,(.75,.84,1))
  lamp('House bounce',(0,0,9),(0,0,0),[810,4,15],8,(.92,.947,1))
  lamp('Platform softbox',(-3,-4,5.65),(0,0,2),[251,0,1],3.6,(1,.89,.84))
  lamp('Machine rim',(3,3,5),(0,0,2.4),[367,6,9],3,(.74,.845,1))

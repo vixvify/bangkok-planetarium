@@ -30,6 +30,14 @@ for(let i=0;i<6;i++)for(let j=0;j<6;j++){
  const seat=r+.46
  assert(!ctx.allowed(seat*Math.sin(t+.46),seat*Math.cos(t+.46)))
 }
+for(let i=0;i<6;i++){
+ const t=i*Math.PI/3
+ for(let r=3;r<=13;r+=.04)assert(ctx.allowed(r*Math.sin(t),r*Math.cos(t)),'exit '+i+' radius '+r)
+}
+for(let i=0;i<720;i++){
+ const a=i*Math.PI/360
+ assert(ctx.allowed(12.77*Math.sin(a),12.77*Math.cos(a)),'gallery '+i)
+}
 let uv
 const pts=[[0,1,0],[1,0,0],[0,0,-1],[-1,0,0],[0,0,1],[0,1,-1]]
 const mesh={geometry:{attributes:{position:{count:pts.length,getX:i=>pts[i][0],getY:i=>pts[i][1],getZ:i=>pts[i][2]}},setAttribute:(_,data)=>uv=data.array}}

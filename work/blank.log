@@ -1,0 +1,1890 @@
+C:\code\owned\planetariumv2\scripts\build_planetarium.py:52: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  a.use_nodes=True
+C:\code\owned\planetariumv2\scripts\build_planetarium.py:128: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes=True;t=w.node_tree
+00:03.016  image.write      | ERROR OpenImageIO write failed: Could not open file "C:\Users\vixvifyv\.thumbnails\large\blender_21484_993dc54e43355680ab151a86f3b37361.png.png"
+Extensions: writing cache failed ([WinError 5] Access is denied: 'C:\\Users\\vixvifyv\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions').
+Info: Deleted 50 data-block(s)
+Info: Saved as "bangkok_planetarium.blend"
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+20:47:19 | INFO: Starting glTF 2.0 export
+20:47:19 | INFO: Extracting primitive: Access panel seam
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Access panel seam.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Access panel seam.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Access panel seam.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Access panel seam.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Access panel seam.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Acoustic bay
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Acoustic bay.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Acoustic bay.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Acoustic bay.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Acoustic bay.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Acoustic bay.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Aisle finish
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Amber warning plate
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Amber warning plate.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: BANGKOK  PLANETARIUM
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: BANGKOK  PLANETARIUM.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Linked recliner | salmon, shell and steel
+20:47:20 | INFO: Primitives created: 6
+20:47:20 | INFO: Extracting primitive: Bank inset
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bank inset.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bank inset.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bank inset.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bank inset.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bank inset.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bearing
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bearing.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bearing.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bearing.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bearing.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bearing.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bearing.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bearing.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bearing.008
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bearing.009
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bevel reveal
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bevel reveal.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bevel reveal.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bevel reveal.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bevel reveal.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bevel reveal.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bevel reveal.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bevel reveal.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bevel reveal.008
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Blue inset
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Blue inset.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.008
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.009
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.010
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.011
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.012
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.013
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.014
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.015
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.016
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.017
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.018
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.019
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.020
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.021
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.022
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.023
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.024
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.025
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.026
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.027
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.028
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.029
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.030
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.031
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.032
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.033
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.034
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bolt.035
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bracket
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bracket.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bracket.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Bracket.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Cap joint
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Cap joint.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Cap joint.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Cap joint.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Cap joint.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Cap joint.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Central gear housing
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Chamfer cladding
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Chamfer cladding.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Chamfer cladding.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Chamfer glazing
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Chamfer glazing.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Chamfer glazing.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Cheek plate
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Cheek plate.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Cheek plate.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Cheek plate.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Christie | main enclosure
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Christie | main enclosure.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Christie | optical train and fittings 1
+20:47:20 | INFO: Primitives created: 9
+20:47:20 | INFO: Extracting primitive: Christie | optical train and fittings -1
+20:47:20 | INFO: Primitives created: 9
+20:47:20 | INFO: Extracting primitive: Closed exit
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Closed exit.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Closed exit.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Closed exit.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Closed exit.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Compass board
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Compass board.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Compass board.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Compass board.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Continuous cove
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Coping
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Coping.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Coping.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Coping.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Coping.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Coping.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Coping.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Coping.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Corner cap
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Corner cap.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Corner cap.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Corner cap.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Corner cap.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Corner cap.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Corner cap.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Corner cap.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Corner infill
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Display base
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Display glass
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Display glass.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Dome flashing
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Door apron
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Door handle
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Door handle.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Drip edge
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Edge extrusion
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Edge extrusion.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Edge extrusion.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Edge extrusion.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Edge extrusion.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Edge extrusion.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Edge extrusion.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Edge extrusion.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: End of low slot
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Entry beam
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Entry hood
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Entry landing
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Equipment frame | upper rail
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Equipment frame | upper rail.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Equipment frame | upright
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Equipment frame | upright.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Equipment frame | upright.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Equipment frame | upright.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: EXIT
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Exit box
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Exit box.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Exit box.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Exit box.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Exit box.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Exit box.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: EXIT.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: EXIT.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: EXIT.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: EXIT.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: EXIT.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Fascia crown
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Fascia lip
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Fixing
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Fixing.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Fixing.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Fixing.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Fixing.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Fixing.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Fixing.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Fixing.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Flashed cap
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Flashed cap.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Flat roof | circular opening
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Flute cove
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Flute cove.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Flute cove.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Flute cove.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Flute cove.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Flute cove.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 00
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 00.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 00.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 00.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 01
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 01.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 01.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 01.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 02
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 02.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 02.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 02.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 03
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 03.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 03.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 03.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 04
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 04.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 04.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 04.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 05
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 05.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 05.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 05.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 06
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 06.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 06.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 06.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 06.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 07
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 07.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 07.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 07.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 07.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 08
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 08.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 08.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 08.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 08.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 09
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 09.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 09.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 09.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 10
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 10.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 10.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 10.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 11
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 11.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 12
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 12.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 12.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Folded cassette 12.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot rail
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot rail.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot rail.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot rail.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.008
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.009
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.010
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.011
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.012
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.013
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.014
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.015
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.016
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.017
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.018
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.019
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.020
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.021
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.022
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.023
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.024
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.025
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.026
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Foot.027
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Fork upright
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Fork upright.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Fork upright.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Fork upright.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Fork web
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Fork web.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Fork web.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Fork web.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Fork web.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Fork web.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Fork web.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Fork web.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Frame foot
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Frame foot.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Frame foot.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Frame foot.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Frame-mounted head
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Frame-mounted head.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Glazing bar
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Glazing bar.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Glazing bar.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Glazing bar.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Glazing bar.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Glazing bar.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Glazing bar.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Glazing bar.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Glazing bar.008
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Glazing bar.009
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Glazing bar.010
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Glazing bar.011
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Glazing bar.012
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Glazing bar.013
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Glazing bar.014
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Glazing bar.015
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Grip bridge
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Grip bridge.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Grip bridge.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Grip bridge.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Grip bridge.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Grip bridge.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Grip bridge.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Grip bridge.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Grip rail
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Grip rail.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Grip rail.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Grip rail.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Hinge
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Hinge.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Hinge.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Hinge.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Hinge.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Hinge.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Horizon drum
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Horizontal reveal
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Horizontal reveal.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Horizontal reveal.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Information display
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Information display.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlaid guide
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlaid guide.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlaid guide.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlaid guide.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlaid guide.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlaid guide.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlaid guide.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlaid guide.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlaid guide.008
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlaid guide.009
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlaid guide.010
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlaid guide.011
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlay
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlay.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlay.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlay.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlay.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlay.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlay.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlay.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlay.008
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlay.009
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlay.010
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlay.011
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlay.012
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlay.013
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlay.014
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlay.015
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlay.016
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlay.017
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlay.018
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlay.019
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlay.020
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Inlay.021
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Jamb
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Jamb.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Jamb.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Jamb.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Jamb.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Jamb.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Jamb.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Jamb.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Jamb.008
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Jamb.009
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Jamb.010
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Jamb.011
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Kick
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Latch
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: LCD
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: LCD.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Leaf
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Leaf.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Lens register
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Lens register.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Lens register.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Lens register.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Level auditorium floor
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Lift rim guard
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Lift rim guard.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Lower shadow line
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Mark
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Mark.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Mark.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Mark.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Mark.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Mark.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Membrane lap
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Membrane lap.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Membrane lap.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Membrane lap.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Membrane lap.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Membrane lap.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Membrane lap.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Membrane lap.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Membrane lap.008
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Membrane lap.009
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Membrane lap.010
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Membrane lap.011
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: N  S
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: N  S.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: NanoDimmer wash
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Newel
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Newel.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Newel.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Newel.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Optical globe
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Optical globe.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Perimeter foundation
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.008
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.009
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.010
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.011
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.012
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.013
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.014
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.015
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.016
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.017
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.018
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.019
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.020
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.021
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.022
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.023
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.024
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.025
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.026
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.027
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.028
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.029
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.030
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.031
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.032
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.033
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.034
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.035
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.036
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.037
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.038
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.039
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.040
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.041
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.042
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.043
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.044
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.045
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.046
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.047
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.048
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.049
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.050
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.051
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.052
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.053
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.054
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.055
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.056
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.057
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.058
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pleated acoustic liner.059
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Polished circular rail
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Portal pier
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Portal pier.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Portal pier.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Portal pier.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Portal pier.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Portal pier.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Portal pier.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Portal pier.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pull
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pull.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pull.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Pull.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Radius surround
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Radius surround.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Radius surround.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Radius surround.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rail toe strip
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Raking joint
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Raking joint.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rear access panel
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rear access panel.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rear louvre
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rear louvre.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rear louvre.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rear louvre.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rear louvre.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rear louvre.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rear louvre.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rear louvre.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rear louvre.008
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rear louvre.009
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rear louvre.010
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rear louvre.011
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rear louvre.012
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rear louvre.013
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rear louvre.014
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rear louvre.015
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rear louvre.016
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rear louvre.017
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rear louvre.018
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rear louvre.019
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Red laminate
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Red laminate.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Red light line
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Red light line.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Red light line.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Red light line.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Red light line.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Red light line.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Red light line.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Red light line.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Red light line.008
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Red light line.009
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Red light line.010
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Red light line.011
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.008
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.009
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.010
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.011
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.012
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.013
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.014
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.015
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.016
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.017
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.018
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.019
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.020
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.021
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.022
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.023
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.024
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.025
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.026
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.027
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.028
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.029
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.030
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.031
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.032
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.033
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.034
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.035
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.036
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.037
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.038
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.039
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.040
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.041
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.042
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.043
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.044
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.045
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.046
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.047
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.048
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.049
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.050
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.051
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.052
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.053
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.054
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.055
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.056
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.057
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.058
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.059
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.060
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.061
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.062
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.063
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.064
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.065
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.066
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.067
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.068
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.069
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.070
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.071
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.072
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.073
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.074
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.075
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.076
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.077
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.078
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.079
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.080
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.081
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.082
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.083
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.084
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.085
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.086
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.087
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.088
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.089
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.090
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.091
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.092
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.093
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.094
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.095
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.096
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.097
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.098
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.099
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.100
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.101
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.102
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.103
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.104
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.105
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.106
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.107
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.108
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.109
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.110
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.111
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.112
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.113
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.114
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.115
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.116
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.117
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.118
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.119
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.120
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.121
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.122
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.123
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.124
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.125
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.126
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.127
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.128
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.129
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.130
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.131
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.132
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.133
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.134
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.135
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.136
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.137
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.138
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.139
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.140
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.141
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.142
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.143
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.144
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.145
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.146
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.147
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.148
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.149
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.150
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.151
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.152
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.153
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.154
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.155
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.156
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.157
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.158
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.159
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.160
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.161
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.162
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.163
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.164
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.165
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.166
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.167
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.168
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.169
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.170
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.171
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.172
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.173
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.174
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.175
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.176
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.177
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.178
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.179
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.180
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.181
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.182
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.183
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.184
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.185
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.186
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.187
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.188
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.189
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.190
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.191
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.192
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.193
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.194
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.195
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.196
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.197
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.198
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.199
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.200
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.201
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.202
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.203
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.204
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.205
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.206
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.207
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.208
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.209
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.210
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return cladding.211
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return frame
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return frame.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return frame.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return frame.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return frame.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return light
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return light.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return light.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return light.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Return light.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Ribbed top plate
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Ribbed top plate.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Roof upstand
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Roof upstand.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rotating lift
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rotating lift.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rotating lift.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rotating lift.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rotating lift.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rotating lift.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Rotating lift.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Screen | inward 20.60 m
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Service leaf
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Service leaf.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Service reveal
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Shadow backing
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Shoe rail
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Shoe rail.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Shoe rail.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Shoe rail.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Shoe rail.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Shoe rail.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Shoe rail.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Shoe rail.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Shoe rail.008
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Shoe rail.009
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Shoe rail.010
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Shoe rail.011
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Shoe rail.012
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Shoe rail.013
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Shoe rail.014
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Shoe rail.015
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Sinusoidal trim
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Sinusoidal trim.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Sinusoidal trim.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Sinusoidal trim.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Sinusoidal trim.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Sinusoidal trim.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Skirt
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Skirt.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Skirt.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Skirt.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Skirt.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Skirt.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Smoked entrance leaf
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Smoked entrance leaf.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Smoked entrance leaf.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Smoked entrance leaf.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Smoked entrance leaf.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Smoked entrance leaf.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Smoked entrance leaf.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Smoked entrance leaf.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Soffit lamp
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Soffit lamp.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Soffit lamp.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stair handrail
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stair handrail.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stair handrail.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stair handrail.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.008
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.009
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.010
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.011
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.012
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.013
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.014
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.015
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.016
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.017
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.018
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.019
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.020
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.021
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.022
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.023
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.024
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.025
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.026
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stanchion.027
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stand heel
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stand heel.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stand heel.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stand heel.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Status panel
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Status panel.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Step
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Step.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Step.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Step.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stile
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stile.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stile.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stile.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stile.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stile.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stile.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Stile.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Taper stand
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Taper stand.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Taper stand.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Taper stand.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Threshold
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Tinted ribbon
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Tinted ribbon.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Tinted ribbon.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Tinted ribbon.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Tinted ribbon.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Tinted ribbon.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Tinted ribbon.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Tinted ribbon.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Tinted ribbon.008
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Transom
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Transom.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Transom.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Transom.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Transom.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Transom.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Transom.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Transom.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Tread edge
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Tread edge.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Tread edge.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Tread edge.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Trunnion
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Turret fastener
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Turret fastener.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Turret fastener.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Turret fastener.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Turret fastener.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Turret fastener.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Turret fastener.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Turret fastener.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Turret fastener.008
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Turret fastener.009
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Turret fastener.010
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Turret fastener.011
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Velvet at opening
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Velvet at opening.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Velvet at opening.002
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Velvet at opening.003
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Velvet at opening.004
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Velvet at opening.005
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Velvet at opening.006
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Velvet at opening.007
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Velvet at opening.008
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Velvet at opening.009
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Velvet at opening.010
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Velvet at opening.011
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: W  E
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: W  E.001
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Wall core 01
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Wall core 02
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Wall core 04
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Wall core 05
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Wall core 06
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Wall core 07
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Wall core 08
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: Wall core 09
+20:47:20 | INFO: Primitives created: 1
+20:47:20 | INFO: Extracting primitive: White structural hemisphere
+20:47:21 | INFO: Primitives created: 1
+20:47:21 | INFO: Extracting primitive: Zeiss | auxiliary drives, yoke and wiring 1
+20:47:21 | INFO: Primitives created: 7
+20:47:21 | INFO: Extracting primitive: Zeiss | auxiliary drives, yoke and wiring -1
+20:47:21 | INFO: Primitives created: 7
+20:47:21 | INFO: Extracting primitive: Zeiss | polar cage with drive housings 1
+20:47:21 | INFO: Primitives created: 7
+20:47:21 | INFO: Extracting primitive: Zeiss | polar cage with drive housings -1
+20:47:21 | INFO: Primitives created: 7
+20:47:21 | INFO: Extracting primitive: Zeiss | polar star ball 1
+20:47:21 | INFO: Primitives created: 4
+20:47:21 | INFO: Extracting primitive: Zeiss | polar star ball -1
+20:47:21 | INFO: Primitives created: 4
+20:47:21 | INFO: Extracting primitive: Zeiss | star field shutters 1
+20:47:21 | INFO: Primitives created: 6
+20:47:21 | INFO: Extracting primitive: Zeiss | star field shutters -1
+20:47:21 | INFO: Primitives created: 6
+20:47:21 | INFO: Extracting primitive: ทางเข้า  IN
+20:47:21 | INFO: Primitives created: 1
+20:47:21 | INFO: Extracting primitive: ท้องฟ้าจำลองกรุงเทพ
+20:47:21 | INFO: Primitives created: 1
+20:47:21 | INFO: Extracting primitive: ท้องฟ้าจำลองกรุงเทพ.001
+20:47:21 | INFO: Primitives created: 1
+20:47:21 | INFO: Finished glTF 2.0 export in 1.6363441944122314 s
+
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

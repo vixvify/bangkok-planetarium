@@ -30,19 +30,35 @@
  }
  try{
   await until(()=>ready,'Scene startup')
+  check(outside.children.filter(o=>o.material?.map?.isTexture&&o.name).length>=35,'Exhibit artwork')
   await wait(800)
   const gl=renderer.getContext(),info=gl.getExtension('WEBGL_debug_renderer_info')
   log('Renderer '+(info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):'unavailable'))
   log('Outside '+renderer.info.render.triangles+' triangles')
-  jump(2);await wait(550);await shot('lobby')
+  check(lenses.length===2&&lenses.every(l=>Math.abs(l.flare.position.x)<.01&&Math.abs(l.flare.position.z)>2)&&lenses[0].front!==lenses[1].front,'Side mount alignment')
+  jump(6);await wait(700);await shot('gallery')
+  for(let i=0;i<6;i++){
+   const port=portals[i]
+   check(doors.filter(d=>d.kind==='portal'&&d.portal===port&&d.mesh.material.color.getHex()===0x403330).length===2,'Door count '+i)
+   Object.assign(aim,{x:port.s*9.63,z:port.c*9.63,yaw:Math.PI+i*Math.PI/3,pitch:-.19});dirty=true
+   await wait(960);check(port.op>.97,'Exit opening '+i)
+   if(i===2)await shot('exit')
+  }
+  for(const [i,name] of [[5,'suit'],[2,'galaxy']]){
+   const a=(i+.5)*Math.PI/3
+   Object.assign(aim,{x:14.51*Math.sin(a),z:14.51*Math.cos(a),yaw:a,pitch:-.035});dirty=true
+   await wait(500);await shot(name)
+  }
+  Object.assign(aim,{x:-12.9,z:8.6,yaw:-.22,pitch:0});dirty=true;await wait(500);await shot('walkway')
+  jump(2);await wait(1250);await shot('lobby')
   aim.z=11.5;dirty=true;await wait(1300);await shot('threshold')
   const doorColor=ambient.color.clone()
   jump(3)
   await wait(1500)
   check(doorColor.equals(ambient.color),'Threshold lighting')
-  check(closedPortal.visible,'Lobby culling')
+  check(portals.every(p=>p.cover.visible),'Lobby culling')
   aim.yaw=Math.PI;dirty=true;await wait(450);await shot('reverse')
-  aim.yaw=0;dirty=true;await wait(500);await shot('hall')
+  aim.yaw=0;dirty=true;await wait(500);await shot('hall');jump(4);await wait(450);await shot('sideView');jump(3);await wait(450)
   log('Inside '+renderer.info.render.triangles+' triangles')
   check(renderer.domElement.width===Math.floor(innerWidth*nativeScale),'Static resolution')
   check(renderer.info.render.triangles<1100000,'Seat culling')
@@ -135,6 +151,15 @@
   check(JSON.stringify(aim)===prior,'Camera moved on power')
   check($('#fromTime').value.endsWith('T12:00')&&starShow.uniforms.daylight.value===1,'Day preset')
   frameNoon();await wait(650);await shot('sun')
+  const tomorrow=$('#toTime').value
+  $('#speed').value='3600';$('#skySeek').value=7480;$('#skySeek').dispatchEvent(new Event('input'));$('#skyPlay').click()
+  await wait(610)
+  check($('#skyTime').textContent.includes('  06:'),'Skip from dawn to noon')
+  $('#skySeek').value=9990;$('#skySeek').dispatchEvent(new Event('input'));$('#skyPlay').click()
+  await wait(400)
+  check($('#fromTime').value===tomorrow&&Number($('#skySeek').value)<800,'Continuous rollover')
+  log('Dawn and next-day rollover OK')
+  $('#speed').value='1'
   $('#skyToggle').click();jump(3)
   $('#fromTime').value='2026-12-27T20:00'
   $('#toTime').value='2026-12-28T06:00'
@@ -197,6 +222,11 @@
   jump(3)
   await wait(1050)
   check(passiveZeiss()&&lenses.every(l=>!l.flare.visible&&l.m.emissive.getHex()===0),'Projection off')
+  jump(5)
+  Object.assign(aim,{x:1.09,z:4.1,yaw:.42,pitch:-.23})
+  $('#houseLevel').value='95';$('#houseLevel').dispatchEvent(new Event('input'));dirty=true
+  await wait(600);await shot('mount')
+  jump(3);await wait(650)
   capture=[]
   const end=performance.now()+2900
   while(performance.now()<end){

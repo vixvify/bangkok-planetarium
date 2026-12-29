@@ -1,0 +1,561 @@
+Renderer ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)
+Outside 374926 triangles
+hall
+Inside 761758 triangles
+FAIL Open movie แตะเล่นเพื่อเริ่มฉาย หากไฟล์เล่นไม่ได้ ลอง MP4 หรือ WebM ที่เครื่องรองรับ กำลังเตรียมอาคาร 1 Error: Open movie แตะเล่นเพื่อเริ่มฉาย หากไฟล์เล่นไม่ได้ ลอง MP4 หรือ WebM ที่เครื่องรองรับ กำลังเตรียมอาคาร 1
+    at until (https://planetarium.invalid/main.js:734:9)
+    at async https://planetarium.invalid/main.js:786:3
+ERROR FAIL Open movie แตะเล่นเพื่อเริ่มฉาย หากไฟล์เล่นไม่ได้ ลอง MP4 หรือ WebM ที่เครื่องรองรับ กำลังเตรียมอาคาร 1 Error: Open movie แตะเล่นเพื่อเริ่มฉาย หากไฟล์เล่นไม่ได้ ลอง MP4 หรือ WebM ที่เครื่องรองรับ กำลังเตรียมอาคาร 1
+    at until (https://planetarium.invalid/main.js:734:9)
+    at async https://planetarium.invalid/main.js:786:3
+Renderer ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)
+Outside 374926 triangles
+hall
+Inside 761758 triangles
+Test size 110
+Playback NotSupportedError Failed to load because no supported source was found.
+error state 0 muted false source false 
+FAIL Open movie เปิดวิดีโอไม่ได้ กรุณาใช้ไฟล์ที่เครื่องรองรับ เช่น MP4 (H.264) หรือ WebM กำลังเตรียมอาคาร 1 Error: Open movie เปิดวิดีโอไม่ได้ กรุณาใช้ไฟล์ที่เครื่องรองรับ เช่น MP4 (H.264) หรือ WebM กำลังเตรียมอาคาร 1
+    at until (https://planetarium.invalid/main.js:743:9)
+    at async https://planetarium.invalid/main.js:800:3
+ERROR FAIL Open movie เปิดวิดีโอไม่ได้ กรุณาใช้ไฟล์ที่เครื่องรองรับ เช่น MP4 (H.264) หรือ WebM กำลังเตรียมอาคาร 1 Error: Open movie เปิดวิดีโอไม่ได้ กรุณาใช้ไฟล์ที่เครื่องรองรับ เช่น MP4 (H.264) หรือ WebM กำลังเตรียมอาคาร 1
+    at until (https://planetarium.invalid/main.js:743:9)
+    at async https://planetarium.invalid/main.js:800:3
+Renderer ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)
+Outside 374926 triangles
+hall
+Inside 761758 triangles
+Test size 121445
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+pause state 4 muted false source true 
+Opening samples 0.00 0.00 0.00 0.00 0.00 0.01 0.01 0.02 0.04 0.08 0.18 0.20 0.24 0.31 0.38 0.45 0.53 0.58 0.65 0.72 0.79 0.85 0.90 0.94 0.97 0.99 1.00
+playing
+FAIL Light interrupted screening Error: Light interrupted screening
+    at check (https://planetarium.invalid/main.js:740:52)
+    at https://planetarium.invalid/main.js:796:3
+ERROR FAIL Light interrupted screening Error: Light interrupted screening
+    at check (https://planetarium.invalid/main.js:740:52)
+    at https://planetarium.invalid/main.js:796:3
+Renderer ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)
+Outside 374926 triangles
+hall
+Inside 761758 triangles
+Test size 121445
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+Opening samples 0.00 0.00 0.00 0.00 0.02 0.02 0.13 0.21 0.23 0.42 0.52 0.54 0.71 0.80 0.82 0.93 0.98 0.98 1.00
+playing
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+changed
+playing state 4 muted false source true 
+pause state 4 muted false source true 
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+closed
+Pan 1280x800 CSS pixels, 1280x800 render pixels, 20.6 FPS
+PASS
+Renderer ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)
+Outside 374926 triangles
+hall
+Inside 761758 triangles
+Test size 121445
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+Opening samples 0.00 0.00 0.00 0.00 0.13 0.23 0.36 0.51 0.66 0.79 0.89 0.97 1.00 1.00
+playing
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+changed
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+pause state 4 muted false source true 
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+closed
+night
+day
+Pan 1280x800 CSS pixels, 1280x800 render pixels, 20.2 FPS
+PASS
+Renderer ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)
+Outside 325726 triangles
+hall
+Inside 700318 triangles
+Test size 121445
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+Opening samples 0.00 0.00 0.00 0.01 0.01 0.02 0.04 0.05 0.17 0.23 0.26 0.28 0.47 0.55 0.57 0.60 0.76 0.82 0.84 0.86 0.97 0.99 1.00 1.00 1.00
+playing
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+changed
+playing state 4 muted false source true 
+pause state 4 muted false source true 
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+closed
+night
+day
+Pan 1280x800 CSS pixels, 916x572 render pixels, 30.8 FPS
+PASS
+Renderer ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)
+Outside 138962 triangles
+lobby
+threshold
+hall
+Inside 526912 triangles
+Test size 121445
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+Opening samples 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.03 0.03 0.04 0.04 0.05 0.05 0.06 0.06 0.07 0.07 0.08 0.08 0.17 0.17 0.19 0.19 0.21 0.21 0.23 0.23 0.25 0.25 0.28 0.28 0.39 0.39 0.42 0.42 0.44 0.44 0.47 0.47 0.49 0.49 0.52 0.52 0.62 0.62 0.64 0.64 0.71 0.71 0.74 0.74 0.76 0.76 0.82 0.82 0.84 0.84 0.86 0.86 0.91 0.91 0.92 0.92 0.94 0.94 0.97 0.97 
+playing
+playing state 4 muted false source true 
+lens
+playing state 4 muted false source true 
+changed
+playing state 4 muted false source true 
+pause state 4 muted false source true 
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+closed
+sun
+night
+day
+Pan 1280x800 CSS pixels, 1280x800 render pixels, 71.0 FPS
+PASS
+Renderer ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)
+Outside 138962 triangles
+lobby
+threshold
+reverse
+hall
+Inside 526912 triangles
+Test size 121445
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+Opening samples 0.00 0.00 0.00 0.04 0.05 0.06 0.08 0.09 0.11 0.20 0.22 0.27 0.29 0.33 0.38 0.41 0.43 0.46 0.56 0.58 0.63 0.68 0.70 0.75 0.77 0.79 0.81 0.88 0.90 0.93 0.94 0.95 0.96 0.99 1.00 1.00 1.00
+playing
+options
+playing state 4 muted false source true 
+lens
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+changed
+pause state 4 muted false source true 
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+closed
+noon
+sun
+night
+day
+Pan 1280x800 CSS pixels, 1280x800 render pixels, 35.2 FPS
+PASS
+Renderer ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)
+Outside 138962 triangles
+lobby
+threshold
+reverse
+hall
+Inside 526912 triangles
+Test size 121445
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+Opening samples 0.00 0.00 0.00 0.00 0.00 0.01 0.01 0.02 0.03 0.06 0.07 0.09 0.10 0.12 0.14 0.15 0.17 0.21 0.24 0.26 0.28 0.33 0.35 0.37 0.40 0.45 0.47 0.50 0.52 0.57 0.60 0.62 0.65 0.69 0.72 0.74 0.76 0.78 0.80 0.82 0.84 0.86 0.89 0.91 0.92 0.94 0.96 0.97 0.98 0.99 1.00 1.00 1.00 1.00
+playing
+playing state 4 muted false source true 
+options
+lens
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+changed
+playing state 4 muted false source true 
+pause state 4 muted false source true 
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+closed
+noon
+sun
+night
+Sky pan 59.9 FPS
+day
+Pan 1280x800 CSS pixels, 1280x800 render pixels, 48.5 FPS
+PASS
+Renderer ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)
+Outside 138962 triangles
+lobby
+threshold
+reverse
+hall
+Inside 526912 triangles
+Test size 121445
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+Opening samples 0.00 0.00 0.00 0.00 0.05 0.06 0.07 0.09 0.10 0.12 0.15 0.17 0.19 0.21 0.23 0.26 0.28 0.30 0.32 0.37 0.40 0.42 0.45 0.50 0.52 0.55 0.57 0.62 0.64 0.67 0.69 0.74 0.76 0.78 0.80 0.82 0.84 0.86 0.88 0.89 0.92 0.94 0.95 0.96 0.98 0.99 0.99 1.00 1.00
+playing
+playing state 4 muted false source true 
+options
+lens
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+changed
+playing state 4 muted false source true 
+pause state 4 muted false source true 
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+closed
+noon
+sun
+night
+Sky pan 59.9 FPS
+day
+Pan 1280x800 CSS pixels, 1280x800 render pixels, 33.7 FPS
+PASS
+Renderer ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)
+Outside 138962 triangles
+lobby
+threshold
+reverse
+hall
+Inside 526912 triangles
+Test size 121445
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+Opening samples 0.00 0.00 0.00 0.00 0.01 0.01 0.02 0.03 0.07 0.09 0.12 0.13 0.15 0.17 0.19 0.21 0.23 0.25 0.28 0.32 0.35 0.37 0.40 0.44 0.47 0.49 0.52 0.54 0.57 0.59 0.62 0.64 0.69 0.71 0.74 0.76 0.80 0.82 0.84 0.86 0.88 0.89 0.91 0.92 0.94 0.96 0.97 0.98 0.99 1.00 1.00 1.00 1.00 1.00
+playing
+playing state 4 muted false source true 
+options
+lens
+Zeiss pupils 42
+playing state 4 muted false source true 
+both
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+changed
+playing state 4 muted false source true 
+pause state 4 muted false source true 
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+closed
+zeiss
+noon
+sun
+skyHall
+zeissNight
+night
+Sky pan 59.9 FPS
+day
+Pan 1280x800 CSS pixels, 1280x800 render pixels, 49.3 FPS
+PASS
+Renderer ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)
+Outside 138962 triangles
+lobby
+threshold
+reverse
+hall
+Inside 535328 triangles
+Test size 121445
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+Opening samples 0.00 0.00 0.00 0.00 0.00 0.01 0.01 0.02 0.02 0.04 0.06 0.07 0.08 0.11 0.13 0.15 0.17 0.19 0.23 0.25 0.27 0.30 0.32 0.34 0.37 0.39 0.44 0.46 0.49 0.52 0.56 0.59 0.61 0.64 0.69 0.71 0.73 0.75 0.78 0.80 0.82 0.84 0.85 0.89 0.91 0.92 0.93 0.96 0.97 0.98 0.98 1.00 1.00 1.00 1.00
+playing
+playing state 4 muted false source true 
+options
+lens
+playing state 4 muted false source true 
+both
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+changed
+playing state 4 muted false source true 
+pause state 4 muted false source true 
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+closed
+sideDay
+noon
+sun
+skyHall
+sideNight
+night
+Sky pan 60.0 FPS
+day
+Pan 1280x800 CSS pixels, 1280x800 render pixels, 49.4 FPS
+PASS
+Renderer ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)
+Outside 138962 triangles
+lobby
+threshold
+reverse
+hall
+Inside 526912 triangles
+Test size 121445
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+Opening samples 0.00 0.00 0.00 0.00 0.01 0.01 0.02 0.02 0.04 0.06 0.07 0.08 0.11 0.13 0.15 0.17 0.21 0.23 0.25 0.27 0.32 0.34 0.37 0.39 0.44 0.47 0.49 0.52 0.57 0.59 0.61 0.64 0.69 0.71 0.73 0.75 0.80 0.82 0.84 0.86 0.87 0.89 0.91 0.92 0.93 0.96 0.97 0.98 0.98 1.00 1.00 1.00 1.00 1.00
+playing
+options
+playing state 4 muted false source true 
+lens
+playing state 4 muted false source true 
+both
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+changed
+pause state 4 muted false source true 
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+closed
+sideDay
+noon
+sun
+skyHall
+sideNight
+night
+Sky pan 59.9 FPS
+day
+Day, twilight, full night and concurrent film checks OK
+Pan 1280x800 CSS pixels, 1280x800 render pixels, 49.8 FPS
+PASS
+Renderer ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)
+Outside 138962 triangles
+lobby
+threshold
+reverse
+hall
+Inside 526912 triangles
+Test size 121445
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+Opening samples 0.00 0.00 0.00 0.00 0.02 0.02 0.03 0.11 0.16 0.18 0.20 0.29 0.31 0.41 0.43 0.48 0.51 0.53 0.56 0.70 0.75 0.77 0.79 0.81 0.92 0.96 0.97 0.97 0.98 0.99 0.99 1.00 1.00 1.00 1.00 1.00
+playing
+options
+playing state 4 muted false source true 
+lens
+playing state 4 muted false source true 
+both
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+changed
+pause state 4 muted false source true 
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+closed
+sideDay
+noon
+sun
+skyHall
+sideNight
+night
+Sky pan 60.0 FPS
+200x measured 199.6
+day
+Day, twilight, full night and concurrent film checks OK
+Pan 1280x800 CSS pixels, 1280x800 render pixels, 29.6 FPS
+PASS
+Renderer ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)
+Outside 229424 triangles
+gallery
+exit
+suit
+galaxy
+walkway
+lobby
+threshold
+reverse
+hall
+Inside 536728 triangles
+Test size 121445
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+Opening samples 0.00 0.00 0.00 0.00 0.00 0.01 0.01 0.02 0.05 0.06 0.08 0.11 0.13 0.14 0.16 0.20 0.22 0.24 0.27 0.31 0.33 0.36 0.38 0.46 0.48 0.51 0.53 0.56 0.58 0.61 0.63 0.68 0.70 0.72 0.75 0.77 0.79 0.81 0.83 0.85 0.88 0.90 0.92 0.93 0.94 0.95 0.97 0.97 0.98 0.99 1.00 1.00 1.00 1.00
+playing
+options
+playing state 4 muted false source true 
+lens
+playing state 4 muted false source true 
+both
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+changed
+pause state 4 muted false source true 
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+closed
+sideDay
+noon
+sun
+Dawn and next-day rollover OK
+skyHall
+sideNight
+night
+Sky pan 60.1 FPS
+200x measured 199.6
+day
+Day, twilight, full night and concurrent film checks OK
+Pan 1280x800 CSS pixels, 1280x800 render pixels, 51.6 FPS
+PASS
+ART_DONE
+Renderer ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)
+Outside 248490 triangles
+gallery
+exit
+suit
+galaxy
+walkway
+lobby
+threshold
+reverse
+hall
+sideView
+Inside 531508 triangles
+Test size 121445
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+Opening samples 0.00 0.00 0.00 0.00 0.00 0.01 0.02 0.02 0.03 0.08 0.09 0.11 0.13 0.14 0.16 0.18 0.22 0.24 0.27 0.29 0.34 0.36 0.38 0.41 0.46 0.48 0.51 0.53 0.58 0.61 0.63 0.66 0.68 0.70 0.73 0.75 0.77 0.83 0.85 0.87 0.90 0.92 0.93 0.94 0.97 0.98 0.98 0.99 1.00 1.00 1.00 1.00 1.00
+playing
+playing state 4 muted false source true 
+options
+lens
+playing state 4 muted false source true 
+both
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+changed
+playing state 4 muted false source true 
+pause state 4 muted false source true 
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+closed
+sideDay
+noon
+sun
+Dawn and next-day rollover OK
+skyHall
+sideNight
+night
+Sky pan 60.0 FPS
+200x measured 199.1
+day
+Day, twilight, full night and concurrent film checks OK
+Pan 1280x800 CSS pixels, 1280x800 render pixels, 48.5 FPS
+PASS
+Renderer ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)
+Outside 248490 triangles
+gallery
+exit
+suit
+galaxy
+walkway
+lobby
+threshold
+reverse
+hall
+sideView
+Inside 531828 triangles
+Test size 121445
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+Opening samples 0.00 0.00 0.00 0.00 0.01 0.01 0.02 0.03 0.06 0.07 0.09 0.10 0.12 0.13 0.15 0.17 0.21 0.23 0.25 0.28 0.32 0.37 0.40 0.45 0.47 0.49 0.52 0.57 0.59 0.62 0.64 0.69 0.71 0.74 0.76 0.80 0.82 0.84 0.86 0.89 0.91 0.92 0.94 0.96 0.97 0.98 0.99 1.00 1.00 1.00 1.00
+playing
+playing state 4 muted false source true 
+options
+lens
+playing state 4 muted false source true 
+both
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+changed
+playing state 4 muted false source true 
+pause state 4 muted false source true 
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+closed
+sideDay
+noon
+sun
+Dawn and next-day rollover OK
+skyHall
+sideNight
+night
+Sky pan 59.9 FPS
+200x measured 199.6
+day
+Day, twilight, full night and concurrent film checks OK
+Pan 1280x800 CSS pixels, 1280x800 render pixels, 46.1 FPS
+PASS
+Renderer ANGLE (Intel, Intel(R) UHD Graphics (0x0000A7A8) Direct3D11 vs_5_0 ps_5_0, D3D11)
+Outside 248490 triangles
+gallery
+exit
+suit
+galaxy
+walkway
+lobby
+threshold
+reverse
+hall
+sideView
+Inside 531828 triangles
+Test size 121445
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+Opening samples 0.00 0.00 0.00 0.00 0.01 0.01 0.02 0.03 0.05 0.06 0.08 0.09 0.11 0.12 0.14 0.16 0.18 0.22 0.24 0.26 0.28 0.33 0.35 0.38 0.40 0.43 0.45 0.48 0.50 0.53 0.58 0.60 0.63 0.65 0.67 0.70 0.72 0.74 0.77 0.81 0.83 0.85 0.86 0.88 0.90 0.91 0.93 0.94 0.96 0.97 0.98 0.99 1.00 1.00 1.00 1.00
+playing
+playing state 4 muted false source true 
+options
+lens
+playing state 4 muted false source true 
+both
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+changed
+pause state 4 muted false source true 
+loadeddata state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+playing state 4 muted false source true 
+closed
+sideDay
+noon
+sun
+Dawn and next-day rollover OK
+skyHall
+sideNight
+night
+Sky pan 60.1 FPS
+200x measured 199.3
+day
+Day, twilight, full night and concurrent film checks OK
+mount
+Pan 1280x800 CSS pixels, 916x572 render pixels, 39.4 FPS
+PASS

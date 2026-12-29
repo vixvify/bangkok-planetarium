@@ -1,0 +1,142 @@
+#: locale=en
+
+## Tour
+
+### Description
+
+### Title
+tour.name = Bangkok Planetarium
+
+## Skin
+
+### Button
+Button_F2DCA8ED_EA3A_E477_41CF_CE1096A21B5C.label = เข้าชมนิทรรศการ
+Button_F2DCA8ED_EA3A_E477_41CF_CE1096A21B5C_mobile.label = เข้าชมนิทรรศการ
+
+### Tooltip
+Container_C964AB0C_EA6E_E5B6_41D5_DCCC2917D333.toolTip = เปิดแผนที่
+Container_C964AB0C_EA6E_E5B6_41D5_DCCC2917D333_mobile.toolTip = เปิดแผนที่
+Container_CB5B847F_EA6F_2C53_41E5_AC754AB0C1F0.toolTip = ปิดแผนที่
+Container_CB5B847F_EA6F_2C53_41E5_AC754AB0C1F0_mobile.toolTip = ปิดแผนที่
+IconButton_3347C20E_1A7B_9DB9_41AF_CDD209C24B83.toolTip = Fullscreen
+IconButton_3347C20E_1A7B_9DB9_41AF_CDD209C24B83_mobile.toolTip = Fullscreen
+
+## Media
+
+### Title
+album_D2799208_DCE5_F71E_41B2_2CCA943E7F74.label = S02
+album_D2799208_DCE5_F71E_41B2_2CCA943E7F74_0.label = S02-001
+album_D2799208_DCE5_F71E_41B2_2CCA943E7F74_1.label = S02-002
+album_D2799208_DCE5_F71E_41B2_2CCA943E7F74_10.label = S02-012
+album_D2799208_DCE5_F71E_41B2_2CCA943E7F74_11.label = S02-013
+album_D2799208_DCE5_F71E_41B2_2CCA943E7F74_12.label = S02-014
+album_D2799208_DCE5_F71E_41B2_2CCA943E7F74_2.label = S02-003
+album_D2799208_DCE5_F71E_41B2_2CCA943E7F74_3.label = S02-004
+album_D2799208_DCE5_F71E_41B2_2CCA943E7F74_4.label = S02-005
+album_D2799208_DCE5_F71E_41B2_2CCA943E7F74_5.label = S02-007
+album_D2799208_DCE5_F71E_41B2_2CCA943E7F74_6.label = S02-008
+album_D2799208_DCE5_F71E_41B2_2CCA943E7F74_7.label = S02-009
+album_D2799208_DCE5_F71E_41B2_2CCA943E7F74_8.label = S02-010
+album_D2799208_DCE5_F71E_41B2_2CCA943E7F74_9.label = S02-011
+map_CB78FA70_EA7A_E46D_41A7_3CED6C0569D5.label = map
+map_F6819EB7_EBEB_FCD3_41ED_3E0F4EE18B9A.label = floor plan
+panorama_73013D02_78FC_69CF_41D9_9D9AD8081DBF.label = LO1-12
+panorama_7DB44EAB_7477_F899_41C2_9563230ECB79.label = LO1-4
+panorama_7DB4A5A2_7477_088B_41D9_896A85B7B024.label = LO1-8
+panorama_7DB4CB82_7477_188B_41D7_4B39A9522A4D.label = LO1-9
+panorama_7DB5B852_7477_078B_417E_D3C273772520.label = LO1-3
+panorama_7DB718CD_7475_1899_41D6_4A69D59BEA95.label = LO1-13
+panorama_7DB73B5C_7475_39BF_41BC_CC240E6C9F67.label = LO1-11
+panorama_7DB763DC_7475_08BF_41B2_477BBE0DE19F.label = LO1-10
+panorama_7DB7CF46_7475_398B_41D4_BEB7214FF349.label = LO1-14
+panorama_7DB9E125_7477_0989_41D2_99B211BAA5F9.label = LO1-2
+panorama_7E605C88_746B_3887_41D5_46E5ED020875.label = LO1-1
+panorama_7EA6A22F_747D_0B99_41BC_FC146EB7724E.label = LO1-15
+panorama_7F51498F_75DC_0715_41BF_A430E2D38137.label = LO1-19
+panorama_FC0470C1_EA26_E4AF_41E1_07CDF5E9C2C5.label = LO1-6
+panorama_FC36B919_EA27_65DF_41C2_D38A999F669D.label = LO1-7
+panorama_FC5263AD_EA2A_E4F7_41E9_BF71E9E6A631.label = LO1-5
+panorama_FCAF48E1_EA2A_E46F_41C9_E19CA63AE6A9.label = LO1-18
+video_F3770347_E05E_83BD_41EA_B655F21EC6A1.label = ส้วมอวกาศ-for preview
+video_F5DAD04B_E057_9DB5_41EA_52FBA6D5858C.label = ส้วมอวกาศ
+
+## Hotspot
+
+### Tooltip
+HotspotMapOverlayArea_F0696729_EA19_2DFF_418F_336DBE609BFB.toolTip = คุณอยู่ที่นี่
+HotspotMapOverlayArea_F06AB729_EA19_2DFF_41DF_BD3DB31CDEC9.toolTip = ภาพถ่าย และกล้องโทรทรรศน์
+HotspotMapOverlayArea_F09B6ED1_EA1B_7CAF_41DE_41ED8B72CF9A.toolTip = คุณอยู่ที่นี่
+HotspotMapOverlayArea_F09BBED1_EA1B_7CAF_41E2_2103077AADF3.toolTip = อุกกาบาต
+HotspotMapOverlayArea_F11A083E_EA1B_23D5_41A0_B3D1A1DC303E.toolTip = คุณอยู่ที่นี่
+HotspotMapOverlayArea_F135F120_EBEB_25ED_41DF_E9C0118C196E.toolTip = ห้องฉายดาว
+HotspotMapOverlayArea_F18F1C23_EA19_23F3_41EA_BE866ADEAB5B.toolTip = พระบิดาแห่งวิทยาศาสตร์ไทย
+HotspotMapOverlayArea_F18F7C24_EA19_23F5_41CA_B08E924ED728.toolTip = คุณอยู่ที่นี่
+HotspotMapOverlayArea_F1A5DB5A_EBEA_E45D_41E7_C8C3EE0ACFED.toolTip = คุณอยู่ที่นี่
+HotspotMapOverlayArea_F1B406AB_EA19_2CF3_41E9_416F0EAF2FE9.toolTip = คุณอยู่ที่นี่
+HotspotMapOverlayArea_F1B426AA_EA19_2CFD_41E5_6D69B264E0B6.toolTip = นักบินอวกาศ
+HotspotMapOverlayArea_F1C21BB2_EA1B_E4ED_41E3_7E6B9075C49F.toolTip = คุณอยู่ที่นี่
+HotspotMapOverlayArea_F1C2FBB2_EA1B_E4ED_41DA_E5A62D635D25.toolTip = รู้หรือไม่ ?
+HotspotMapOverlayArea_F2E5D83E_EA1B_23D5_41DE_20C94512D403.toolTip = จักรวาลและดาวเคราะห์
+HotspotMapOverlayArea_F5E41166_EA79_2475_41D4_F7E512F5A174.toolTip = พระบิดาแห่งวิทยาศาสตร์ไทย
+HotspotMapOverlayArea_F5E41167_EA79_2473_41E4_82B215F6428B.toolTip = จักรวาลและดาวเคราะห์
+HotspotMapOverlayArea_F5EA0165_EA79_2477_41B0_1B3F3F179530.toolTip = ห้องฉายดาว
+HotspotMapOverlayArea_F5FB9169_EA79_247F_41D3_B42FCDC55C02.toolTip = นักบินอวกาศ
+HotspotMapOverlayArea_F5FBA168_EA79_247D_41DF_6A63DEE13475.toolTip = รู้หรือไม่ ?
+HotspotMapOverlayArea_F5FBD16A_EA79_247D_41E9_14ECC47605AA.toolTip = ภาพถ่าย และกล้องโทรทรรศน์
+HotspotMapOverlayArea_F5FBE168_EA79_247D_41DF_B2DA98F55B6A.toolTip = อุกกาบาต
+HotspotPanoramaOverlayArea_3CD3CBA3_1D64_B9AA_4190_4AC5E03070E1.toolTip = คลิกเพื่อหมุนดูอุกกาบาต
+HotspotPanoramaOverlayArea_3F551303_1D64_8A6A_41BD_05DD7232840D.toolTip = คลิกเพื่อหมุนดูอุกกาบาต
+HotspotPanoramaOverlayArea_D006408F_DCE3_1312_41E5_A3B614621F0C.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_D015938A_DCFD_1512_41E2_09623C0D45D8.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_D04301A2_DCFF_1512_41C4_71B950F9029A.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_D05DFB07_DCE3_1512_41C9_7C46135D9B82.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_D0613BDF_DCFD_3532_41E2_843C1AE56C4F.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_D07CE228_DCFD_171E_4174_A458C1F50B80.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_D122139D_DCFD_3536_41DB_05D7027E6E7B.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_D12EA19F_DCE3_1532_41D4_2938D0589805.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_D1350019_DCFD_133E_41D3_212CC0D3D3C5.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_D18D577D_DCE3_1DF6_41A7_C9A75304B563.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_D1C1756F_DCFC_FD12_41E6_B4DE5A715FD4.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_D1E5D109_DCFF_151E_41E5_3EB4DDD5834C.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_D3D66D46_DD1D_0D12_41B3_A8D76DBF077C.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_F9050928_EA69_65FD_41DF_0EC805B969A7.toolTip = ซูมเพื่ออ่านข้อมูล
+HotspotPanoramaOverlayArea_F9051BDB_EA67_2453_41E9_190E5AC4784F.toolTip = ซูมเพื่ออ่านข้อมูล
+HotspotPanoramaOverlayArea_F90E71A4_EA79_24F5_41C2_F2D12CE24D22.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_F91065CC_EA67_ECB5_41DA_875C2AA3B275.toolTip = ซูมเพื่ออ่านข้อมูล
+HotspotPanoramaOverlayArea_F922E1F4_EA67_E455_41EA_C9380DB66045.toolTip = ซูมเพื่ออ่านข้อมูล
+HotspotPanoramaOverlayArea_F923BF26_EA69_1DF5_41C3_6DB7C0F655DC.toolTip = ซูมเพื่ออ่านข้อมูล
+HotspotPanoramaOverlayArea_F929AA53_EA7B_E453_41E4_E8820D664615.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_F9373898_EA69_24DD_41BD_E9D6FDC9CA2E.toolTip = ซูมเพื่ออ่านข้อมูล
+HotspotPanoramaOverlayArea_F9612C53_EA67_1C53_41C5_14847E13C653.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_F96862B7_EA69_24D3_41D7_CFA0370A5C28.toolTip = ซูมเพื่ออ่านข้อมูล
+HotspotPanoramaOverlayArea_F9691964_EA67_2475_41D8_EA56677F6487.toolTip = ซูมเพื่ออ่านข้อมูล
+HotspotPanoramaOverlayArea_F973F9A6_EA79_24F5_41E1_218BCC2321D0.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_F9764C97_EA69_1CD3_41D6_F32F0CEAE397.toolTip = ซูมเพื่ออ่านข้อมูล
+HotspotPanoramaOverlayArea_F97A62BE_EA67_24D5_41C2_8E440CE96A8D.toolTip = ซูมเพื่ออ่านข้อมูล
+HotspotPanoramaOverlayArea_F9A9314E_EA66_E5B5_41C9_2BFD3A370994.toolTip = ซูมเพื่ออ่านข้อมูล
+HotspotPanoramaOverlayArea_F9BAA8E1_EA69_246F_41E2_D59609B4E895.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_F9BC39F0_EA69_246D_4185_6F8BA701869F.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_F9E22994_EA19_24D5_41DF_F4E247637EB6.toolTip = ซูมเพื่ออ่านข้อมูล
+HotspotPanoramaOverlayArea_FBB84AD5_EA7F_2457_41EB_F0AE78B04361.toolTip = คลิกที่ภาพเพื่อดูภาพขยาย
+HotspotPanoramaOverlayArea_FE3D50D8_EA7B_645D_41BE_EE03B1026AA3.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_FE81830F_EA69_E5B3_41EC_71711999C45D.toolTip = ซูมเพื่ออ่านข้อมูล
+HotspotPanoramaOverlayArea_FE83BD21_EA79_1DEF_41E7_CDC26AC3F577.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_FEB274BF_EA69_ECD3_41EA_48CE7750CF9E.toolTip = ซูมเพื่ออ่านข้อมูล
+HotspotPanoramaOverlayArea_FEC0FCC5_EA67_1CB7_41D0_2502FF0DF21F.toolTip = ซูมเพื่ออ่านข้อมูล
+HotspotPanoramaOverlayArea_FEC43600_EA69_EFAD_4194_D17BAD844C20.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_FEE2F762_EA7B_2C6D_41D8_79628B5F1F31.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_FEE508E0_EA69_246D_41E5_1A5B05F1972E.toolTip = ซูมเพื่ออ่านข้อมูล
+HotspotPanoramaOverlayArea_FEE6BD74_EA67_3C55_41B4_DA40CF594B67.toolTip = ซูมเพื่ออ่านข้อมูล
+HotspotPanoramaOverlayArea_FEE89093_EA67_64D3_41CA_6F94E47F2908.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_FEFF95A4_EA67_2CF5_41D2_E7150AE0CD30.toolTip = ซูมเพื่ออ่านข้อมูล
+HotspotPanoramaOverlayArea_FF5E1157_EA7F_6453_41D2_EF069EDA80E4.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_FF76163E_EA6A_EFD5_41E8_2DB46432ECB6.toolTip = คลิกเพื่อรับชม
+HotspotPanoramaOverlayArea_FFC6E539_EA79_2DDF_41DC_BBC612FF5BA7.toolTip = คลิกเพื่อรับชม
+
+## Action
+
+### URL
+LinkBehaviour_3E45A05A_2F3F_584B_417D_F39535165196.source = https://form.typeform.com/to/Aud85leP
+LinkBehaviour_EEEB6D3C_F58C_552E_419F_A5C524D2C940.source = https://form.typeform.com/to/Aud85leP
+PopupWebFrameBehaviour_618A12AB_75DC_051D_41AC_7BB68D5068DD.url = https://vr.ideavivat-demo.com/u1/
+PopupWebFrameBehaviour_62789E81_7624_1D0D_41D0_B02CD8B6AF7B.url = https://vr.ideavivat-demo.com/u2/

@@ -1,4 +1,4 @@
-param([switch]$QA,[switch]$SideBySide)
+﻿param([switch]$QA)
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
 Push-Location $root
@@ -12,7 +12,7 @@ try {
  if(!(Test-Path -LiteralPath "$sdk/lib/net462/Microsoft.Web.WebView2.WinForms.dll")){
   Expand-Archive -LiteralPath $package -DestinationPath $sdk -Force
  }
- $out=if($QA){'work/desktop-qa'}elseif($SideBySide){'output/Windows-x64/BangkokPlanetarium'}else{'output/BangkokPlanetarium'}
+ $out=if($QA){'work/desktop-qa'}else{'output/Windows-x64/BangkokPlanetarium'}
  New-Item -ItemType Directory -Force -Path $out | Out-Null
  Add-Type -AssemblyName System.Drawing
  $bitmap=New-Object System.Drawing.Bitmap 256,256
@@ -61,7 +61,8 @@ try {
  if($LASTEXITCODE){throw 'Desktop compilation failed'}
  if(!$QA){
   Copy-Item -LiteralPath 'desktop/อ่านก่อนใช้.txt' -Destination $out -Force
-  Compress-Archive -LiteralPath $out -DestinationPath 'output/BangkokPlanetarium-Windows-x64.zip' -Force
+  New-Item -ItemType Directory -Path 'output/publish' -Force | Out-Null
+  Compress-Archive -LiteralPath $out -DestinationPath 'output/publish/BangkokPlanetarium-Windows-x64.zip' -Force
  }
  Get-Item -LiteralPath $exe | Select-Object FullName,Length
 }finally{Pop-Location}

@@ -1,0 +1,22 @@
+C:\code\owned\planetariumv2\scripts\build_planetarium.py:52: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  a.use_nodes=True
+C:\code\owned\planetariumv2\scripts\build_planetarium.py:128: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes=True;t=w.node_tree
+00:13.047  render           | Saved: 'C:\code\owned\planetariumv2\output\renders\front.png'
+00:22.234  render           | Saved: 'C:\code\owned\planetariumv2\output\renders\front-left.png'
+00:31.328  render           | Saved: 'C:\code\owned\planetariumv2\output\renders\front-right.png'
+00:41.422  render           | Saved: 'C:\code\owned\planetariumv2\output\renders\aerial.png'
+00:51.656  render           | Saved: 'C:\code\owned\planetariumv2\output\renders\rear.png'
+01:04.687  render           | Saved: 'C:\code\owned\planetariumv2\output\renders\facade.png'
+01:19.672  render           | Saved: 'C:\code\owned\planetariumv2\output\renders\entrance.png'
+02:14.937  render           | Saved: 'C:\code\owned\planetariumv2\output\renders\auditorium.png'
+03:11.094  render           | Saved: 'C:\code\owned\planetariumv2\output\renders\projector.png'
+03:40.859  render           | Saved: 'C:\code\owned\planetariumv2\output\renders\stars.png'
+04:31.094  render           | Saved: 'C:\code\owned\planetariumv2\output\renders\galaxy.png'
+05:31.891  render           | Saved: 'C:\code\owned\planetariumv2\output\renders\portal.png'
+05:57.516  render           | Saved: 'C:\code\owned\planetariumv2\output\renders\cutaway.png'
+06:34.406  render           | Saved: 'C:\code\owned\planetariumv2\output\renders\section.png'
+Extensions: writing cache failed ([WinError 5] Access is denied: 'C:\\Users\\vixvifyv\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions').
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.IO;
 using System.Reflection;
@@ -9,7 +9,9 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyTitle("Bangkok Planetarium")]
 [assembly: AssemblyProduct("Bangkok Planetarium")]
 [assembly: AssemblyDescription("ท้องฟ้าจำลองกรุงเทพ • อาคาร 1 เอกมัย")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.1.0.0")]
+[assembly: AssemblyCompany("Bangkok Planetarium 3D Project")]
 
 internal sealed class Planetarium : Form {
     const string Origin = "https://planetarium.invalid/";
@@ -49,7 +51,7 @@ internal sealed class Planetarium : Form {
         profile = Path.Combine(Application.StartupPath,"qa-profile");
         ShowInTaskbar = false;
         Opacity = 0;
-        var timeout = new Timer { Interval = 100000 };
+        var timeout = new Timer { Interval = 118000 };
         timeout.Tick += (s,e) => Fail("Verification timed out");
         timeout.Start();
 #else
@@ -159,7 +161,7 @@ internal sealed class Planetarium : Form {
                 await view.CoreWebView2.CallDevToolsProtocolMethodAsync("Input.dispatchMouseEvent",
                     "{\"type\":\""+kind+"\",\"x\":130,\"y\":36,\"button\":\"left\",\"clickCount\":1}");
         }
-        if (msg=="hall" || msg=="playing" || msg=="changed" || msg=="closed" || msg=="night" || msg=="day" || msg=="sun" || msg=="lobby" || msg=="threshold" || msg=="lens" || msg=="reverse" || msg=="noon" || msg=="options" || msg=="sideDay" || msg=="sideNight" || msg=="both" || msg=="skyHall") {
+        if (msg=="hall" || msg=="playing" || msg=="changed" || msg=="closed" || msg=="night" || msg=="day" || msg=="sun" || msg=="lobby" || msg=="threshold" || msg=="lens" || msg=="reverse" || msg=="noon" || msg=="options" || msg=="sideDay" || msg=="sideNight" || msg=="both" || msg=="skyHall" || msg=="gallery" || msg=="suit" || msg=="exit" || msg=="walkway" || msg=="galaxy" || msg=="sideView" || msg=="mount") {
             using(var f=File.Create(Path.Combine(Application.StartupPath,msg+".png")))
                 await view.CoreWebView2.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png,f);
             if (!IsDisposed) view.CoreWebView2.PostWebMessageAsString("saved");

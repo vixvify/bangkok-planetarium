@@ -1,0 +1,1014 @@
+00:01.422  blend            | Read blend: "C:\code\owned\planetariumv2\output\bangkok_planetarium.blend"
+{
+  "blender": "5.3.1",
+  "objects": 1310,
+  "collections": {
+    "AISLES": 32,
+    "CAMERAS": 14,
+    "DIGITAL_PROJECTORS": 102,
+    "DOME_SHELL": 13,
+    "ENTRANCE": 89,
+    "EXTERIOR": 367,
+    "GROUND": 1,
+    "LIGHTING": 36,
+    "PROJECTION_SCREEN": 1,
+    "SEATS": 324,
+    "SIGNAGE": 2,
+    "THEATER": 185,
+    "ZEISS_PROJECTOR": 144
+  },
+  "screen_bounds": [
+    20.600000381469727,
+    20.600000381469727,
+    10.300000190734863
+  ],
+  "crown": 13.680000305175781,
+  "shell_diameter": 22.399999618530273,
+  "meshes": 922,
+  "materials": 43,
+  "shell_min_radius": 11.124999014179314,
+  "evaluated_shell_height": 11.200736045837402,
+  "invalid_meshes": [],
+  "zero_area": [],
+  "projection": "blank",
+  "chair_contacts": [],
+  "nearby_pairs": 720,
+  "row_counts": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "SEATS_r_z": [
+    3.3303835653132485,
+    9.292048840150274,
+    0.6100000143051147,
+    1.8023172616958618
+  ],
+  "ZEISS_PROJECTOR_r_z": [
+    0.0,
+    2.615000009536743,
+    0.6039999723434448,
+    4.272103786468506
+  ],
+  "DIGITAL_PROJECTORS_r_z": [
+    1.342813331512719,
+    2.2669286717060575,
+    0.9184999465942383,
+    2.5349998474121094
+  ],
+  "GLB": {
+    "meshes": 937,
+    "materials": 43,
+    "nodes": 1274,
+    "triangles_unique": 379320,
+    "nonunit_normals": 0
+  }
+}
+VALIDATED
+Extensions: writing cache failed ([WinError 5] Access is denied: 'C:\\Users\\vixvifyv\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions').
+20:47:25 | INFO: Data are loaded, start creating Blender stuff
+20:47:25 | INFO: Blender create Mesh node Access panel seam
+20:47:25 | INFO: Blender create Mesh node Access panel seam.001
+20:47:25 | INFO: Blender create Mesh node Access panel seam.002
+20:47:25 | INFO: Blender create Mesh node Access panel seam.003
+20:47:25 | INFO: Blender create Mesh node Access panel seam.004
+20:47:25 | INFO: Blender create Mesh node Access panel seam.005
+20:47:25 | INFO: Blender create Mesh node Acoustic bay
+20:47:25 | INFO: Blender create Mesh node Acoustic bay.001
+20:47:25 | INFO: Blender create Mesh node Acoustic bay.002
+20:47:25 | INFO: Blender create Mesh node Acoustic bay.003
+20:47:25 | INFO: Blender create Mesh node Acoustic bay.004
+20:47:25 | INFO: Blender create Mesh node Acoustic bay.005
+20:47:25 | INFO: Blender create Mesh node Aisle finish
+20:47:25 | INFO: Blender create Mesh node Amber warning plate
+20:47:25 | INFO: Blender create Mesh node Amber warning plate.001
+20:47:25 | INFO: Blender create Mesh node BANGKOK  PLANETARIUM
+20:47:25 | INFO: Blender create Mesh node BANGKOK  PLANETARIUM.001
+20:47:25 | INFO: Blender create Mesh node Linked recliner | salmon, shell and steel
+20:47:25 | INFO: Blender create Mesh node Bank inset
+20:47:25 | INFO: Blender create Mesh node Bank inset.001
+20:47:25 | INFO: Blender create Mesh node Bank inset.002
+20:47:25 | INFO: Blender create Mesh node Bank inset.003
+20:47:25 | INFO: Blender create Mesh node Bank inset.004
+20:47:25 | INFO: Blender create Mesh node Bank inset.005
+20:47:25 | INFO: Blender create Mesh node Bearing
+20:47:25 | INFO: Blender create Mesh node Bearing.001
+20:47:25 | INFO: Blender create Mesh node Bearing.002
+20:47:25 | INFO: Blender create Mesh node Bearing.003
+20:47:25 | INFO: Blender create Mesh node Bearing.004
+20:47:25 | INFO: Blender create Mesh node Bearing.005
+20:47:25 | INFO: Blender create Mesh node Bearing.006
+20:47:25 | INFO: Blender create Mesh node Bearing.007
+20:47:25 | INFO: Blender create Mesh node Bearing.008
+20:47:25 | INFO: Blender create Mesh node Bearing.009
+20:47:25 | INFO: Blender create Mesh node Bevel reveal
+20:47:25 | INFO: Blender create Mesh node Bevel reveal.001
+20:47:25 | INFO: Blender create Mesh node Bevel reveal.002
+20:47:25 | INFO: Blender create Mesh node Bevel reveal.003
+20:47:25 | INFO: Blender create Mesh node Bevel reveal.004
+20:47:25 | INFO: Blender create Mesh node Bevel reveal.005
+20:47:25 | INFO: Blender create Mesh node Bevel reveal.006
+20:47:25 | INFO: Blender create Mesh node Bevel reveal.007
+20:47:25 | INFO: Blender create Mesh node Bevel reveal.008
+20:47:25 | INFO: Blender create Mesh node Blue inset
+20:47:25 | INFO: Blender create Mesh node Blue inset.001
+20:47:25 | INFO: Blender create Mesh node Bolt
+20:47:25 | INFO: Blender create Mesh node Bolt.001
+20:47:25 | INFO: Blender create Mesh node Bolt.002
+20:47:25 | INFO: Blender create Mesh node Bolt.003
+20:47:25 | INFO: Blender create Mesh node Bolt.004
+20:47:25 | INFO: Blender create Mesh node Bolt.005
+20:47:25 | INFO: Blender create Mesh node Bolt.006
+20:47:25 | INFO: Blender create Mesh node Bolt.007
+20:47:25 | INFO: Blender create Mesh node Bolt.008
+20:47:25 | INFO: Blender create Mesh node Bolt.009
+20:47:25 | INFO: Blender create Mesh node Bolt.010
+20:47:25 | INFO: Blender create Mesh node Bolt.011
+20:47:25 | INFO: Blender create Mesh node Bolt.012
+20:47:25 | INFO: Blender create Mesh node Bolt.013
+20:47:25 | INFO: Blender create Mesh node Bolt.014
+20:47:25 | INFO: Blender create Mesh node Bolt.015
+20:47:25 | INFO: Blender create Mesh node Bolt.016
+20:47:25 | INFO: Blender create Mesh node Bolt.017
+20:47:25 | INFO: Blender create Mesh node Bolt.018
+20:47:25 | INFO: Blender create Mesh node Bolt.019
+20:47:25 | INFO: Blender create Mesh node Bolt.020
+20:47:25 | INFO: Blender create Mesh node Bolt.021
+20:47:25 | INFO: Blender create Mesh node Bolt.022
+20:47:25 | INFO: Blender create Mesh node Bolt.023
+20:47:25 | INFO: Blender create Mesh node Bolt.024
+20:47:25 | INFO: Blender create Mesh node Bolt.025
+20:47:25 | INFO: Blender create Mesh node Bolt.026
+20:47:25 | INFO: Blender create Mesh node Bolt.027
+20:47:25 | INFO: Blender create Mesh node Bolt.028
+20:47:25 | INFO: Blender create Mesh node Bolt.029
+20:47:25 | INFO: Blender create Mesh node Bolt.030
+20:47:25 | INFO: Blender create Mesh node Bolt.031
+20:47:25 | INFO: Blender create Mesh node Bolt.032
+20:47:25 | INFO: Blender create Mesh node Bolt.033
+20:47:25 | INFO: Blender create Mesh node Bolt.034
+20:47:25 | INFO: Blender create Mesh node Bolt.035
+20:47:25 | INFO: Blender create Mesh node Bracket
+20:47:25 | INFO: Blender create Mesh node Bracket.001
+20:47:25 | INFO: Blender create Mesh node Bracket.002
+20:47:25 | INFO: Blender create Mesh node Bracket.003
+20:47:25 | INFO: Blender create Mesh node Cap joint
+20:47:25 | INFO: Blender create Mesh node Cap joint.001
+20:47:25 | INFO: Blender create Mesh node Cap joint.002
+20:47:25 | INFO: Blender create Mesh node Cap joint.003
+20:47:25 | INFO: Blender create Mesh node Cap joint.004
+20:47:25 | INFO: Blender create Mesh node Cap joint.005
+20:47:25 | INFO: Blender create Mesh node Central gear housing
+20:47:25 | INFO: Blender create Mesh node Chamfer cladding
+20:47:25 | INFO: Blender create Mesh node Chamfer cladding.001
+20:47:25 | INFO: Blender create Mesh node Chamfer cladding.002
+20:47:25 | INFO: Blender create Mesh node Chamfer glazing
+20:47:25 | INFO: Blender create Mesh node Chamfer glazing.001
+20:47:25 | INFO: Blender create Mesh node Chamfer glazing.002
+20:47:25 | INFO: Blender create Mesh node Cheek plate
+20:47:25 | INFO: Blender create Mesh node Cheek plate.001
+20:47:25 | INFO: Blender create Mesh node Cheek plate.002
+20:47:25 | INFO: Blender create Mesh node Cheek plate.003
+20:47:25 | INFO: Blender create Mesh node Christie | main enclosure
+20:47:25 | INFO: Blender create Mesh node Christie | main enclosure.001
+20:47:25 | INFO: Blender create Mesh node Christie | optical train and fittings 1
+20:47:25 | INFO: Blender create Mesh node Christie | optical train and fittings -1
+20:47:25 | INFO: Blender create Mesh node Closed exit
+20:47:25 | INFO: Blender create Mesh node Closed exit.001
+20:47:25 | INFO: Blender create Mesh node Closed exit.002
+20:47:25 | INFO: Blender create Mesh node Closed exit.003
+20:47:25 | INFO: Blender create Mesh node Closed exit.004
+20:47:25 | INFO: Blender create Mesh node Compass board
+20:47:25 | INFO: Blender create Mesh node Compass board.001
+20:47:25 | INFO: Blender create Mesh node Compass board.002
+20:47:25 | INFO: Blender create Mesh node Compass board.003
+20:47:25 | INFO: Blender create Mesh node Continuous cove
+20:47:25 | INFO: Blender create Mesh node Coping
+20:47:25 | INFO: Blender create Mesh node Coping.001
+20:47:25 | INFO: Blender create Mesh node Coping.002
+20:47:25 | INFO: Blender create Mesh node Coping.003
+20:47:25 | INFO: Blender create Mesh node Coping.004
+20:47:25 | INFO: Blender create Mesh node Coping.005
+20:47:25 | INFO: Blender create Mesh node Coping.006
+20:47:25 | INFO: Blender create Mesh node Coping.007
+20:47:25 | INFO: Blender create Mesh node Corner cap
+20:47:25 | INFO: Blender create Mesh node Corner cap.001
+20:47:25 | INFO: Blender create Mesh node Corner cap.002
+20:47:25 | INFO: Blender create Mesh node Corner cap.003
+20:47:25 | INFO: Blender create Mesh node Corner cap.004
+20:47:25 | INFO: Blender create Mesh node Corner cap.005
+20:47:25 | INFO: Blender create Mesh node Corner cap.006
+20:47:25 | INFO: Blender create Mesh node Corner cap.007
+20:47:25 | INFO: Blender create Mesh node Corner infill
+20:47:25 | INFO: Blender create Mesh node Display base
+20:47:25 | INFO: Blender create Mesh node Display glass
+20:47:25 | INFO: Blender create Mesh node Display glass.001
+20:47:25 | INFO: Blender create Mesh node Dome flashing
+20:47:25 | INFO: Blender create Mesh node Door apron
+20:47:25 | INFO: Blender create Mesh node Door handle
+20:47:25 | INFO: Blender create Mesh node Door handle.001
+20:47:25 | INFO: Blender create Mesh node Drip edge
+20:47:25 | INFO: Blender create Mesh node Edge extrusion
+20:47:25 | INFO: Blender create Mesh node Edge extrusion.001
+20:47:25 | INFO: Blender create Mesh node Edge extrusion.002
+20:47:25 | INFO: Blender create Mesh node Edge extrusion.003
+20:47:25 | INFO: Blender create Mesh node Edge extrusion.004
+20:47:25 | INFO: Blender create Mesh node Edge extrusion.005
+20:47:25 | INFO: Blender create Mesh node Edge extrusion.006
+20:47:25 | INFO: Blender create Mesh node Edge extrusion.007
+20:47:25 | INFO: Blender create Mesh node End of low slot
+20:47:25 | INFO: Blender create Mesh node Entry beam
+20:47:25 | INFO: Blender create Mesh node Entry hood
+20:47:25 | INFO: Blender create Mesh node Entry landing
+20:47:25 | INFO: Blender create Mesh node Equipment frame | upper rail
+20:47:25 | INFO: Blender create Mesh node Equipment frame | upper rail.001
+20:47:25 | INFO: Blender create Mesh node Equipment frame | upright
+20:47:25 | INFO: Blender create Mesh node Equipment frame | upright.001
+20:47:25 | INFO: Blender create Mesh node Equipment frame | upright.002
+20:47:25 | INFO: Blender create Mesh node Equipment frame | upright.003
+20:47:25 | INFO: Blender create Mesh node EXIT
+20:47:25 | INFO: Blender create Mesh node Exit box
+20:47:25 | INFO: Blender create Mesh node Exit box.001
+20:47:25 | INFO: Blender create Mesh node Exit box.002
+20:47:25 | INFO: Blender create Mesh node Exit box.003
+20:47:25 | INFO: Blender create Mesh node Exit box.004
+20:47:25 | INFO: Blender create Mesh node Exit box.005
+20:47:25 | INFO: Blender create Mesh node EXIT.001
+20:47:25 | INFO: Blender create Mesh node EXIT.002
+20:47:25 | INFO: Blender create Mesh node EXIT.003
+20:47:25 | INFO: Blender create Mesh node EXIT.004
+20:47:25 | INFO: Blender create Mesh node EXIT.005
+20:47:25 | INFO: Blender create Mesh node Fascia crown
+20:47:25 | INFO: Blender create Mesh node Fascia lip
+20:47:25 | INFO: Blender create Mesh node Fixing
+20:47:25 | INFO: Blender create Mesh node Fixing.001
+20:47:25 | INFO: Blender create Mesh node Fixing.002
+20:47:25 | INFO: Blender create Mesh node Fixing.003
+20:47:25 | INFO: Blender create Mesh node Fixing.004
+20:47:25 | INFO: Blender create Mesh node Fixing.005
+20:47:25 | INFO: Blender create Mesh node Fixing.006
+20:47:25 | INFO: Blender create Mesh node Fixing.007
+20:47:25 | INFO: Blender create Mesh node Flashed cap
+20:47:25 | INFO: Blender create Mesh node Flashed cap.001
+20:47:25 | INFO: Blender create Mesh node Flat roof | circular opening
+20:47:25 | INFO: Blender create Mesh node Flute cove
+20:47:25 | INFO: Blender create Mesh node Flute cove.001
+20:47:25 | INFO: Blender create Mesh node Flute cove.002
+20:47:25 | INFO: Blender create Mesh node Flute cove.003
+20:47:25 | INFO: Blender create Mesh node Flute cove.004
+20:47:25 | INFO: Blender create Mesh node Flute cove.005
+20:47:25 | INFO: Blender create Mesh node Folded cassette 00
+20:47:25 | INFO: Blender create Mesh node Folded cassette 00.001
+20:47:25 | INFO: Blender create Mesh node Folded cassette 00.002
+20:47:25 | INFO: Blender create Mesh node Folded cassette 00.003
+20:47:25 | INFO: Blender create Mesh node Folded cassette 01
+20:47:25 | INFO: Blender create Mesh node Folded cassette 01.001
+20:47:25 | INFO: Blender create Mesh node Folded cassette 01.002
+20:47:25 | INFO: Blender create Mesh node Folded cassette 01.003
+20:47:25 | INFO: Blender create Mesh node Folded cassette 02
+20:47:25 | INFO: Blender create Mesh node Folded cassette 02.001
+20:47:25 | INFO: Blender create Mesh node Folded cassette 02.002
+20:47:25 | INFO: Blender create Mesh node Folded cassette 02.003
+20:47:25 | INFO: Blender create Mesh node Folded cassette 03
+20:47:25 | INFO: Blender create Mesh node Folded cassette 03.001
+20:47:25 | INFO: Blender create Mesh node Folded cassette 03.002
+20:47:25 | INFO: Blender create Mesh node Folded cassette 03.003
+20:47:25 | INFO: Blender create Mesh node Folded cassette 04
+20:47:25 | INFO: Blender create Mesh node Folded cassette 04.001
+20:47:25 | INFO: Blender create Mesh node Folded cassette 04.002
+20:47:25 | INFO: Blender create Mesh node Folded cassette 04.003
+20:47:25 | INFO: Blender create Mesh node Folded cassette 05
+20:47:25 | INFO: Blender create Mesh node Folded cassette 05.001
+20:47:25 | INFO: Blender create Mesh node Folded cassette 05.002
+20:47:25 | INFO: Blender create Mesh node Folded cassette 05.003
+20:47:25 | INFO: Blender create Mesh node Folded cassette 06
+20:47:25 | INFO: Blender create Mesh node Folded cassette 06.001
+20:47:25 | INFO: Blender create Mesh node Folded cassette 06.002
+20:47:25 | INFO: Blender create Mesh node Folded cassette 06.003
+20:47:25 | INFO: Blender create Mesh node Folded cassette 06.004
+20:47:25 | INFO: Blender create Mesh node Folded cassette 07
+20:47:25 | INFO: Blender create Mesh node Folded cassette 07.001
+20:47:25 | INFO: Blender create Mesh node Folded cassette 07.002
+20:47:25 | INFO: Blender create Mesh node Folded cassette 07.003
+20:47:25 | INFO: Blender create Mesh node Folded cassette 07.004
+20:47:25 | INFO: Blender create Mesh node Folded cassette 08
+20:47:25 | INFO: Blender create Mesh node Folded cassette 08.001
+20:47:25 | INFO: Blender create Mesh node Folded cassette 08.002
+20:47:25 | INFO: Blender create Mesh node Folded cassette 08.003
+20:47:25 | INFO: Blender create Mesh node Folded cassette 08.004
+20:47:25 | INFO: Blender create Mesh node Folded cassette 09
+20:47:25 | INFO: Blender create Mesh node Folded cassette 09.001
+20:47:25 | INFO: Blender create Mesh node Folded cassette 09.002
+20:47:25 | INFO: Blender create Mesh node Folded cassette 09.003
+20:47:25 | INFO: Blender create Mesh node Folded cassette 10
+20:47:25 | INFO: Blender create Mesh node Folded cassette 10.001
+20:47:25 | INFO: Blender create Mesh node Folded cassette 10.002
+20:47:25 | INFO: Blender create Mesh node Folded cassette 10.003
+20:47:25 | INFO: Blender create Mesh node Folded cassette 11
+20:47:25 | INFO: Blender create Mesh node Folded cassette 11.001
+20:47:25 | INFO: Blender create Mesh node Folded cassette 12
+20:47:25 | INFO: Blender create Mesh node Folded cassette 12.001
+20:47:25 | INFO: Blender create Mesh node Folded cassette 12.002
+20:47:25 | INFO: Blender create Mesh node Folded cassette 12.003
+20:47:25 | INFO: Blender create Mesh node Foot
+20:47:25 | INFO: Blender create Mesh node Foot rail
+20:47:25 | INFO: Blender create Mesh node Foot rail.001
+20:47:25 | INFO: Blender create Mesh node Foot rail.002
+20:47:25 | INFO: Blender create Mesh node Foot rail.003
+20:47:25 | INFO: Blender create Mesh node Foot.001
+20:47:25 | INFO: Blender create Mesh node Foot.002
+20:47:25 | INFO: Blender create Mesh node Foot.003
+20:47:25 | INFO: Blender create Mesh node Foot.004
+20:47:25 | INFO: Blender create Mesh node Foot.005
+20:47:25 | INFO: Blender create Mesh node Foot.006
+20:47:25 | INFO: Blender create Mesh node Foot.007
+20:47:25 | INFO: Blender create Mesh node Foot.008
+20:47:25 | INFO: Blender create Mesh node Foot.009
+20:47:25 | INFO: Blender create Mesh node Foot.010
+20:47:25 | INFO: Blender create Mesh node Foot.011
+20:47:25 | INFO: Blender create Mesh node Foot.012
+20:47:25 | INFO: Blender create Mesh node Foot.013
+20:47:25 | INFO: Blender create Mesh node Foot.014
+20:47:25 | INFO: Blender create Mesh node Foot.015
+20:47:25 | INFO: Blender create Mesh node Foot.016
+20:47:25 | INFO: Blender create Mesh node Foot.017
+20:47:25 | INFO: Blender create Mesh node Foot.018
+20:47:25 | INFO: Blender create Mesh node Foot.019
+20:47:25 | INFO: Blender create Mesh node Foot.020
+20:47:25 | INFO: Blender create Mesh node Foot.021
+20:47:25 | INFO: Blender create Mesh node Foot.022
+20:47:25 | INFO: Blender create Mesh node Foot.023
+20:47:25 | INFO: Blender create Mesh node Foot.024
+20:47:25 | INFO: Blender create Mesh node Foot.025
+20:47:25 | INFO: Blender create Mesh node Foot.026
+20:47:25 | INFO: Blender create Mesh node Foot.027
+20:47:25 | INFO: Blender create Mesh node Fork upright
+20:47:25 | INFO: Blender create Mesh node Fork upright.001
+20:47:25 | INFO: Blender create Mesh node Fork upright.002
+20:47:25 | INFO: Blender create Mesh node Fork upright.003
+20:47:25 | INFO: Blender create Mesh node Fork web
+20:47:25 | INFO: Blender create Mesh node Fork web.001
+20:47:25 | INFO: Blender create Mesh node Fork web.002
+20:47:25 | INFO: Blender create Mesh node Fork web.003
+20:47:25 | INFO: Blender create Mesh node Fork web.004
+20:47:25 | INFO: Blender create Mesh node Fork web.005
+20:47:25 | INFO: Blender create Mesh node Fork web.006
+20:47:25 | INFO: Blender create Mesh node Fork web.007
+20:47:25 | INFO: Blender create Mesh node Frame foot
+20:47:25 | INFO: Blender create Mesh node Frame foot.001
+20:47:25 | INFO: Blender create Mesh node Frame foot.002
+20:47:25 | INFO: Blender create Mesh node Frame foot.003
+20:47:25 | INFO: Blender create Mesh node Frame-mounted head
+20:47:25 | INFO: Blender create Mesh node Frame-mounted head.001
+20:47:25 | INFO: Blender create Mesh node Glazing bar
+20:47:25 | INFO: Blender create Mesh node Glazing bar.001
+20:47:26 | INFO: Blender create Mesh node Glazing bar.002
+20:47:26 | INFO: Blender create Mesh node Glazing bar.003
+20:47:26 | INFO: Blender create Mesh node Glazing bar.004
+20:47:26 | INFO: Blender create Mesh node Glazing bar.005
+20:47:26 | INFO: Blender create Mesh node Glazing bar.006
+20:47:26 | INFO: Blender create Mesh node Glazing bar.007
+20:47:26 | INFO: Blender create Mesh node Glazing bar.008
+20:47:26 | INFO: Blender create Mesh node Glazing bar.009
+20:47:26 | INFO: Blender create Mesh node Glazing bar.010
+20:47:26 | INFO: Blender create Mesh node Glazing bar.011
+20:47:26 | INFO: Blender create Mesh node Glazing bar.012
+20:47:26 | INFO: Blender create Mesh node Glazing bar.013
+20:47:26 | INFO: Blender create Mesh node Glazing bar.014
+20:47:26 | INFO: Blender create Mesh node Glazing bar.015
+20:47:26 | INFO: Blender create Mesh node Grip bridge
+20:47:26 | INFO: Blender create Mesh node Grip bridge.001
+20:47:26 | INFO: Blender create Mesh node Grip bridge.002
+20:47:26 | INFO: Blender create Mesh node Grip bridge.003
+20:47:26 | INFO: Blender create Mesh node Grip bridge.004
+20:47:26 | INFO: Blender create Mesh node Grip bridge.005
+20:47:26 | INFO: Blender create Mesh node Grip bridge.006
+20:47:26 | INFO: Blender create Mesh node Grip bridge.007
+20:47:26 | INFO: Blender create Mesh node Grip rail
+20:47:26 | INFO: Blender create Mesh node Grip rail.001
+20:47:26 | INFO: Blender create Mesh node Grip rail.002
+20:47:26 | INFO: Blender create Mesh node Grip rail.003
+20:47:26 | INFO: Blender create Mesh node Hinge
+20:47:26 | INFO: Blender create Mesh node Hinge.001
+20:47:26 | INFO: Blender create Mesh node Hinge.002
+20:47:26 | INFO: Blender create Mesh node Hinge.003
+20:47:26 | INFO: Blender create Mesh node Hinge.004
+20:47:26 | INFO: Blender create Mesh node Hinge.005
+20:47:26 | INFO: Blender create Mesh node Horizon drum
+20:47:26 | INFO: Blender create Mesh node Horizontal reveal
+20:47:26 | INFO: Blender create Mesh node Horizontal reveal.001
+20:47:26 | INFO: Blender create Mesh node Horizontal reveal.002
+20:47:26 | INFO: Blender create Mesh node Information display
+20:47:26 | INFO: Blender create Mesh node Information display.001
+20:47:26 | INFO: Blender create Mesh node Inlaid guide
+20:47:26 | INFO: Blender create Mesh node Inlaid guide.001
+20:47:26 | INFO: Blender create Mesh node Inlaid guide.002
+20:47:26 | INFO: Blender create Mesh node Inlaid guide.003
+20:47:26 | INFO: Blender create Mesh node Inlaid guide.004
+20:47:26 | INFO: Blender create Mesh node Inlaid guide.005
+20:47:26 | INFO: Blender create Mesh node Inlaid guide.006
+20:47:26 | INFO: Blender create Mesh node Inlaid guide.007
+20:47:26 | INFO: Blender create Mesh node Inlaid guide.008
+20:47:26 | INFO: Blender create Mesh node Inlaid guide.009
+20:47:26 | INFO: Blender create Mesh node Inlaid guide.010
+20:47:26 | INFO: Blender create Mesh node Inlaid guide.011
+20:47:26 | INFO: Blender create Mesh node Inlay
+20:47:26 | INFO: Blender create Mesh node Inlay.001
+20:47:26 | INFO: Blender create Mesh node Inlay.002
+20:47:26 | INFO: Blender create Mesh node Inlay.003
+20:47:26 | INFO: Blender create Mesh node Inlay.004
+20:47:26 | INFO: Blender create Mesh node Inlay.005
+20:47:26 | INFO: Blender create Mesh node Inlay.006
+20:47:26 | INFO: Blender create Mesh node Inlay.007
+20:47:26 | INFO: Blender create Mesh node Inlay.008
+20:47:26 | INFO: Blender create Mesh node Inlay.009
+20:47:26 | INFO: Blender create Mesh node Inlay.010
+20:47:26 | INFO: Blender create Mesh node Inlay.011
+20:47:26 | INFO: Blender create Mesh node Inlay.012
+20:47:26 | INFO: Blender create Mesh node Inlay.013
+20:47:26 | INFO: Blender create Mesh node Inlay.014
+20:47:26 | INFO: Blender create Mesh node Inlay.015
+20:47:26 | INFO: Blender create Mesh node Inlay.016
+20:47:26 | INFO: Blender create Mesh node Inlay.017
+20:47:26 | INFO: Blender create Mesh node Inlay.018
+20:47:26 | INFO: Blender create Mesh node Inlay.019
+20:47:26 | INFO: Blender create Mesh node Inlay.020
+20:47:26 | INFO: Blender create Mesh node Inlay.021
+20:47:26 | INFO: Blender create Mesh node Jamb
+20:47:26 | INFO: Blender create Mesh node Jamb.001
+20:47:26 | INFO: Blender create Mesh node Jamb.002
+20:47:26 | INFO: Blender create Mesh node Jamb.003
+20:47:26 | INFO: Blender create Mesh node Jamb.004
+20:47:26 | INFO: Blender create Mesh node Jamb.005
+20:47:26 | INFO: Blender create Mesh node Jamb.006
+20:47:26 | INFO: Blender create Mesh node Jamb.007
+20:47:26 | INFO: Blender create Mesh node Jamb.008
+20:47:26 | INFO: Blender create Mesh node Jamb.009
+20:47:26 | INFO: Blender create Mesh node Jamb.010
+20:47:26 | INFO: Blender create Mesh node Jamb.011
+20:47:26 | INFO: Blender create Mesh node Kick
+20:47:26 | INFO: Blender create Mesh node Latch
+20:47:26 | INFO: Blender create Mesh node LCD
+20:47:26 | INFO: Blender create Mesh node LCD.001
+20:47:26 | INFO: Blender create Mesh node Leaf
+20:47:26 | INFO: Blender create Mesh node Leaf.001
+20:47:26 | INFO: Blender create Mesh node Lens register
+20:47:26 | INFO: Blender create Mesh node Lens register.001
+20:47:26 | INFO: Blender create Mesh node Lens register.002
+20:47:26 | INFO: Blender create Mesh node Lens register.003
+20:47:26 | INFO: Blender create Mesh node Level auditorium floor
+20:47:26 | INFO: Blender create Mesh node Lift rim guard
+20:47:26 | INFO: Blender create Mesh node Lift rim guard.001
+20:47:26 | INFO: Blender create Mesh node Lower shadow line
+20:47:26 | INFO: Blender create Mesh node Mark
+20:47:26 | INFO: Blender create Mesh node Mark.001
+20:47:26 | INFO: Blender create Mesh node Mark.002
+20:47:26 | INFO: Blender create Mesh node Mark.003
+20:47:26 | INFO: Blender create Mesh node Mark.004
+20:47:26 | INFO: Blender create Mesh node Mark.005
+20:47:26 | INFO: Blender create Mesh node Membrane lap
+20:47:26 | INFO: Blender create Mesh node Membrane lap.001
+20:47:26 | INFO: Blender create Mesh node Membrane lap.002
+20:47:26 | INFO: Blender create Mesh node Membrane lap.003
+20:47:26 | INFO: Blender create Mesh node Membrane lap.004
+20:47:26 | INFO: Blender create Mesh node Membrane lap.005
+20:47:26 | INFO: Blender create Mesh node Membrane lap.006
+20:47:26 | INFO: Blender create Mesh node Membrane lap.007
+20:47:26 | INFO: Blender create Mesh node Membrane lap.008
+20:47:26 | INFO: Blender create Mesh node Membrane lap.009
+20:47:26 | INFO: Blender create Mesh node Membrane lap.010
+20:47:26 | INFO: Blender create Mesh node Membrane lap.011
+20:47:26 | INFO: Blender create Mesh node N  S
+20:47:26 | INFO: Blender create Mesh node N  S.001
+20:47:26 | INFO: Blender create Mesh node NanoDimmer wash
+20:47:26 | INFO: Blender create Mesh node Newel
+20:47:26 | INFO: Blender create Mesh node Newel.001
+20:47:26 | INFO: Blender create Mesh node Newel.002
+20:47:26 | INFO: Blender create Mesh node Newel.003
+20:47:26 | INFO: Blender create Mesh node Optical globe
+20:47:26 | INFO: Blender create Mesh node Optical globe.001
+20:47:26 | INFO: Blender create Mesh node Perimeter foundation
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.001
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.002
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.003
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.004
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.005
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.006
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.007
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.008
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.009
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.010
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.011
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.012
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.013
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.014
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.015
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.016
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.017
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.018
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.019
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.020
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.021
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.022
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.023
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.024
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.025
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.026
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.027
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.028
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.029
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.030
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.031
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.032
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.033
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.034
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.035
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.036
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.037
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.038
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.039
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.040
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.041
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.042
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.043
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.044
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.045
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.046
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.047
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.048
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.049
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.050
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.051
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.052
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.053
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.054
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.055
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.056
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.057
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.058
+20:47:26 | INFO: Blender create Mesh node Pleated acoustic liner.059
+20:47:26 | INFO: Blender create Mesh node Polished circular rail
+20:47:26 | INFO: Blender create Mesh node Portal pier
+20:47:26 | INFO: Blender create Mesh node Portal pier.001
+20:47:26 | INFO: Blender create Mesh node Portal pier.002
+20:47:26 | INFO: Blender create Mesh node Portal pier.003
+20:47:26 | INFO: Blender create Mesh node Portal pier.004
+20:47:26 | INFO: Blender create Mesh node Portal pier.005
+20:47:26 | INFO: Blender create Mesh node Portal pier.006
+20:47:26 | INFO: Blender create Mesh node Portal pier.007
+20:47:26 | INFO: Blender create Mesh node Pull
+20:47:26 | INFO: Blender create Mesh node Pull.001
+20:47:26 | INFO: Blender create Mesh node Pull.002
+20:47:26 | INFO: Blender create Mesh node Pull.003
+20:47:26 | INFO: Blender create Mesh node Radius surround
+20:47:26 | INFO: Blender create Mesh node Radius surround.001
+20:47:26 | INFO: Blender create Mesh node Radius surround.002
+20:47:26 | INFO: Blender create Mesh node Radius surround.003
+20:47:26 | INFO: Blender create Mesh node Rail toe strip
+20:47:26 | INFO: Blender create Mesh node Raking joint
+20:47:26 | INFO: Blender create Mesh node Raking joint.001
+20:47:26 | INFO: Blender create Mesh node Rear access panel
+20:47:26 | INFO: Blender create Mesh node Rear access panel.001
+20:47:26 | INFO: Blender create Mesh node Rear louvre
+20:47:26 | INFO: Blender create Mesh node Rear louvre.001
+20:47:26 | INFO: Blender create Mesh node Rear louvre.002
+20:47:26 | INFO: Blender create Mesh node Rear louvre.003
+20:47:26 | INFO: Blender create Mesh node Rear louvre.004
+20:47:26 | INFO: Blender create Mesh node Rear louvre.005
+20:47:26 | INFO: Blender create Mesh node Rear louvre.006
+20:47:26 | INFO: Blender create Mesh node Rear louvre.007
+20:47:26 | INFO: Blender create Mesh node Rear louvre.008
+20:47:26 | INFO: Blender create Mesh node Rear louvre.009
+20:47:26 | INFO: Blender create Mesh node Rear louvre.010
+20:47:26 | INFO: Blender create Mesh node Rear louvre.011
+20:47:26 | INFO: Blender create Mesh node Rear louvre.012
+20:47:26 | INFO: Blender create Mesh node Rear louvre.013
+20:47:26 | INFO: Blender create Mesh node Rear louvre.014
+20:47:26 | INFO: Blender create Mesh node Rear louvre.015
+20:47:26 | INFO: Blender create Mesh node Rear louvre.016
+20:47:26 | INFO: Blender create Mesh node Rear louvre.017
+20:47:26 | INFO: Blender create Mesh node Rear louvre.018
+20:47:26 | INFO: Blender create Mesh node Rear louvre.019
+20:47:26 | INFO: Blender create Mesh node Red laminate
+20:47:26 | INFO: Blender create Mesh node Red laminate.001
+20:47:26 | INFO: Blender create Mesh node Red light line
+20:47:26 | INFO: Blender create Mesh node Red light line.001
+20:47:26 | INFO: Blender create Mesh node Red light line.002
+20:47:26 | INFO: Blender create Mesh node Red light line.003
+20:47:26 | INFO: Blender create Mesh node Red light line.004
+20:47:26 | INFO: Blender create Mesh node Red light line.005
+20:47:26 | INFO: Blender create Mesh node Red light line.006
+20:47:26 | INFO: Blender create Mesh node Red light line.007
+20:47:26 | INFO: Blender create Mesh node Red light line.008
+20:47:26 | INFO: Blender create Mesh node Red light line.009
+20:47:26 | INFO: Blender create Mesh node Red light line.010
+20:47:26 | INFO: Blender create Mesh node Red light line.011
+20:47:26 | INFO: Blender create Mesh node Return cladding
+20:47:26 | INFO: Blender create Mesh node Return cladding.001
+20:47:26 | INFO: Blender create Mesh node Return cladding.002
+20:47:26 | INFO: Blender create Mesh node Return cladding.003
+20:47:26 | INFO: Blender create Mesh node Return cladding.004
+20:47:26 | INFO: Blender create Mesh node Return cladding.005
+20:47:26 | INFO: Blender create Mesh node Return cladding.006
+20:47:26 | INFO: Blender create Mesh node Return cladding.007
+20:47:26 | INFO: Blender create Mesh node Return cladding.008
+20:47:26 | INFO: Blender create Mesh node Return cladding.009
+20:47:26 | INFO: Blender create Mesh node Return cladding.010
+20:47:26 | INFO: Blender create Mesh node Return cladding.011
+20:47:26 | INFO: Blender create Mesh node Return cladding.012
+20:47:26 | INFO: Blender create Mesh node Return cladding.013
+20:47:26 | INFO: Blender create Mesh node Return cladding.014
+20:47:26 | INFO: Blender create Mesh node Return cladding.015
+20:47:26 | INFO: Blender create Mesh node Return cladding.016
+20:47:26 | INFO: Blender create Mesh node Return cladding.017
+20:47:26 | INFO: Blender create Mesh node Return cladding.018
+20:47:26 | INFO: Blender create Mesh node Return cladding.019
+20:47:26 | INFO: Blender create Mesh node Return cladding.020
+20:47:26 | INFO: Blender create Mesh node Return cladding.021
+20:47:26 | INFO: Blender create Mesh node Return cladding.022
+20:47:26 | INFO: Blender create Mesh node Return cladding.023
+20:47:26 | INFO: Blender create Mesh node Return cladding.024
+20:47:26 | INFO: Blender create Mesh node Return cladding.025
+20:47:26 | INFO: Blender create Mesh node Return cladding.026
+20:47:26 | INFO: Blender create Mesh node Return cladding.027
+20:47:26 | INFO: Blender create Mesh node Return cladding.028
+20:47:26 | INFO: Blender create Mesh node Return cladding.029
+20:47:26 | INFO: Blender create Mesh node Return cladding.030
+20:47:26 | INFO: Blender create Mesh node Return cladding.031
+20:47:26 | INFO: Blender create Mesh node Return cladding.032
+20:47:26 | INFO: Blender create Mesh node Return cladding.033
+20:47:26 | INFO: Blender create Mesh node Return cladding.034
+20:47:26 | INFO: Blender create Mesh node Return cladding.035
+20:47:26 | INFO: Blender create Mesh node Return cladding.036
+20:47:26 | INFO: Blender create Mesh node Return cladding.037
+20:47:26 | INFO: Blender create Mesh node Return cladding.038
+20:47:26 | INFO: Blender create Mesh node Return cladding.039
+20:47:26 | INFO: Blender create Mesh node Return cladding.040
+20:47:26 | INFO: Blender create Mesh node Return cladding.041
+20:47:26 | INFO: Blender create Mesh node Return cladding.042
+20:47:26 | INFO: Blender create Mesh node Return cladding.043
+20:47:26 | INFO: Blender create Mesh node Return cladding.044
+20:47:26 | INFO: Blender create Mesh node Return cladding.045
+20:47:26 | INFO: Blender create Mesh node Return cladding.046
+20:47:26 | INFO: Blender create Mesh node Return cladding.047
+20:47:26 | INFO: Blender create Mesh node Return cladding.048
+20:47:26 | INFO: Blender create Mesh node Return cladding.049
+20:47:26 | INFO: Blender create Mesh node Return cladding.050
+20:47:26 | INFO: Blender create Mesh node Return cladding.051
+20:47:26 | INFO: Blender create Mesh node Return cladding.052
+20:47:26 | INFO: Blender create Mesh node Return cladding.053
+20:47:26 | INFO: Blender create Mesh node Return cladding.054
+20:47:26 | INFO: Blender create Mesh node Return cladding.055
+20:47:26 | INFO: Blender create Mesh node Return cladding.056
+20:47:26 | INFO: Blender create Mesh node Return cladding.057
+20:47:26 | INFO: Blender create Mesh node Return cladding.058
+20:47:26 | INFO: Blender create Mesh node Return cladding.059
+20:47:26 | INFO: Blender create Mesh node Return cladding.060
+20:47:26 | INFO: Blender create Mesh node Return cladding.061
+20:47:26 | INFO: Blender create Mesh node Return cladding.062
+20:47:26 | INFO: Blender create Mesh node Return cladding.063
+20:47:26 | INFO: Blender create Mesh node Return cladding.064
+20:47:26 | INFO: Blender create Mesh node Return cladding.065
+20:47:26 | INFO: Blender create Mesh node Return cladding.066
+20:47:26 | INFO: Blender create Mesh node Return cladding.067
+20:47:26 | INFO: Blender create Mesh node Return cladding.068
+20:47:26 | INFO: Blender create Mesh node Return cladding.069
+20:47:26 | INFO: Blender create Mesh node Return cladding.070
+20:47:26 | INFO: Blender create Mesh node Return cladding.071
+20:47:26 | INFO: Blender create Mesh node Return cladding.072
+20:47:26 | INFO: Blender create Mesh node Return cladding.073
+20:47:26 | INFO: Blender create Mesh node Return cladding.074
+20:47:26 | INFO: Blender create Mesh node Return cladding.075
+20:47:26 | INFO: Blender create Mesh node Return cladding.076
+20:47:26 | INFO: Blender create Mesh node Return cladding.077
+20:47:26 | INFO: Blender create Mesh node Return cladding.078
+20:47:26 | INFO: Blender create Mesh node Return cladding.079
+20:47:26 | INFO: Blender create Mesh node Return cladding.080
+20:47:26 | INFO: Blender create Mesh node Return cladding.081
+20:47:26 | INFO: Blender create Mesh node Return cladding.082
+20:47:26 | INFO: Blender create Mesh node Return cladding.083
+20:47:26 | INFO: Blender create Mesh node Return cladding.084
+20:47:26 | INFO: Blender create Mesh node Return cladding.085
+20:47:26 | INFO: Blender create Mesh node Return cladding.086
+20:47:26 | INFO: Blender create Mesh node Return cladding.087
+20:47:26 | INFO: Blender create Mesh node Return cladding.088
+20:47:26 | INFO: Blender create Mesh node Return cladding.089
+20:47:26 | INFO: Blender create Mesh node Return cladding.090
+20:47:26 | INFO: Blender create Mesh node Return cladding.091
+20:47:26 | INFO: Blender create Mesh node Return cladding.092
+20:47:26 | INFO: Blender create Mesh node Return cladding.093
+20:47:26 | INFO: Blender create Mesh node Return cladding.094
+20:47:26 | INFO: Blender create Mesh node Return cladding.095
+20:47:26 | INFO: Blender create Mesh node Return cladding.096
+20:47:26 | INFO: Blender create Mesh node Return cladding.097
+20:47:26 | INFO: Blender create Mesh node Return cladding.098
+20:47:26 | INFO: Blender create Mesh node Return cladding.099
+20:47:26 | INFO: Blender create Mesh node Return cladding.100
+20:47:26 | INFO: Blender create Mesh node Return cladding.101
+20:47:26 | INFO: Blender create Mesh node Return cladding.102
+20:47:26 | INFO: Blender create Mesh node Return cladding.103
+20:47:26 | INFO: Blender create Mesh node Return cladding.104
+20:47:26 | INFO: Blender create Mesh node Return cladding.105
+20:47:26 | INFO: Blender create Mesh node Return cladding.106
+20:47:26 | INFO: Blender create Mesh node Return cladding.107
+20:47:26 | INFO: Blender create Mesh node Return cladding.108
+20:47:26 | INFO: Blender create Mesh node Return cladding.109
+20:47:26 | INFO: Blender create Mesh node Return cladding.110
+20:47:26 | INFO: Blender create Mesh node Return cladding.111
+20:47:26 | INFO: Blender create Mesh node Return cladding.112
+20:47:26 | INFO: Blender create Mesh node Return cladding.113
+20:47:26 | INFO: Blender create Mesh node Return cladding.114
+20:47:26 | INFO: Blender create Mesh node Return cladding.115
+20:47:26 | INFO: Blender create Mesh node Return cladding.116
+20:47:26 | INFO: Blender create Mesh node Return cladding.117
+20:47:26 | INFO: Blender create Mesh node Return cladding.118
+20:47:26 | INFO: Blender create Mesh node Return cladding.119
+20:47:26 | INFO: Blender create Mesh node Return cladding.120
+20:47:26 | INFO: Blender create Mesh node Return cladding.121
+20:47:26 | INFO: Blender create Mesh node Return cladding.122
+20:47:26 | INFO: Blender create Mesh node Return cladding.123
+20:47:26 | INFO: Blender create Mesh node Return cladding.124
+20:47:26 | INFO: Blender create Mesh node Return cladding.125
+20:47:26 | INFO: Blender create Mesh node Return cladding.126
+20:47:26 | INFO: Blender create Mesh node Return cladding.127
+20:47:26 | INFO: Blender create Mesh node Return cladding.128
+20:47:26 | INFO: Blender create Mesh node Return cladding.129
+20:47:26 | INFO: Blender create Mesh node Return cladding.130
+20:47:26 | INFO: Blender create Mesh node Return cladding.131
+20:47:26 | INFO: Blender create Mesh node Return cladding.132
+20:47:26 | INFO: Blender create Mesh node Return cladding.133
+20:47:26 | INFO: Blender create Mesh node Return cladding.134
+20:47:26 | INFO: Blender create Mesh node Return cladding.135
+20:47:26 | INFO: Blender create Mesh node Return cladding.136
+20:47:26 | INFO: Blender create Mesh node Return cladding.137
+20:47:26 | INFO: Blender create Mesh node Return cladding.138
+20:47:26 | INFO: Blender create Mesh node Return cladding.139
+20:47:26 | INFO: Blender create Mesh node Return cladding.140
+20:47:26 | INFO: Blender create Mesh node Return cladding.141
+20:47:26 | INFO: Blender create Mesh node Return cladding.142
+20:47:26 | INFO: Blender create Mesh node Return cladding.143
+20:47:26 | INFO: Blender create Mesh node Return cladding.144
+20:47:26 | INFO: Blender create Mesh node Return cladding.145
+20:47:26 | INFO: Blender create Mesh node Return cladding.146
+20:47:26 | INFO: Blender create Mesh node Return cladding.147
+20:47:26 | INFO: Blender create Mesh node Return cladding.148
+20:47:26 | INFO: Blender create Mesh node Return cladding.149
+20:47:26 | INFO: Blender create Mesh node Return cladding.150
+20:47:26 | INFO: Blender create Mesh node Return cladding.151
+20:47:26 | INFO: Blender create Mesh node Return cladding.152
+20:47:26 | INFO: Blender create Mesh node Return cladding.153
+20:47:26 | INFO: Blender create Mesh node Return cladding.154
+20:47:26 | INFO: Blender create Mesh node Return cladding.155
+20:47:26 | INFO: Blender create Mesh node Return cladding.156
+20:47:26 | INFO: Blender create Mesh node Return cladding.157
+20:47:26 | INFO: Blender create Mesh node Return cladding.158
+20:47:26 | INFO: Blender create Mesh node Return cladding.159
+20:47:26 | INFO: Blender create Mesh node Return cladding.160
+20:47:26 | INFO: Blender create Mesh node Return cladding.161
+20:47:26 | INFO: Blender create Mesh node Return cladding.162
+20:47:26 | INFO: Blender create Mesh node Return cladding.163
+20:47:26 | INFO: Blender create Mesh node Return cladding.164
+20:47:26 | INFO: Blender create Mesh node Return cladding.165
+20:47:26 | INFO: Blender create Mesh node Return cladding.166
+20:47:26 | INFO: Blender create Mesh node Return cladding.167
+20:47:26 | INFO: Blender create Mesh node Return cladding.168
+20:47:26 | INFO: Blender create Mesh node Return cladding.169
+20:47:26 | INFO: Blender create Mesh node Return cladding.170
+20:47:26 | INFO: Blender create Mesh node Return cladding.171
+20:47:26 | INFO: Blender create Mesh node Return cladding.172
+20:47:26 | INFO: Blender create Mesh node Return cladding.173
+20:47:26 | INFO: Blender create Mesh node Return cladding.174
+20:47:26 | INFO: Blender create Mesh node Return cladding.175
+20:47:26 | INFO: Blender create Mesh node Return cladding.176
+20:47:26 | INFO: Blender create Mesh node Return cladding.177
+20:47:26 | INFO: Blender create Mesh node Return cladding.178
+20:47:26 | INFO: Blender create Mesh node Return cladding.179
+20:47:26 | INFO: Blender create Mesh node Return cladding.180
+20:47:26 | INFO: Blender create Mesh node Return cladding.181
+20:47:26 | INFO: Blender create Mesh node Return cladding.182
+20:47:26 | INFO: Blender create Mesh node Return cladding.183
+20:47:26 | INFO: Blender create Mesh node Return cladding.184
+20:47:26 | INFO: Blender create Mesh node Return cladding.185
+20:47:26 | INFO: Blender create Mesh node Return cladding.186
+20:47:26 | INFO: Blender create Mesh node Return cladding.187
+20:47:26 | INFO: Blender create Mesh node Return cladding.188
+20:47:26 | INFO: Blender create Mesh node Return cladding.189
+20:47:26 | INFO: Blender create Mesh node Return cladding.190
+20:47:26 | INFO: Blender create Mesh node Return cladding.191
+20:47:26 | INFO: Blender create Mesh node Return cladding.192
+20:47:26 | INFO: Blender create Mesh node Return cladding.193
+20:47:26 | INFO: Blender create Mesh node Return cladding.194
+20:47:26 | INFO: Blender create Mesh node Return cladding.195
+20:47:26 | INFO: Blender create Mesh node Return cladding.196
+20:47:26 | INFO: Blender create Mesh node Return cladding.197
+20:47:26 | INFO: Blender create Mesh node Return cladding.198
+20:47:26 | INFO: Blender create Mesh node Return cladding.199
+20:47:26 | INFO: Blender create Mesh node Return cladding.200
+20:47:26 | INFO: Blender create Mesh node Return cladding.201
+20:47:26 | INFO: Blender create Mesh node Return cladding.202
+20:47:26 | INFO: Blender create Mesh node Return cladding.203
+20:47:26 | INFO: Blender create Mesh node Return cladding.204
+20:47:26 | INFO: Blender create Mesh node Return cladding.205
+20:47:26 | INFO: Blender create Mesh node Return cladding.206
+20:47:26 | INFO: Blender create Mesh node Return cladding.207
+20:47:26 | INFO: Blender create Mesh node Return cladding.208
+20:47:26 | INFO: Blender create Mesh node Return cladding.209
+20:47:26 | INFO: Blender create Mesh node Return cladding.210
+20:47:26 | INFO: Blender create Mesh node Return cladding.211
+20:47:26 | INFO: Blender create Mesh node Return frame
+20:47:26 | INFO: Blender create Mesh node Return frame.001
+20:47:26 | INFO: Blender create Mesh node Return frame.002
+20:47:26 | INFO: Blender create Mesh node Return frame.003
+20:47:26 | INFO: Blender create Mesh node Return frame.004
+20:47:26 | INFO: Blender create Mesh node Return light
+20:47:26 | INFO: Blender create Mesh node Return light.001
+20:47:26 | INFO: Blender create Mesh node Return light.002
+20:47:26 | INFO: Blender create Mesh node Return light.003
+20:47:26 | INFO: Blender create Mesh node Return light.004
+20:47:26 | INFO: Blender create Mesh node Ribbed top plate
+20:47:26 | INFO: Blender create Mesh node Ribbed top plate.001
+20:47:26 | INFO: Blender create Mesh node Roof upstand
+20:47:26 | INFO: Blender create Mesh node Roof upstand.001
+20:47:26 | INFO: Blender create Mesh node Rotating lift
+20:47:26 | INFO: Blender create Mesh node Rotating lift.001
+20:47:26 | INFO: Blender create Mesh node Rotating lift.002
+20:47:26 | INFO: Blender create Mesh node Rotating lift.003
+20:47:26 | INFO: Blender create Mesh node Rotating lift.004
+20:47:26 | INFO: Blender create Mesh node Rotating lift.005
+20:47:26 | INFO: Blender create Mesh node Rotating lift.006
+20:47:26 | INFO: Blender create Mesh node Screen | inward 20.60 m
+20:47:26 | INFO: Blender create Mesh node Service leaf
+20:47:26 | INFO: Blender create Mesh node Service leaf.001
+20:47:26 | INFO: Blender create Mesh node Service reveal
+20:47:26 | INFO: Blender create Mesh node Shadow backing
+20:47:26 | INFO: Blender create Mesh node Shoe rail
+20:47:26 | INFO: Blender create Mesh node Shoe rail.001
+20:47:26 | INFO: Blender create Mesh node Shoe rail.002
+20:47:26 | INFO: Blender create Mesh node Shoe rail.003
+20:47:26 | INFO: Blender create Mesh node Shoe rail.004
+20:47:26 | INFO: Blender create Mesh node Shoe rail.005
+20:47:26 | INFO: Blender create Mesh node Shoe rail.006
+20:47:26 | INFO: Blender create Mesh node Shoe rail.007
+20:47:26 | INFO: Blender create Mesh node Shoe rail.008
+20:47:26 | INFO: Blender create Mesh node Shoe rail.009
+20:47:26 | INFO: Blender create Mesh node Shoe rail.010
+20:47:26 | INFO: Blender create Mesh node Shoe rail.011
+20:47:26 | INFO: Blender create Mesh node Shoe rail.012
+20:47:26 | INFO: Blender create Mesh node Shoe rail.013
+20:47:26 | INFO: Blender create Mesh node Shoe rail.014
+20:47:26 | INFO: Blender create Mesh node Shoe rail.015
+20:47:26 | INFO: Blender create Mesh node Sinusoidal trim
+20:47:26 | INFO: Blender create Mesh node Sinusoidal trim.001
+20:47:26 | INFO: Blender create Mesh node Sinusoidal trim.002
+20:47:26 | INFO: Blender create Mesh node Sinusoidal trim.003
+20:47:26 | INFO: Blender create Mesh node Sinusoidal trim.004
+20:47:26 | INFO: Blender create Mesh node Sinusoidal trim.005
+20:47:26 | INFO: Blender create Mesh node Skirt
+20:47:26 | INFO: Blender create Mesh node Skirt.001
+20:47:26 | INFO: Blender create Mesh node Skirt.002
+20:47:26 | INFO: Blender create Mesh node Skirt.003
+20:47:26 | INFO: Blender create Mesh node Skirt.004
+20:47:26 | INFO: Blender create Mesh node Skirt.005
+20:47:26 | INFO: Blender create Mesh node Smoked entrance leaf
+20:47:26 | INFO: Blender create Mesh node Smoked entrance leaf.001
+20:47:26 | INFO: Blender create Mesh node Smoked entrance leaf.002
+20:47:26 | INFO: Blender create Mesh node Smoked entrance leaf.003
+20:47:26 | INFO: Blender create Mesh node Smoked entrance leaf.004
+20:47:26 | INFO: Blender create Mesh node Smoked entrance leaf.005
+20:47:26 | INFO: Blender create Mesh node Smoked entrance leaf.006
+20:47:26 | INFO: Blender create Mesh node Smoked entrance leaf.007
+20:47:26 | INFO: Blender create Mesh node Soffit lamp
+20:47:26 | INFO: Blender create Mesh node Soffit lamp.001
+20:47:26 | INFO: Blender create Mesh node Soffit lamp.002
+20:47:26 | INFO: Blender create Mesh node Stair handrail
+20:47:26 | INFO: Blender create Mesh node Stair handrail.001
+20:47:26 | INFO: Blender create Mesh node Stair handrail.002
+20:47:26 | INFO: Blender create Mesh node Stair handrail.003
+20:47:26 | INFO: Blender create Mesh node Stanchion
+20:47:26 | INFO: Blender create Mesh node Stanchion.001
+20:47:26 | INFO: Blender create Mesh node Stanchion.002
+20:47:26 | INFO: Blender create Mesh node Stanchion.003
+20:47:26 | INFO: Blender create Mesh node Stanchion.004
+20:47:26 | INFO: Blender create Mesh node Stanchion.005
+20:47:26 | INFO: Blender create Mesh node Stanchion.006
+20:47:26 | INFO: Blender create Mesh node Stanchion.007
+20:47:26 | INFO: Blender create Mesh node Stanchion.008
+20:47:26 | INFO: Blender create Mesh node Stanchion.009
+20:47:26 | INFO: Blender create Mesh node Stanchion.010
+20:47:26 | INFO: Blender create Mesh node Stanchion.011
+20:47:26 | INFO: Blender create Mesh node Stanchion.012
+20:47:26 | INFO: Blender create Mesh node Stanchion.013
+20:47:26 | INFO: Blender create Mesh node Stanchion.014
+20:47:26 | INFO: Blender create Mesh node Stanchion.015
+20:47:26 | INFO: Blender create Mesh node Stanchion.016
+20:47:26 | INFO: Blender create Mesh node Stanchion.017
+20:47:26 | INFO: Blender create Mesh node Stanchion.018
+20:47:26 | INFO: Blender create Mesh node Stanchion.019
+20:47:26 | INFO: Blender create Mesh node Stanchion.020
+20:47:26 | INFO: Blender create Mesh node Stanchion.021
+20:47:26 | INFO: Blender create Mesh node Stanchion.022
+20:47:26 | INFO: Blender create Mesh node Stanchion.023
+20:47:26 | INFO: Blender create Mesh node Stanchion.024
+20:47:26 | INFO: Blender create Mesh node Stanchion.025
+20:47:26 | INFO: Blender create Mesh node Stanchion.026
+20:47:26 | INFO: Blender create Mesh node Stanchion.027
+20:47:26 | INFO: Blender create Mesh node Stand heel
+20:47:26 | INFO: Blender create Mesh node Stand heel.001
+20:47:26 | INFO: Blender create Mesh node Stand heel.002
+20:47:26 | INFO: Blender create Mesh node Stand heel.003
+20:47:26 | INFO: Blender create Mesh node Status panel
+20:47:26 | INFO: Blender create Mesh node Status panel.001
+20:47:26 | INFO: Blender create Mesh node Step
+20:47:26 | INFO: Blender create Mesh node Step.001
+20:47:26 | INFO: Blender create Mesh node Step.002
+20:47:26 | INFO: Blender create Mesh node Step.003
+20:47:26 | INFO: Blender create Mesh node Stile
+20:47:26 | INFO: Blender create Mesh node Stile.001
+20:47:26 | INFO: Blender create Mesh node Stile.002
+20:47:26 | INFO: Blender create Mesh node Stile.003
+20:47:26 | INFO: Blender create Mesh node Stile.004
+20:47:26 | INFO: Blender create Mesh node Stile.005
+20:47:26 | INFO: Blender create Mesh node Stile.006
+20:47:26 | INFO: Blender create Mesh node Stile.007
+20:47:26 | INFO: Blender create Mesh node Taper stand
+20:47:26 | INFO: Blender create Mesh node Taper stand.001
+20:47:26 | INFO: Blender create Mesh node Taper stand.002
+20:47:26 | INFO: Blender create Mesh node Taper stand.003
+20:47:26 | INFO: Blender create Mesh node Threshold
+20:47:26 | INFO: Blender create Mesh node Tinted ribbon
+20:47:26 | INFO: Blender create Mesh node Tinted ribbon.001
+20:47:26 | INFO: Blender create Mesh node Tinted ribbon.002
+20:47:26 | INFO: Blender create Mesh node Tinted ribbon.003
+20:47:26 | INFO: Blender create Mesh node Tinted ribbon.004
+20:47:26 | INFO: Blender create Mesh node Tinted ribbon.005
+20:47:26 | INFO: Blender create Mesh node Tinted ribbon.006
+20:47:26 | INFO: Blender create Mesh node Tinted ribbon.007
+20:47:26 | INFO: Blender create Mesh node Tinted ribbon.008
+20:47:26 | INFO: Blender create Mesh node Transom
+20:47:26 | INFO: Blender create Mesh node Transom.001
+20:47:26 | INFO: Blender create Mesh node Transom.002
+20:47:26 | INFO: Blender create Mesh node Transom.003
+20:47:26 | INFO: Blender create Mesh node Transom.004
+20:47:26 | INFO: Blender create Mesh node Transom.005
+20:47:26 | INFO: Blender create Mesh node Transom.006
+20:47:26 | INFO: Blender create Mesh node Transom.007
+20:47:26 | INFO: Blender create Mesh node Tread edge
+20:47:26 | INFO: Blender create Mesh node Tread edge.001
+20:47:26 | INFO: Blender create Mesh node Tread edge.002
+20:47:26 | INFO: Blender create Mesh node Tread edge.003
+20:47:26 | INFO: Blender create Mesh node Trunnion
+20:47:26 | INFO: Blender create Mesh node Turret fastener
+20:47:26 | INFO: Blender create Mesh node Turret fastener.001
+20:47:26 | INFO: Blender create Mesh node Turret fastener.002
+20:47:26 | INFO: Blender create Mesh node Turret fastener.003
+20:47:26 | INFO: Blender create Mesh node Turret fastener.004
+20:47:26 | INFO: Blender create Mesh node Turret fastener.005
+20:47:26 | INFO: Blender create Mesh node Turret fastener.006
+20:47:26 | INFO: Blender create Mesh node Turret fastener.007
+20:47:26 | INFO: Blender create Mesh node Turret fastener.008
+20:47:26 | INFO: Blender create Mesh node Turret fastener.009
+20:47:26 | INFO: Blender create Mesh node Turret fastener.010
+20:47:26 | INFO: Blender create Mesh node Turret fastener.011
+20:47:26 | INFO: Blender create Mesh node Velvet at opening
+20:47:26 | INFO: Blender create Mesh node Velvet at opening.001
+20:47:26 | INFO: Blender create Mesh node Velvet at opening.002
+20:47:26 | INFO: Blender create Mesh node Velvet at opening.003
+20:47:26 | INFO: Blender create Mesh node Velvet at opening.004
+20:47:26 | INFO: Blender create Mesh node Velvet at opening.005
+20:47:26 | INFO: Blender create Mesh node Velvet at opening.006
+20:47:26 | INFO: Blender create Mesh node Velvet at opening.007
+20:47:26 | INFO: Blender create Mesh node Velvet at opening.008
+20:47:26 | INFO: Blender create Mesh node Velvet at opening.009
+20:47:26 | INFO: Blender create Mesh node Velvet at opening.010
+20:47:26 | INFO: Blender create Mesh node Velvet at opening.011
+20:47:26 | INFO: Blender create Mesh node W  E
+20:47:26 | INFO: Blender create Mesh node W  E.001
+20:47:26 | INFO: Blender create Mesh node Wall core 01
+20:47:26 | INFO: Blender create Mesh node Wall core 02
+20:47:26 | INFO: Blender create Mesh node Wall core 04
+20:47:26 | INFO: Blender create Mesh node Wall core 05
+20:47:26 | INFO: Blender create Mesh node Wall core 06
+20:47:26 | INFO: Blender create Mesh node Wall core 07
+20:47:26 | INFO: Blender create Mesh node Wall core 08
+20:47:26 | INFO: Blender create Mesh node Wall core 09
+20:47:26 | INFO: Blender create Mesh node White structural hemisphere
+20:47:26 | INFO: Blender create Mesh node Zeiss | auxiliary drives, yoke and wiring 1
+20:47:26 | INFO: Blender create Mesh node Zeiss | auxiliary drives, yoke and wiring -1
+20:47:27 | INFO: Blender create Mesh node Zeiss | polar cage with drive housings 1
+20:47:27 | INFO: Blender create Mesh node Zeiss | polar cage with drive housings -1
+20:47:27 | INFO: Blender create Mesh node Zeiss | polar star ball 1
+20:47:27 | INFO: Blender create Mesh node Zeiss | polar star ball -1
+20:47:27 | INFO: Blender create Mesh node Zeiss | star field shutters 1
+20:47:27 | INFO: Blender create Mesh node Zeiss | star field shutters -1
+20:47:27 | INFO: Blender create Mesh node ทางเข้า  IN
+20:47:27 | INFO: Blender create Mesh node ท้องฟ้าจำลองกรุงเทพ
+20:47:27 | INFO: Blender create Mesh node ท้องฟ้าจำลองกรุงเทพ.001
+20:47:27 | INFO: glTF import finished in 1.61s
+ROUND TRIP OK {'meshes': 937, 'materials': 43, 'nodes': 1274, 'triangles_unique': 379320, 'nonunit_normals': 0, 'reimported_chairs': 324, 'reimported_screen': [20.600000381469727, 20.600000381469727, 10.300000190734863], 'reimported_chair_meshes': 1}
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

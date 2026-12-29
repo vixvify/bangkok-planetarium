@@ -1,0 +1,38 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Bangkok Planetarium" Manufacturer="Bangkok Planetarium 3D Project"
+           Version="1.1.0" Language="1033" Scope="perUser"
+           UpgradeCode="ADB8E110-904B-4921-AD5F-64479CBC3932">
+    <MajorUpgrade DowngradeErrorMessage="A newer version of Bangkok Planetarium is installed." AllowSameVersionUpgrades="yes"/>
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high"/>
+    <Icon Id="Planetarium.ico" SourceFile="work\planetarium.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="Planetarium.ico"/>
+    <Property Id="ARPCOMMENTS" Value="An independent, offline reconstruction of Ekkamai, Building 1. Requires WebView2 Runtime and .NET Framework 4.8."/>
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="UserPrograms" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="Bangkok Planetarium">
+          <Component Id="Viewer" Guid="31531E95-27F8-4012-A6BA-E2DECE227F7A">
+            <RegistryValue Root="HKCU" Key="Software\BangkokPlanetarium3D" Name="InstallPath" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes"/>
+            <File Id="MainApp" Source="BangkokPlanetarium.exe" />
+            <File Source="Microsoft.Web.WebView2.Core.dll"/>
+            <File Source="Microsoft.Web.WebView2.WinForms.dll"/>
+            <File Source="WebView2Loader.dll"/>
+            <File Source="WebView2-LICENSE.txt"/>
+            <File Source="WebView2-NOTICE.txt"/>
+            <File Source="Three-LICENSE.txt"/>
+            <File Source="Sky-sources.txt"/>
+            <File Source="อ่านก่อนใช้.txt" Name="Readme-TH.txt"/>
+            <Shortcut Id="MenuLink" Directory="ProgramMenuFolder" Name="Bangkok Planetarium"
+                      Target="[#MainApp]" WorkingDirectory="INSTALLFOLDER" Icon="Planetarium.ico"/>
+            <Shortcut Id="DesktopLink" Directory="DesktopFolder" Name="Bangkok Planetarium"
+                      Target="[#MainApp]" WorkingDirectory="INSTALLFOLDER" Icon="Planetarium.ico"/>
+          </Component>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder"/>
+    <StandardDirectory Id="DesktopFolder"/>
+    <Feature Id="App" Title="Bangkok Planetarium" Level="1">
+      <ComponentRef Id="Viewer"/>
+    </Feature>
+  </Package>
+</Wix>

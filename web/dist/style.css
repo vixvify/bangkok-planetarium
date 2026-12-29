@@ -108,3 +108,8 @@ svg{width:16px;height:16px}nav{padding:4px}#pad{grid-template-columns:repeat(3,3
 #skyControls .row:has(#skyLook){gap:4px}
 #player .row:not(.transport){flex-wrap:wrap}
 #player #title{min-width:0}
+
+body.exhibition:not(.guiding) #walk{display:none}
+#skyControls #loopText{font-size:11px}
+@media(max-width:1150px){.hint{display:none}nav button{padding:0 7px}}
+@media(max-width:900px){#pad{margin-bottom:56px}nav button{padding:0 5px}}

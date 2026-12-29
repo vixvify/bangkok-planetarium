@@ -1,0 +1,15 @@
+C:\code\owned\planetariumv2\scripts\build_planetarium.py:52: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  a.use_nodes=True
+C:\code\owned\planetariumv2\scripts\build_planetarium.py:128: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w.use_nodes=True;t=w.node_tree
+00:07.672  render           | Saved: 'C:\code\owned\planetariumv2\work\test-auditorium.png'
+00:13.438  render           | Saved: 'C:\code\owned\planetariumv2\work\test-projector.png'
+00:16.344  render           | Saved: 'C:\code\owned\planetariumv2\work\test-stars.png'
+00:20.328  render           | Saved: 'C:\code\owned\planetariumv2\work\test-galaxy.png'
+00:23.922  render           | Saved: 'C:\code\owned\planetariumv2\work\test-cutaway.png'
+00:27.953  render           | Saved: 'C:\code\owned\planetariumv2\work\test-portal.png'
+00:30.813  render           | Saved: 'C:\code\owned\planetariumv2\work\test-front-right.png'
+Extensions: writing cache failed ([WinError 5] Access is denied: 'C:\\Users\\vixvifyv\\AppData\\Roaming\\Blender Foundation\\Blender\\5.3\\extensions').
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 02:50:58)
+
+Blender quit

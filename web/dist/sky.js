@@ -7,6 +7,7 @@ window.createSky = function({T,scene,transition,requestDraw,lookUp,openControls}
  const parse=value=>Date.parse(value+':00+07:00')
  const start=$('fromTime'),end=$('toTime'),bar=$('skySeek'),speed=$('speed')
  const power=transition(0)
+ let continuous=false
  let enabled=false,running=false,from,to,cursor,previous=0,lastUpdate=-Infinity
  let previousSecond=-1,prevSolar=-Infinity
  const uniforms={
@@ -185,7 +186,10 @@ window.createSky = function({T,scene,transition,requestDraw,lookUp,openControls}
   $('skyPlay').textContent=running?'หยุดเวลา':'เดินเวลา'
   $('skyPlay').classList.toggle('on',running)
  }
- function applyRange(){
+ function applyRange(rolling=false){
+  continuous=rolling
+  $('skyLoop').checked=rolling
+  $('loopText').textContent=rolling?'ต่อเนื่อง':'วนซ้ำ'
   const a=parse(start.value),b=parse(end.value)
   const valid=start.validity.valid&&end.validity.valid&&b>a
   $('rangeError').hidden=valid
@@ -199,8 +203,8 @@ window.createSky = function({T,scene,transition,requestDraw,lookUp,openControls}
  function preset(live,hour=12){
   const now=Date.now(),midnight=Math.floor((now+offset)/day)*day-offset
   const base=live?now:midnight+hour*3600000
-  start.value=local(base);end.value=local(live?base+day:midnight+30*3600000)
-  applyRange()
+  start.value=local(base);end.value=local(base+day)
+  applyRange(true)
   if(live){cursor=now;speed.value='1';clock()}
   if(enabled)play(true)
  }
@@ -219,10 +223,10 @@ window.createSky = function({T,scene,transition,requestDraw,lookUp,openControls}
  $('skyDay').onclick=()=>{preset(false);if(!enabled)powerOn(true)}
  $('skyTonight').onclick=()=>{preset(false,20);if(!enabled)powerOn(true)}
  $('skyLook').onclick=lookUp
- start.onchange=end.onchange=applyRange
+ start.onchange=end.onchange=()=>applyRange()
  bar.oninput=()=>{play(false);cursor=from+(to-from)*bar.value/10000;lastUpdate=-Infinity;clock();requestDraw()}
  $('skyPlay').onclick=()=>{
-  if(cursor>=to){cursor=from;lastUpdate=-Infinity}
+  if(cursor>=to&&!(continuous&&$('skyLoop').checked)){cursor=from;lastUpdate=-Infinity}
   if(!enabled)powerOn(true)
   else play(!running)
  }
@@ -239,7 +243,14 @@ window.createSky = function({T,scene,transition,requestDraw,lookUp,openControls}
    cursor+=Math.max(0,now-previous)*Number(speed.value)
    previous=now
    if(cursor>=to){
-    if($('skyLoop').checked)cursor=from+(cursor-from)%(to-from)
+    if(continuous&&$('skyLoop').checked){
+     // Slide the window by complete civil days. Never rewind the sky clock.
+     from+=Math.floor((cursor-from)/day)*day
+     to=from+day
+     const limit=parse(end.max)
+     if(to>=limit){to=limit;from=limit-day;cursor=Math.min(cursor,to);$('skyLoop').checked=false}
+     start.value=local(from);end.value=local(to)
+    }else if($('skyLoop').checked)cursor=from+(cursor-from)%(to-from)
     else{cursor=to;play(false);lastUpdate=-Infinity}
    }
    clock()

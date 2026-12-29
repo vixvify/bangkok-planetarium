@@ -17,7 +17,7 @@ const icons={
 }
 const views=[
  ['หน้าอาคาร','dome',1,36,.05,.144],['ทางเข้า','door',-13.4,19.4,0,.091],
- ['ประตูห้องฉาย','eye',0,14.7,0,-.055],['ห้องฉาย','chair',0,8.41,0,.129],['Zeiss','zeiss',-2.48,1.62,-.98,.39],['ดิจิทัล','movie',.876,2.92,.58,-.312]]
+ ['ประตูห้องฉาย','eye',0,14.7,0,-.055],['ห้องฉาย','chair',0,8.41,0,.129],['Zeiss','zeiss',-2.48,1.62,-.98,.39],['ดิจิทัล','movie',.876,2.92,.63,-.29],['นิทรรศการ','stars',13.89,0,Math.PI/2,-.065]]
 $('#help').onclick=()=>{keys.clear();stop();$('#how').showModal()}
 $$('.close').forEach(b=>b.onclick=()=>b.parentElement.close())
 if(!document.fullscreenEnabled)$('#full').hidden=true
@@ -68,13 +68,14 @@ entranceLight.position.set(-13.4,3.38,13.4)
 const doorLight=entranceLight.clone();doorLight.position.set(0,3.7,13.03)
 scene.add(ambient)
 outside.add(sun,new T.HemisphereLight(0xe6eeff,0x8d9caa,1.46),entranceLight,doorLight)
-// Back the lower drum independently of the seats and screen, leaving the doorway open.
-const liner=new T.Mesh(new T.CylinderGeometry(10.605,10.605,2.79,192,1,true,.103,2*Math.PI-.206),
- new T.MeshStandardMaterial({color:0x41464c}))
-liner.position.y=1.99;liner.receiveShadow=true;outside.add(liner)
-// Occlude the narrow reveals around the closed inner leaves when the lobby is skipped.
-const closedPortal=new T.Mesh(new T.BoxGeometry(3.15,3.25,.06),new T.MeshBasicMaterial({color:0x000000}))
-closedPortal.position.set(0,1.81,10.88);scene.add(closedPortal)
+// One portal at the end of each radial aisle. Share the same angular frame
+// as Blender. The dark backing seals the reveals when the lobby is culled.
+const portals=Array.from({length:6},(_,i)=>{
+ const yaw=i*Math.PI/3,s=Math.sin(yaw),c=Math.cos(yaw)
+ const cover=new T.Mesh(new T.BoxGeometry(3.15,3.25,.06),new T.MeshBasicMaterial({color:0x000000}))
+ cover.position.set(s*10.9,1.81,c*10.9);cover.rotation.y=yaw;scene.add(cover)
+ return {s,c,cover,op:0}
+})
 const ground=new T.Mesh(new T.PlaneGeometry(160,160),new T.MeshStandardMaterial({color:0xa2acb1,roughness:.93}))
 ground.rotation.x=-Math.PI/2;ground.position.y=-.022;ground.receiveShadow=true;outside.add(ground)
 const sky=document.createElement('canvas');sky.width=512;sky.height=256
@@ -91,7 +92,7 @@ const pi=Math.PI,clamp=T.MathUtils.clamp
 const doors=[],chairs=new Map(),batches=new Map(),mats=new Set()
 let screen,active=-1,ready=false
 const aim={x:1,z:36,pitch:.16,yaw:0},keys=new Set()
-let route=[],glassOp=0,portalOp=0,dirty=true,last=0,forceFrames=5
+let route=[],glassOp=0,dirty=true,last=0,forceFrames=5
 let nativeScale=1,motionScale=1,slowFrames=0,lastDraw=-Infinity
 function resize(){
  const w=innerWidth,h=innerHeight
@@ -213,6 +214,32 @@ function prepareLens(o,center){
  scene.add(flare)
  lenses.push({m,flare,front:center.z<0})
 }
+// Lightbox graphics use the same packed maps as Blender and the GLB.
+function exhibitionArt(o){
+ const map=o.material.map
+ if(!map)throw Error('Missing panel '+o.userData.illustration)
+ map.anisotropy=2
+ const art=new T.Mesh(o.geometry,new T.MeshBasicMaterial({map,toneMapped:false}))
+ art.name=o.userData.illustration;art.applyMatrix4(o.matrixWorld);outside.add(art)
+}
+function shadeTiles(shader){
+ shader.vertexShader='varying vec2 planPos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nplanPos=position.xz;')
+ shader.fragmentShader='varying vec2 planPos;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+  vec2 cell=planPos/.78;
+  vec2 grout=abs(fract(cell+.5)-.5)/max(fwidth(cell),vec2(.0001));
+  float r=length(planPos);
+  float t=atan(planPos.x,planPos.y);
+  float sector=mod(t+6.283185,1.047198)-.523599;
+  vec2 bay=vec2(sin(sector),cos(sector))*r;
+  vec2 spot=vec2(bay.x-2.47*clamp(round(bay.x/2.47),-1.,1.),bay.y-12.1);
+  vec3 tint=planPos.x<0.?vec3(.19,.33,.96):vec3(.96,.61,.28);
+  outgoingLight*=.72-.29*(1.-smoothstep(.06,.68,min(grout.x,grout.y)));
+  outgoingLight+=tint*.42*exp(-dot(spot,spot)*.88);
+  outgoingLight+=vec3(.09,.19,.49)*exp(-abs(bay.y-11.1)*1.45);
+  #include <opaque_fragment>`)
+}
+
+
 function fitModel(model){
  model.updateMatrixWorld(true)
  model.traverse(o=>{
@@ -223,6 +250,11 @@ function fitModel(model){
   const center=new T.Box3().setFromObject(o).getCenter(new T.Vector3())
   const {x,z}=center
   if(m.name.includes('Studio matte'))return
+  if(o.userData.illustration)return exhibitionArt(o)
+  if(name==='Gallery tiles'){
+   m.onBeforeCompile=shadeTiles
+   m.envMapIntensity=.33
+  }
   if(m.name==='Coated optics'&&(o.parent.userData.name||o.parent.name).startsWith('Christie'))return prepareLens(o,center)
   m.side=T.DoubleSide
   if(m.name.includes('projection surface')){
@@ -232,6 +264,7 @@ function fitModel(model){
   if(m.name.includes('Recliner')||m.name.includes('Salmon')||m.name.includes('Seat |'))m.roughness=.65
   if(m.name.includes('bronze | letters')){m.color.setHex(0xc67522);m.metalness=.46}
   if(m.name.includes('glass')||m.name.includes('Low-E')){m.metalness=.57;m.envMapIntensity=.23}
+  if(inside&&m.name==='Warm white'){m=o.material=m.clone();m.name='Exit lettering'}
   if(m.emissive?.getHex())m.userData.savedGlow=m.emissiveIntensity
   if(inside)mats.add(m)
   if(m.name.startsWith("Fluting"))m.onBeforeCompile=shadeWall
@@ -242,6 +275,8 @@ function fitModel(model){
   let moving=null
   if(/^(Smoked entrance leaf|Stile|Fixing|Pull)/.test(name)&&Math.abs(x+13.4)<.94) moving=['glass',x< -13.41?-1:1]
   if(/^(Leaf|Red laminate|Blue inset|Door handle|Bracket|Inlay)/.test(name)&&Math.abs(x)<1.2&&z>10.6) moving=['portal',x<0?-1:1]
+  const portal=portals[o.userData.exitIndex||0]
+  if(o.userData.exitIndex) moving=['portal',o.userData.exitSign]
   if(name.startsWith('Radius surround')){
    const frame=o.material=m.clone()
    frame.onBeforeCompile=shader=>{
@@ -251,12 +286,12 @@ function fitModel(model){
   }
   if(moving||o.material!==m){
    const mesh=new T.Mesh(o.geometry,o.material);mesh.applyMatrix4(o.matrixWorld)
-   if(moving)doors.push({mesh,base:mesh.position.x,kind:moving[0],sign:moving[1]})
+   if(moving)doors.push({mesh,base:mesh.position.clone(),portal,kind:moving[0],sign:moving[1]})
    if(moving?.[0]==='portal'&&name.startsWith('Leaf')){
     const back=mesh.clone()
     back.material=new T.MeshStandardMaterial({color:0x403330})
-    back.position.z-=.002
-    scene.add(back);doors.push({mesh:back,base:back.position.x,kind:'portal',sign:moving[1]})
+    back.position.z-=.002*portal.c;back.position.x-=.002*portal.s
+    scene.add(back);doors.push({mesh:back,base:back.position.clone(),portal,kind:'portal',sign:moving[1]})
    }
    const zone=inside?scene:outside
    zone.add(mesh);return
@@ -512,7 +547,7 @@ function illuminate(now){
   if(m.name.startsWith('Horizon')){
    m.emissive.copy(wash.value);m.emissiveIntensity=2.8
   }else if(m.name.startsWith('Floor strip'))m.emissiveIntensity=house*.82
-  else if(m.userData.savedGlow!==undefined)m.emissiveIntensity=m.userData.savedGlow*house
+  else if(m.userData.savedGlow!==undefined)m.emissiveIntensity=m.userData.savedGlow*(house+edge*.13)
  }
 }
 
@@ -772,8 +807,21 @@ function allowed(x,z){
  const r=Math.hypot(x,z)
  if(r<10.95){
   if(r<2.83)return false
-  if(r>9.94)return z>0&&Math.abs(x)<.76
+  if(r>9.94)return aisleOffset(x,z)<.68
   return r<=3.21||r>9.48||inRow(r)||aisleOffset(x,z)<=.336
+ }
+ // Leave a continuous path behind the six faceted exhibits.
+ if(r<12.5){
+  const t=Math.atan2(x,z)
+  const j=Math.floor(t/(pi/3)+6)%6
+  const theta=(j+.5)*pi/3
+  const lateral=Math.abs(x*Math.cos(theta)-z*Math.sin(theta))
+  const normal=x*Math.sin(theta)+z*Math.cos(theta)
+  if(lateral<3.99&&normal<11.22)return false
+  if(j===0&&lateral<1.02&&normal<12.44)return false
+  if(j===5&&lateral<.86&&normal<12.18)return false
+  if((j===1||j===3)&&lateral<1.57&&normal<11.62)return false
+  if(aisleOffset(x,z)>.68&&aisleOffset(x,z)<1.47&&r<11.15)return false
  }
  if(z>16.32||x>15.51||x< -17.57||z< -15.1){
   if(x>9.48&&x<15.4&&z>15.9&&z<17.38)return false
@@ -785,9 +833,9 @@ function allowed(x,z){
   return true
  }
  if(x< -9.16&&z>11.5)return Math.abs(x+13.4)<.69
- if(x< -16.8||x>14.7||z< -14.3)return false
+ if(x< -16.18||x>14.12||z< -13.69)return false
  if(x>=-9.6&&x< -7.48&&z>13.1+(x+9.5)*1.04)return false
- if(z>15.4||z< -14)return false
+ if(z>14.88||z< -13.69)return false
  if(z>10.44&&z<11.37&&Math.abs(x)<1.64)return Math.abs(x)<.76
  return true
 }
@@ -820,24 +868,38 @@ function frame(now){
  const {x,z}=a,r=Math.hypot(x,z)
  const inside=x> -17.25&&x<15.1&&z> -14.7&&z<(x< -9.6?11.84:15.85)
  const hall=r<10.57
- let index=hall?(r<3.35?(active===5?5:4):3):inside?2:x< -8&&z<24?1:0
+ let index=hall?(r<3.35?(active===5?5:4):3):inside?(Math.abs(x)<2.1&&z>10.5?2:6):x< -8&&z<24?1:0
  
  if(active!==index){active=index;resize()}
  $$('#views button').forEach((b,i)=>b.classList.toggle('on',i===index))
- document.body.classList.toggle('in',inside);document.body.classList.toggle('hall',hall)
+ document.body.classList.toggle('in',inside);document.body.classList.toggle('hall',hall);document.body.classList.toggle('exhibition',index===6)
  illuminate(now)
  const g=Math.abs(x+13.4)<1.89&&Math.abs(z-11.85)<2.39?1:0
- const p=Math.abs(x)<1.78&&Math.abs(z-10.7)<(hall?1.88:2.36)?1:0
- glassOp+=(g-glassOp)*Math.min(1,dt*7)
- portalOp+=(p-portalOp)*Math.min(1,dt*7)
- for(const d of doors)d.mesh.position.x=d.base+d.sign*(d.kind==='glass'?glassOp*.935:portalOp*1.098)
- dirty=fading||Math.abs(g-glassOp)+Math.abs(p-portalOp)>.001
+ const blend=Math.min(1,dt*7)
+ glassOp+=(g-glassOp)*blend
+ dirty=fading||Math.abs(g-glassOp)>.001
+ let doorway=false
+ for(const port of portals){
+  const across=Math.abs(x*port.c-z*port.s),along=x*port.s+z*port.c
+  const near=across<1.58&&Math.abs(along-10.7)<(hall?1.88:2.36)
+  const target=Number(near)
+  port.op+=(target-port.op)*blend
+  if(Math.abs(target-port.op)<.001)port.op=target
+  else dirty=true
+  if(port.op>0||near)doorway=true
+  port.cover.visible=hall&&!near&&!port.op
+ }
+ for(const {mesh,base,portal,kind,sign} of doors){
+  if(kind==='glass')mesh.position.x=base.x+sign*glassOp*.935
+  else{
+   mesh.position.x=base.x+sign*portal.op*1.098*portal.c
+   mesh.position.z=base.z-sign*portal.op*1.098*portal.s
+  }
+ }
  const steps=x< -9.65&&x> -17.2?clamp((13.8-z)*.46875,0,.6):0
  camera.position.set(x,(seated?1.14:1.62)+(inside?.60:steps),z)
  camera.rotation.set(a.pitch,a.yaw,0,'YXZ')
  // Share depth across both light rigs. Never switch the auditorium lights at the threshold.
- const doorway=p||portalOp>.001||Math.abs(x)<1.6&&Math.abs(z-10.7)<.6
- closedPortal.visible=hall&&!doorway
  renderer.clear()
  if(!hall||doorway)renderer.render(outside,camera)
  if(hall||doorway){

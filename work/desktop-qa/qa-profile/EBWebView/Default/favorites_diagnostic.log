@@ -1,0 +1,179 @@
+2026-12-27 03:17:12.053: [INFO] CurrentProfilePath: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 03:17:12.053: [INFO] Profiles total count: 1
+2026-12-27 03:17:12.053: [INFO] Profile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=null
+2026-12-27 03:17:12.053: [INFO] LastUsedProfileDir: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 03:17:12.053: [INFO] OnDoneLoading sync enabled: 0
+2026-12-27 03:17:12.053: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-27 03:17:12.053: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-27 03:17:12.053: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 03:17:40.132: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 03:18:14.757: [INFO] CurrentProfilePath: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 03:18:14.757: [INFO] Profiles total count: 1
+2026-12-27 03:18:14.757: [INFO] Profile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T03:17:17.304Z
+2026-12-27 03:18:14.757: [INFO] LastUsedProfileDir: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 03:18:14.757: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T03:17:17.304Z
+2026-12-27 03:18:14.757: [INFO] OnDoneLoading sync enabled: 0
+2026-12-27 03:18:14.757: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-27 03:18:14.757: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-27 03:18:14.757: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 03:18:32.230: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 10:52:52.841: [INFO] CurrentProfilePath: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 10:52:52.841: [INFO] Profiles total count: 1
+2026-12-27 10:52:52.841: [INFO] Profile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T03:18:15.087Z
+2026-12-27 10:52:52.841: [INFO] LastUsedProfileDir: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 10:52:52.841: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T03:18:15.087Z
+2026-12-27 10:52:52.841: [INFO] OnDoneLoading sync enabled: 0
+2026-12-27 10:52:52.841: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-27 10:52:52.841: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-27 10:52:52.841: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 10:52:58.233: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 10:53:21.759: [INFO] CurrentProfilePath: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 10:53:21.759: [INFO] Profiles total count: 1
+2026-12-27 10:53:21.759: [INFO] Profile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T10:52:53.195Z
+2026-12-27 10:53:21.759: [INFO] LastUsedProfileDir: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 10:53:21.759: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T10:52:53.195Z
+2026-12-27 10:53:21.759: [INFO] OnDoneLoading sync enabled: 0
+2026-12-27 10:53:21.760: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-27 10:53:21.760: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-27 10:53:21.760: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 10:53:38.981: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 10:56:11.760: [INFO] CurrentProfilePath: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 10:56:11.760: [INFO] Profiles total count: 1
+2026-12-27 10:56:11.760: [INFO] Profile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T10:53:21.948Z
+2026-12-27 10:56:11.760: [INFO] LastUsedProfileDir: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 10:56:11.760: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T10:53:21.948Z
+2026-12-27 10:56:11.760: [INFO] OnDoneLoading sync enabled: 0
+2026-12-27 10:56:11.760: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-27 10:56:11.760: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-27 10:56:11.760: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 10:56:39.158: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 10:58:06.144: [INFO] CurrentProfilePath: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 10:58:06.144: [INFO] Profiles total count: 1
+2026-12-27 10:58:06.144: [INFO] Profile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T10:56:12.149Z
+2026-12-27 10:58:06.144: [INFO] LastUsedProfileDir: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 10:58:06.144: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T10:56:12.149Z
+2026-12-27 10:58:06.144: [INFO] OnDoneLoading sync enabled: 0
+2026-12-27 10:58:06.144: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-27 10:58:06.144: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-27 10:58:06.144: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 10:58:27.885: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 15:30:17.933: [INFO] CurrentProfilePath: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 15:30:17.933: [INFO] Profiles total count: 1
+2026-12-27 15:30:17.933: [INFO] Profile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T10:58:06.545Z
+2026-12-27 15:30:17.933: [INFO] LastUsedProfileDir: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 15:30:17.933: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T10:58:06.545Z
+2026-12-27 15:30:17.933: [INFO] OnDoneLoading sync enabled: 0
+2026-12-27 15:30:17.933: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-27 15:30:17.933: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-27 15:30:17.933: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 15:30:45.930: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 15:31:40.516: [INFO] CurrentProfilePath: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 15:31:40.516: [INFO] Profiles total count: 1
+2026-12-27 15:31:40.517: [INFO] Profile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T15:30:44.219Z
+2026-12-27 15:31:40.517: [INFO] LastUsedProfileDir: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 15:31:40.517: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T15:30:44.219Z
+2026-12-27 15:31:40.517: [INFO] OnDoneLoading sync enabled: 0
+2026-12-27 15:31:40.517: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-27 15:31:40.517: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-27 15:31:40.517: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 15:32:11.774: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 15:32:42.894: [INFO] CurrentProfilePath: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 15:32:42.894: [INFO] Profiles total count: 1
+2026-12-27 15:32:42.894: [INFO] Profile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T15:32:10.931Z
+2026-12-27 15:32:42.894: [INFO] LastUsedProfileDir: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 15:32:42.894: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T15:32:10.931Z
+2026-12-27 15:32:42.894: [INFO] OnDoneLoading sync enabled: 0
+2026-12-27 15:32:42.894: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-27 15:32:42.894: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-27 15:32:42.894: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 15:33:15.027: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 15:34:30.288: [INFO] CurrentProfilePath: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 15:34:30.288: [INFO] Profiles total count: 1
+2026-12-27 15:34:30.288: [INFO] Profile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T15:32:43.067Z
+2026-12-27 15:34:30.288: [INFO] LastUsedProfileDir: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 15:34:30.288: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T15:32:43.067Z
+2026-12-27 15:34:30.288: [INFO] OnDoneLoading sync enabled: 0
+2026-12-27 15:34:30.288: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-27 15:34:30.288: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-27 15:34:30.288: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 15:35:02.841: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 15:37:53.646: [INFO] CurrentProfilePath: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 15:37:53.646: [INFO] Profiles total count: 1
+2026-12-27 15:37:53.646: [INFO] Profile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T15:34:30.462Z
+2026-12-27 15:37:53.646: [INFO] LastUsedProfileDir: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 15:37:53.646: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T15:34:30.462Z
+2026-12-27 15:37:53.646: [INFO] OnDoneLoading sync enabled: 0
+2026-12-27 15:37:53.646: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-27 15:37:53.646: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-27 15:37:53.646: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 15:38:30.020: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 15:38:55.400: [INFO] CurrentProfilePath: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 15:38:55.400: [INFO] Profiles total count: 1
+2026-12-27 15:38:55.400: [INFO] Profile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T15:37:53.890Z
+2026-12-27 15:38:55.400: [INFO] LastUsedProfileDir: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 15:38:55.400: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T15:37:53.890Z
+2026-12-27 15:38:55.400: [INFO] OnDoneLoading sync enabled: 0
+2026-12-27 15:38:55.400: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-27 15:38:55.400: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-27 15:38:55.400: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 15:39:31.674: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 15:39:45.293: [INFO] CurrentProfilePath: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 15:39:45.293: [INFO] Profiles total count: 1
+2026-12-27 15:39:45.293: [INFO] Profile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T15:39:10.635Z
+2026-12-27 15:39:45.293: [INFO] LastUsedProfileDir: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 15:39:45.293: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T15:39:10.635Z
+2026-12-27 15:39:45.293: [INFO] OnDoneLoading sync enabled: 0
+2026-12-27 15:39:45.293: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-27 15:39:45.293: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-27 15:39:45.293: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 15:40:22.285: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 15:44:23.392: [INFO] CurrentProfilePath: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 15:44:23.392: [INFO] Profiles total count: 1
+2026-12-27 15:44:23.392: [INFO] Profile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T15:40:11.769Z
+2026-12-27 15:44:23.392: [INFO] LastUsedProfileDir: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-27 15:44:23.392: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T15:40:11.769Z
+2026-12-27 15:44:23.392: [INFO] OnDoneLoading sync enabled: 0
+2026-12-27 15:44:23.392: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-27 15:44:23.392: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-27 15:44:23.392: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-27 15:45:01.587: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-29 13:05:48.237: [INFO] CurrentProfilePath: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-29 13:05:48.237: [INFO] Profiles total count: 1
+2026-12-29 13:05:48.237: [INFO] Profile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T15:44:23.657Z
+2026-12-29 13:05:48.237: [INFO] LastUsedProfileDir: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-29 13:05:48.237: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-27T15:44:23.657Z
+2026-12-29 13:05:48.237: [INFO] OnDoneLoading sync enabled: 0
+2026-12-29 13:05:48.237: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-29 13:05:48.237: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-29 13:05:48.237: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-29 13:06:37.521: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-29 13:08:12.947: [INFO] CurrentProfilePath: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-29 13:08:12.947: [INFO] Profiles total count: 1
+2026-12-29 13:08:12.947: [INFO] Profile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-29T13:06:55.560Z
+2026-12-29 13:08:12.947: [INFO] LastUsedProfileDir: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-29 13:08:12.947: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-29T13:06:55.560Z
+2026-12-29 13:08:12.947: [INFO] OnDoneLoading sync enabled: 0
+2026-12-29 13:08:12.947: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-29 13:08:12.947: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-29 13:08:12.947: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-29 13:09:03.682: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-29 15:30:23.079: [INFO] CurrentProfilePath: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-29 15:30:23.079: [INFO] Profiles total count: 1
+2026-12-29 15:30:23.079: [INFO] Profile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-29T13:08:56.055Z
+2026-12-29 15:30:23.080: [INFO] LastUsedProfileDir: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-29 15:30:23.080: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-29T13:08:56.055Z
+2026-12-29 15:30:23.080: [INFO] OnDoneLoading sync enabled: 0
+2026-12-29 15:30:23.080: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-29 15:30:23.080: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-29 15:30:23.080: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-29 15:31:14.276: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-29 15:33:53.354: [INFO] CurrentProfilePath: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-29 15:33:53.354: [INFO] Profiles total count: 1
+2026-12-29 15:33:53.354: [INFO] Profile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-29T15:30:23.352Z
+2026-12-29 15:33:53.354: [INFO] LastUsedProfileDir: C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default
+2026-12-29 15:33:53.354: [INFO] MostRecentlyActiveProfile: name=Profile 1 path=C:\code\owned\planetariumv2\work\desktop-qa\qa-profile\EBWebView\Default lastActive=2026-12-29T15:30:23.352Z
+2026-12-29 15:33:53.354: [INFO] OnDoneLoading sync enabled: 0
+2026-12-29 15:33:53.354: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-29 15:33:53.354: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-29 15:33:53.354: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-29 15:34:44.422: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
